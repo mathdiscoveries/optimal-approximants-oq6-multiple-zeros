@@ -1,0 +1,115 @@
+{
+ "deliverable": "SpecBlind.lean",
+ "status": "ACCEPTED (elaborates; statement fidelity not judged here)",
+ "family": "google",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "xhigh (in the model name; no --effort flag)",
+ "runner": "~/.claude/skills/cross-model-seats/scripts/run_seat.sh -f gemini -m gemini-4-neon-xhigh -b brief.md -d SEAT -a ~/repos/ourotrix/.runs/mathlib-packages",
+ "smoke_check": {
+  "log": "cli-smoke.log",
+  "sha256": "2584e368cf191925228fe5d52e9fd0a8281b1d784aca5874303a184aa55a2706",
+  "gemini-4-neon-xhigh": "OK exit=0"
+ },
+ "session": "e6ef3928-6a75-4a73-916d-3cb73efecc8f",
+ "pid": 33794,
+ "started": "2026-11-30T16:54:42-0700",
+ "finished": "2026-11-30T17:05:23-0700",
+ "seat_exit": 0,
+ "wrapper_exit": 0,
+ "turns_to_seat": 1,
+ "follow_up_rounds": 0,
+ "sha256": {
+  "statements.md": "2969fa430d38ca424de808b5537de0a5e165e8b568ac47320dfe7ad95c0991e3",
+  "INPUT.sha256": "14d5d983a8dd4ebedc4ff1848073f9d0fcaec2fd3a293438f96b3918f19dd7f9",
+  "README-for-launch.txt": "10a2555c82fa9f650c457613619ac551a601d337e15ea06872a4deb5d016668e",
+  "brief.md": "0b47483265ddae1ddaa32add32690fc12adbfbdf54ca2adeafc6cb869f5aa913",
+  "check.sh": "c85e1c93514ada4c36e06c72df1f0a702fa76fcd0a8dbaef2c234a28b8b51210",
+  "SpecBlind.lean": "6257e8d65286eb95f3c43ffbaca4f2ba294a86ab1cde22e758a9418a17c51437",
+  "seat.log": "3936f3e937bea56a21746c6ddbe79d989f6efb592611e9d4a46a43bf9015ae53",
+  "seat.json": "b9e9690a214e2ba5258a54818817b592dbf5439fa3f9032445079f3a8aa946b9",
+  "last-message.md": "560d8a7a4a7f281b4bdd277b9d6be5b8d18d03ebce97db6ed80e7866829aa813",
+  "SpecBlind.elab.log": "a437c0f1b556077cab9bb1ebd0afbee2a93332ada0e44b1e042fad21899895b8",
+  "audit.py": "3910098122a2d438b4956a442b19861cd7f242c54aae80059334f7e87f5134e9",
+  "rulecheck.py": "7f76e5abec85b2cbfe751593f4d69ed134d8389d59975c1aba6c20bec4985ec2"
+ },
+ "input_pinned_ok": true,
+ "names": {
+  "namespace": "OptimalPolyApprox"
+ },
+ "elaboration": {
+  "command": "check.sh scratch/re/SpecBlind.lean (byte copy of SpecBlind.lean; ourotrix slot run -w ~/labs/flagship-v2 -p lean-factory-oq6 -l blind-spec -- lean)",
+  "lean": "v4.35.0",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "mathlib_host": "~/repos/ourotrix/.runs/mathlib-packages (shared checkout outside any pod, the target of the host pod's .lake/packages symlink)",
+  "exit": 0,
+  "started_utc": "2026-12-01T00:05:34Z",
+  "finished_utc": "2026-12-01T00:06:08Z",
+  "warnings": "16 x declaration uses `sorry`, none other, no errors",
+  "errors": 0,
+  "seat_own_exit": 0
+ },
+ "rule_check": {
+  "script": "rulecheck.py",
+  "exit": 0,
+  "defs": 18,
+  "theorems": 16,
+  "sorry": 16,
+  "fails": []
+ },
+ "log_audit": {
+  "script": "audit.py",
+  "result": "Every absolute path in a tool parameter lies in the seat folder, ~/repos/ourotrix/.runs/mathlib-packages or ~/.elan (0 outside); no web, browser, MCP or sub-agent tool was called. Own-folder listings: steps 3 and 64 (these show README-for-launch.txt by name; no logged call opens it). Mathlib listings: steps 9 and 39. One read failed on a nonexistent Mathlib path (step 16); the seat killed its own slow grep (step 14). One write: SpecBlind.lean.",
+  "tool_counts": {
+   "read_file": 11,
+   "run_command": 22,
+   "manage_task": 1,
+   "write_file": 1
+  },
+  "cannot_show": [
+   "sandboxing: agy ran with --dangerously-skip-permissions (permission_mode always-proceed); reads done inside run_command are only what the command text and captured output show",
+   "injected context: the CLI may load ~/.gemini AGENTS.md/GEMINI.md, skills and knowledge; its text is not logged (the first reply reports 17173 cache-read tokens). A grep of those two files for this topic found 0 matching lines",
+   "hidden reasoning: thinking tokens are counted, not logged",
+   "text of the single write (write_file logs only Path); the file on disk is what was elaborated",
+   "prior exposure from model training",
+   "the path check covers absolute and ~ paths in the logged parameters, not relative paths (none seen on reading the list by hand) or reads made inside a program"
+  ],
+  "tools_available_unused": "search_web, read_url_content, browser_*, call_mcp_tool, invoke_subagent were offered to the seat (init event); none was called"
+ },
+ "blindness_coordinator": "read: SEAT files, the cross-model-seats skill and wrapper, Mathlib checkout metadata, names and topic-grep counts under ~/.gemini. Deviation: coordinator read the one-line lean-toolchain file of the named host pod and listed its .lake/packages (a symlink) to confirm v4.35.0; no Lean source there opened. No barred folder opened.",
+ "brief_deviation": "names \"The authors\" instead of the owner, because no real name may go in a file or a request to an outside service; the lab fills it in at landing (that changes the file hash)",
+ "landing": {
+  "seat_file_sha256": "6257e8d65286eb95f3c43ffbaca4f2ba294a86ab1cde22e758a9418a17c51437",
+  "committed_file_sha256": "973f4929d5f72e5f7e21afc24718588de46f84b7bb5ebe5be1f586e5ba58cc2c",
+  "coordinator_edit": "copyright header only: line 2 names the owner instead of \"The authors\", and the \"Authors:\" line is added; no declaration, statement or proof changed",
+  "compiled_in_pod_tree": {
+   "command": "lake build OptimalApproximantsOq6MultipleZeros.SpecBlind OptimalApproximantsOq6MultipleZeros.SpecEquiv",
+   "exit": 0,
+   "jobs": 2505,
+   "log_sha256": "710f006d8c5e62b047b009db3738e777c3c705c5cadb441a254752af0596a37f"
+  },
+  "spec_relation": "the Spec revision of 2026-11-30 (six more theorems) postdates this blind file"
+ },
+ "merge_2026_12_01": {
+  "why": "ourotrix check-lean reads one SpecBlind.lean; the 2026-12-01 Spec section needed blind counterparts, written by two further locked seats",
+  "tool": "merge_blind.py OUT part1 part2 part3: union of the parts' public import lines as the header; each part's text from the line after its `set_option autoImplicit false` to its end, byte-for-byte, under a comment naming the part file and its sha256, followed by `end` closing the part's open section",
+  "parts": [
+   {
+    "part": "part 1",
+    "file_sha256": "973f4929d5f72e5f7e21afc24718588de46f84b7bb5ebe5be1f586e5ba58cc2c",
+    "provenance": "SpecBlind.provenance.json (this file, above)"
+   },
+   {
+    "part": "part 2",
+    "file_sha256": "2f97105c05cc85f1f10b19e4117ae5c740c760aa1107e682d91f789859d73213",
+    "provenance": "SpecBlind.part2-thmB.provenance.json"
+   },
+   {
+    "part": "part 3",
+    "file_sha256": "014fc083ab81766741a9bb494afa465f656ea54d2a9345c1fc6c5ff67c1fcff7",
+    "provenance": "SpecBlind.part3-lemmas.provenance.json"
+   }
+  ],
+  "merged_file_sha256": "edb7ac590910767a7be43108f5eba31021895658f9db9b9fbfc4465d2b4e1f18",
+  "part_files_kept_at": "lean-factory-apprentice-1 run root oq6/blind-parts/ (the lab's .runs, not deposited)"
+ }
+}

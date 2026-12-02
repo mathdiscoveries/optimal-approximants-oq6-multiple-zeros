@@ -1,0 +1,68 @@
+{
+  "role": "lean-auditor-blind",
+  "family": "google",
+  "model": "gemini-4-neon-xhigh",
+  "harness": "agy",
+  "spec_authors": {
+    "theorems_1_to_8": {
+      "model": "gpt-6.2-astra",
+      "family": "openai"
+    },
+    "section_2026_12_01": {
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "freeze_commit": "494b072"
+    },
+    "section_2026_12_02_supporting_lemmas": {
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "session_id": "3b0323f1-ed0d-43fa-a3c9-3d0aa543a512",
+      "freeze_commit": "d81ac7d"
+    }
+  },
+  "turn1_sixteen_theorems": {
+    "session_id": "0bb10b85-5ed3-4e83-87e8-93c3dfa063f6",
+    "locked": true,
+    "pinned_commit": "4492675",
+    "sources_sha256": "6c49ba6a1a60173689d28fb7f0d11c58fd0addf9b7b27d69a6850268ec608bfb",
+    "first_reading_sha256": "c8224520e77cc600bdc056d5037f5a18b055866cd861f3ad14ce7ab303798c06",
+    "verdict": "PASS",
+    "blocking_reds": 0,
+    "claims_exact": 21,
+    "claims_different": 1,
+    "footguns_signed_off": 112
+  },
+  "turn2_supporting_lemmas_addendum": {
+    "session_id": "0bb10b85-5ed3-4e83-87e8-93c3dfa063f6",
+    "started": "2026-12-02T02:30:18-0700",
+    "finished": "2026-12-02T02:41:56-0700",
+    "exit": 0,
+    "locked": false,
+    "resumed_from": "0bb10b85-5ed3-4e83-87e8-93c3dfa063f6",
+    "brief_sha256": "435b15fa5ea4ad221354a7ab73c29c6fd15ac645edebebb28154d2146a59208b",
+    "input_manifest_sha256": "e2b8070efe301414c2ca8b3e0c9810bfc51d6c5f6dec8deb9292841f07dec306",
+    "pinned_commit": "7b22425",
+    "spec_commit": "d81ac7d",
+    "sources_sha256": "f8df4ac17bfec5a3637fc44743397a4e33173d15517a73b2ee7a0b0840ca3b6c",
+    "packet_sha256": "243372b31924db009ceec94380692cc1a59790b0f457557e980145af76a22340",
+    "first_reading_a3_sha256": "b92fa3540cebe58dcb2eba4003e465d827472841932cbc1418c1be2d9cd90f71",
+    "verdict": "PASS",
+    "blocking_reds": 0,
+    "claims_total": 30,
+    "claims_exact": 29,
+    "claims_different": 1,
+    "supporting_lemmas_exact": 8,
+    "footguns_signed_off": 170,
+    "fidelity_json_sha256": "85d2e9fc3a9f7444fc1d67deb9b178c0f56dbd947e0ba09ea37d0e107b7f9006",
+    "audit_md_sha256": "393a8cd7786dcd64c18ff10147ba0a9a176b032def3ac5d3e801a82cdea11585",
+    "seat_log_sha256": "492c0a76d318264937bc90e6d9393f2d72d624daf41f007e0fdabab9cbc721fd"
+  },
+  "backtranslation": {
+    "session_id": "66ef3488-d2fb-4069-893f-cae15d019aa6",
+    "family": "google",
+    "model": "gemini-4-neon-xhigh",
+    "packet_sha256": "243372b31924db009ceec94380692cc1a59790b0f457557e980145af76a22340",
+    "sha256": "d069aa38405407652fe308a6fe385dfd900584f06ff6c55f58158d135efe3491"
+  },
+  "same_family_disclosure": "SpecBlind Part 4 (028a4e27), back-translation v2 (66ef3488), and the auditor (0bb10b85) are all Google family (gemini-4-neon-xhigh), each in a separate session; all Spec authors are OpenAI (theorems 1-8) or Anthropic (2026-12-01 and supporting-lemma sections)."
+}

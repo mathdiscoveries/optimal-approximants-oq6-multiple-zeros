@@ -1,0 +1,950 @@
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.all_iff_diverges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.compactConvergence_of_diverges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.compactConvergence_of_exterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.diverges_of_compactConvergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.diverges_of_one_sub_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.exists_energy_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.exists_energy_mul_recip_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.exists_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.index_mul_inv_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.inv_le_of_doubling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.noInteriorZero_one_sub_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.norm_coeff_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.not_noBoundaryZero_one_sub_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.one_sub_X_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.power_adjacentRatio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.power_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.power_diverges_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.power_doubling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.power_normalizedPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.recip_bounded_of_not_diverges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.recip_double_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.recip_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.recip_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.recip_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.sum_norm_coeff_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.tendsto_energy_of_exterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.wienerNorm_add_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.wienerNorm_eq_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.wienerNorm_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.wienerNorm_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA01Proof.wienerNorm_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.cubicAsymptotic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.cubicWeight_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.cubicWeight_ratio_unbounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.cubic_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.cubic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.cubic_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.cubic_sqrtWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.endpoint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.exists_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.gramInv_col_two' depends on axioms: [propext, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.gramInv_gramShift_gramInv_zero_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.gramInv_mul_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.gramShift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.gram_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.gram_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.gram_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.gram_inv_gramShift_gram_inv_zero_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.gram_mul_gramInv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.integrableOn_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.integrableOn_exp_mul_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.integral_exp_mul_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.natDegree_cubic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.node_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.one_le_natCast_rpow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.residual_eval_im' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.rpow_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.scale_mul_slope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.scale_mul_top_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.slope_eq_inv_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.tendsto_altMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.tendsto_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.tendsto_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.tendsto_norm_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.tendsto_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.tendsto_scale_mul_top_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.tendsto_sqrt_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.tendsto_step_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.tendsto_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.tendsto_wienerNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.top_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.top_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.top_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.top_succ_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.CA02Proof.two_le_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.IsOptimal.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.IsOptimal.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.IsOptimal.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Support.boundary_energy_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Support.compact_convergence_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Support.cubicWeight_not_doubling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Support.cubic_reciprocal_diverges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Support.cubic_weight_antitone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Support.cubic_weight_normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Support.cubic_weight_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Support.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Support.norm_eval_le_wiener' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Support.residual_eval_at_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Support.wiener_sq_le_reciprocal_mul_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.abs_expMoment_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.abs_topMoment_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.alternating'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.alternating_isBigO' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.bracket_isBigO' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.cubic_two_term_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.endpointLead_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.endpointMain_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.endpoint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.endpoint_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.endpoint_two_term_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.eq_sum_choose_of_fwdDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.errDel_sq_isBigO_errEps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.errEps_isBigO_errDel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.eventually_one_le' depends on axioms: [propext, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.eventually_one_le_scaleU' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.eventually_scale_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.exists_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.exists_poly_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.expMoment_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.expMoment_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.expTail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.expTail_le_inv_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.expTail_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.exp_isBigO_errEps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.factorialHankel_inv_apply_last' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.factorialHankel_inv_apply_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.factorialHankel_inv_apply_zero_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.factorialHankel_inv_comm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.factorialHankel_inv_last_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.factorialHankel_inv_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.factorialHankel_inv_zero_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.factorialHankel_isUnit_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.factorialHankel_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.factorial_add_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.fwdDiff_iter_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.half_lt_topNode_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.inv_momMat_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.inv_scaleL_isBigO_errEps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.inv_scaleU_isBigO_errDel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.inv_sq_isBigO_errEps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.inv_sub_inv_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.isBigO_expTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.isBigO_matrix_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.isBigO_matrix_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.isBigO_topMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.kernelCoeff_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.laguerre_entries'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.laguerre_two'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.momMat_sub_isBigO' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.moments'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.mulVec_momRhs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.natCast_rpow_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.natDegree_onePow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.onePow_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.onePow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.onePow_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.one_le_scaleL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.pow_inv_scaleU_isBigO_errEps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.pow_inv_scaleU_isBigO_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.power_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.scaleL_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.scaleL_mul_scaleU' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.scaleL_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.scaleU_eq_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.scaleU_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.stretchedWeight_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.stretchedWeight_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.sum_coeff_mul_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.sum_expectedTerm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.sum_factorial_mul_inv_apply_last' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.sum_range_choose_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.sum_range_choose_mul_choose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.sum_range_neg_one_pow_choose_mul_choose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.summable_expMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.summable_expTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.tendsto_errDel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.tendsto_errEps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.tendsto_inv_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.tendsto_inv_scaleL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.tendsto_inv_scaleU' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.tendsto_momMat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.tendsto_natCast_rpow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.tendsto_scaleL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.tendsto_scaleU' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.threshold_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.topExponent_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.topExponent_second_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.topNode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.topNode_le_topExponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.topNode_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.topNode_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.topRatio_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.topRatio_le_exp_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.topRatio_mul_stretchedWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.topRatio_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.ThmBProof.top_weight'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.all_polynomials_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.all_polynomials_criterion_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.alternating_bound_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.alternating_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.boundary_energy_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.compact_convergence_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.constant_one_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.constant_one_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.constant_weight_adjacentRatio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.constant_weight_doubling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.constant_weight_normalizedPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.constant_weight_sqrtWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.cubicAsymptotic_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.cubicWeight_eq_stretchedWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.cubicWeight_not_doubling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.cubic_boundary_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.cubic_cyclic_iff_hardyCyclic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.cubic_eq_onePow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.cubic_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.cubic_reciprocal_diverges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.cubic_residual_consequences' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.cubic_two_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.cubic_weight_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.cubic_weight_fails_doubling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.cubic_weight_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.cubic_weight_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.cyclic_cubic_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.cyclic_iff_hardyCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.cyclic_iff_polynomial_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.doubling_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.doubling_criterion_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.endpointLead_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.endpointLead_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.endpointLead_one_half_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.endpointLead_two_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.endpointSecond_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.endpointSecond_cubic_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.endpointSecond_div_scaleU_cubic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.endpointSecond_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.endpoint_two_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.endpoint_two_term_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.energy_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.energy_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.energy_one_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.exists_isOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.exists_optimalSequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.expMoment_half_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.expMoment_half_one_zero_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.expTail_half_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.expTail_half_one_zero_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.factorialHankel_one_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.factorialHankel_two_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.forOptimal_energy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.hardyCyclic_iff_polynomial_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.isOptimal_iff_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.isOptimal_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.laguerre_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.laguerre_entries_nonvacuous' does not depend on any axioms
+'OptimalApproximantsOq6MultipleZeros.laguerre_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.moments_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.natDegree_residual_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.noBoundaryZero_X_sub_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.norm_eval_le_wiener' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.not_adjacentRatio_two_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.not_compactConvergence_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.not_cubicAsymptotic_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.not_cyclic_of_boundary_of_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.not_forOptimal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.not_isOptimal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.not_noBoundaryZero_one_sub_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.not_noInteriorZero_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.not_normalizedPositive_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.not_optimalSequence_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.not_reciprocalDiverges_two_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.not_sqrtWindow_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.onePow_two_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.one_sub_X_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.one_sub_X_noInteriorZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.optimal_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.optimal_existsUnique_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.polynomial_multiplier_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.power_weight_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.power_weight_criterion_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.residual_eval_at_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.residual_zero_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.scaleL_half_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.scaleL_half_one_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.scaleU_half_hundred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.scaleU_half_one_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.stretchedWeight_half_one_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.stretchedWeight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.threshold_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.topAlternating_half_one_zero_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.topAlternating_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.topExponent_half_one_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.topExponent_half_one_one_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.topMoment_half_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.topMoment_half_one_zero_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.topNode_half_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.topNode_half_one_one_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.topNode_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.topRatio_half_one_one_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.topRatio_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.top_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.top_weight_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.wienerNorm_one_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.wiener_sq_le_reciprocal_mul_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.zero_admissible_and_residual_converges_on_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma11Proof.continuous_sampleForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma11Proof.cross_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma11Proof.eval_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma11Proof.gram_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma11Proof.norm_cross_sum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma11Proof.norm_one_sub_mul_sum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma11Proof.norm_pow_sub_pow_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma11Proof.norm_sq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma11Proof.norm_sum_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma11Proof.sampleForm_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma11Proof.sampleForm_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma11Proof.sampleForm_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma11Proof.sampleForm_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma11Proof.sample_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma11Proof.sq_sum_sum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma11Proof.sum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma11Proof.sum_range_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma12Proof.block_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma12Proof.coe_sup_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma12Proof.good_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma12Proof.icc_eq_ico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma12Proof.sum_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma12Proof.sum_mul_le_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma12Proof.weight_cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma13Proof.exists_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma13Proof.exteriorRho_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma13Proof.lemma13_part1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.card_idx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.coeff_comp_natDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.coeff_theta_iter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.comb_eq_expPoly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.diffStep_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.diffStep_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.dvd_theta_iter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.eq_zero_of_rec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.exists_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.expPoly_diffStep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.expPoly_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.expPoly_insert_of_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.gramInner_add_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.gramInner_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.gramInner_smul_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.gramInner_sub_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.initMap_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.initMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.initMap_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.isRepresenter_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.lt_of_mem_idx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.norm_gramInner_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.rec_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.rec_pmode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.rec_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.representer_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.sum_coeff_X_pow_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.sum_coeff_mul_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.Lemma7Proof.sum_coeff_mul_pow_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.X_sub_two_natDegree_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.X_sub_two_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.X_sub_two_noInteriorZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.constant_weight_doublingConst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.constant_weight_reciprocalDiverges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.lemma10_no_circle_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.lemma10_no_circle_zero_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.lemma11_block_gram_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.lemma11_block_gram_bound_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.lemma12_dyadic_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.lemma12_dyadic_blocks_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.lemma13_exterior_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.lemma13_exterior_zeros_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.lemma13_of_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.lemma14_convergence_off_circle_zeros' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.lemma14_convergence_off_circle_zeros_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.lemma7_gram_representation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.lemma7_gram_representation_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.lemma8_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.lemma8_necessity_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.lemma9_polynomial_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.lemma9_polynomial_growth_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.one_sub_X_circleZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.blockBetaSq_one_sub_X_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.blockBetaSq_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.blockBeta_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.blockBeta_one_zero_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.blockGramBound_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.blockLength_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.blockLength_pair_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.blockMass_one_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.blockMass_one_pair_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.blockRms_const_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.blockRms_const_one_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.blockSupAbs_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.blockSupAbs_one_zero_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.blockSupDiff_X_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.blockSupDiff_X_zero_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.circleFamily_zero_one_sub_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.circlePart_one_sub_X_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.circlePart_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.dyadicBlocksAux_base' does not depend on any axioms
+'OptimalApproximantsOq6MultipleZeros.dyadicBlocksAux_base_ne' depends on axioms: [propext]
+'OptimalApproximantsOq6MultipleZeros.dyadicBlocks_two_two' depends on axioms: [propext]
+'OptimalApproximantsOq6MultipleZeros.dyadicBlocks_two_two_ne' depends on axioms: [propext]
+'OptimalApproximantsOq6MultipleZeros.exteriorPart_X_sub_two_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.exteriorPart_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.exteriorRho_X_sub_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.exteriorRho_X_sub_two_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.gammaNorm_X_sub_two_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.gammaNorm_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.gramInner_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.gramInner_one_zero_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.gramNorm_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.gramNorm_one_zero_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.isRepresenter_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.not_blockGramBound_too_large_c' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.not_circleFamily_X_one_sub_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.not_doublingConst_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.not_isRepresenter_one_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.one_mem_circleZeros_one_sub_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.one_mem_zeroSet_one_sub_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.one_not_mem_evalSqSet_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.one_not_mem_exteriorZeros_one_sub_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.one_not_mem_gramSpace_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.partialSum_one_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.partialSum_one_one_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.recipWeight_two_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.recipWeight_two_zero_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.restrictN_const_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.restrictN_const_one_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.two_mem_exteriorZeros_X_sub_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.two_not_mem_circleZeros_X_sub_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.zeroMode_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.zeroMode_one_zero_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.zero_mem_evalSqSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.zero_mem_gramSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalApproximantsOq6MultipleZeros.zero_not_mem_zeroSet_one_sub_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

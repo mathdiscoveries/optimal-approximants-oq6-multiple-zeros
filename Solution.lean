@@ -8,7 +8,7 @@ module
 public import OptimalApproximantsOq6MultipleZeros
 
 /-!
-# Palomar Solution: Optimal polynomial approximants with repeated boundary zeros: a criterion under the doubling condition and a cubic counterexample
+# Palomar Solution: optimal polynomial approximants with repeated zeros
 
 Re-exports the proved theorems of `OptimalApproximantsOq6MultipleZeros` matching `Challenge.lean`
 (`comparator.json`). Zero `sorry`, zero `native_decide`, standard axioms only.

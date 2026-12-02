@@ -1,0 +1,24 @@
+{
+ "family": "google",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "xhigh (in the model name)",
+ "brief": "seats/backtranslation-v2/brief.md",
+ "brief_sha256": "6e83cf69eda2ba7583d6d333e6367906a08ee8d91516c65c722026859d1cbbcc",
+ "resumed_from": "",
+ "session_id": "66ef3488-d2fb-4069-893f-cae15d019aa6",
+ "seat": "run_seat.sh -f gemini -L (locked), fresh session, launched by lean-factory-apprentice-1; folder holds only brief.md and the packet",
+ "spec_author_family": "openai (theorems 1-8), anthropic (2026-12-01 section and the supporting-lemma section)",
+ "packet_sha256": "243372b31924db009ceec94380692cc1a59790b0f457557e980145af76a22340",
+ "backtranslation_sha256": "d069aa38405407652fe308a6fe385dfd900584f06ff6c55f58158d135efe3491",
+ "seat_log_sha256": "074dcd526ba3bd8e933087c5d69f360fc2a358868daadde4920c4a564284afe9",
+ "paths_outside_seat": [
+  "/Users/tyler/.gemini/antigravity-cli/brain/66ef3488-d2fb-4069-893f-cae15d019aa6/.system_generated/steps/12/output.txt.\\n\\nHere",
+  "/Users/tyler/.gemini/antigravity-cli/brain/66ef3488-d2fb-4069-893f-cae15d019aa6/.system_generated/steps/20/output.txt.\\n\\nHere",
+  "/Users/tyler/la"
+ ],
+ "log_audit": "Outside the seat folder the log names only the agy harness's own step-output files under ~/.gemini/antigravity-cli/brain/<session>/ and one truncated path fragment; no lab, repo or source file",
+ "note": "Supersedes the back-translation of packet a667d1f5 (16 theorems): this packet holds all 24 Spec theorems and 62 definitions, including the supporting Lemmas 7 to 14. The blind Spec parts were also written by google models, in different sessions.",
+ "started": "2026-12-02T00:56:05-0700",
+ "finished": "2026-12-02T01:09:13-0700",
+ "exit": "0"
+}

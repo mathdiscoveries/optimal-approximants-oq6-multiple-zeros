@@ -1,6 +1,6 @@
-name = "OptimalApproximantsOq6MultipleZeros"
+name = "optimal_approximants_oq6_multiple_zeros"
 version = "0.1.0"
-defaultTargets = ["OptimalApproximantsOq6MultipleZeros", "Challenge", "Solution"]
+defaultTargets = ["OptimalApproximantsOq6MultipleZeros"]
 
 [leanOptions]
 autoImplicit = false
@@ -16,8 +16,6 @@ name = "OptimalApproximantsOq6MultipleZeros"
 
 [[lean_lib]]
 name = "Challenge"
-roots = ["Challenge"]
 
 [[lean_lib]]
 name = "Solution"
-roots = ["Solution"]

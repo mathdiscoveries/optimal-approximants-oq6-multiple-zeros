@@ -1,0 +1,20 @@
+{
+ "deliverable": "Spec.lean section 'Supporting lemmas (Draft 3, Lemmas 7 to 14)' (seat file SpecSupport.lean, appended byte-identical except its trailing imports comment, whose three imports were added to the import block)",
+ "family": "anthropic",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "session_id": "3b0323f1-ed0d-43fa-a3c9-3d0aa543a512",
+ "started": "2026-12-01T23:50:14-0700",
+ "finished": "2026-12-01T23:58:25-0700",
+ "exit": 0,
+ "runner": "run_seat.sh -f claude -m claude-opus-5-5 -e high -K off -A -L (locked, fresh session) via ourotrix slot run",
+ "inputs": {
+  "theorem.md": "588f79384376a54efc718dd018c5a58fb29b73acee488ec9e9054cd80ba245aa",
+  "Spec-existing.lean": "775f4f1d83e761ed654f37c06fb6c14b3edd40bc14fedf0b0bb0e67dd7b1df3c",
+  "brief.md": "baca6d7b50bab05e82d2905cc11f08c1dfdd0d5250dc5173cadf37e36f10ecfd"
+ },
+ "seat_file_sha256": "e31d04af29e196b064db5a2796bf515b229dbf8111f2f7c3937f296215e710aa",
+ "notes_sha256": "2aeff94f4d51ade31666997b31ce25e36c3e5bafb8d6e3c9f2526ea7078f6180",
+ "independence": "the seat read only its folder (verbatim Draft 3 excerpts and the frozen Spec.lean) and Mathlib source; it saw no proof and no draft statement; its family differs from the google back-translator and auditor",
+ "elaboration": "elaborated by the coordinator with lake env lean (Lean v4.35.0, Mathlib 56a0058) with no change: only declaration-uses-sorry warnings"
+}

@@ -1,0 +1,847 @@
+% BEGIN OUROPEN GENERATED FRONTMATTER (managed from paper.toml — do not hand-edit)
+\documentclass{hughes-article}
+
+\seriesaccent{MATHDISCOVERIES}
+\seriesmain{Complex Analysis Preprint}
+\articletype{Research Preprint}
+\draftnotice{AI-assisted preprint. No human mathematician has yet refereed the proof.}
+
+\title{Optimal polynomial approximants with repeated boundary zeros: a criterion under the doubling condition and a cubic counterexample}
+\pdftitletext{Optimal polynomial approximants with repeated boundary zeros: a criterion under the doubling condition and a cubic counterexample}
+
+\author{Tyler B.\ Hughes}
+\affiliations{Independent Researcher, United States}
+\suppinfo{}
+
+\graphicalabstract{%
+  \includegraphics[width=0.8\linewidth]{figures/hero.png}%
+}
+
+\abstracttext{%
+  For a polynomial $f$ zero-free in $\mathbb{D}$, let $q_n$ be the optimal polynomial approximant of $1/f$ in $H^2_\omega$, $\omega_k/\omega_{k+1}\to 1$. Bénéteau and Centner's Open Question 6 (OQ6) asks for which weights $1 - q_n f\to 0$ uniformly on compact subsets of $\overline{\mathbb{D}}\smallsetminus Z(f)$. For arbitrary zero multiplicities, we answer OQ6 under the doubling condition (BMS (28)): convergence holds exactly when $f$ has no zero on $\mathbb{T}$ or $\sum 1/\omega_k = \infty$. For $f = (1-z)^3$, $\omega_k = \exp(-k^{2/5})$ and $N = n+3$, $(-1)^N(1-q_nf)(-1) = \tfrac{2}{125}N^{1/5} + \tfrac{6}{125}N^{-1/5} + O(N^{-2/5})$ and Wiener norms diverge while $\|1-q_nf\|_\omega\to 0$, refuting Acuaviva--Seco's stated expectation (arXiv v1, p.~23). We prove the endpoint law for $(1-z)^m$ ($m \ge 1$) and $\exp(-k^\alpha)$ ($0<\alpha<1$), two-term for $\alpha<1/2$, with threshold $m\alpha = 1$. By our computation, Søvik's lemma implies unbounded $1-q_nf$ on $\mathbb{T}$ for $(1-z)^2$ and his block weight, along a subsequence. AI systems generated and checked the work. No human mathematician has yet refereed the proof. Companion page and archive: \url{https://mathdiscoveries.org/results/optimal-approximants-oq6-multiple-zeros}.%
+}
+
+\input{numbers.gen.tex}
+\input{trust-boundary.gen.tex}
+\verificationscope{\tbVerificationScope}
+
+\msccodes{30H10, 41A10, 47A16}
+\keywords{optimal polynomial approximant, weighted Hardy space, cyclic function, doubling condition, boundary zero, Laguerre polynomial}
+\footerleft{AI-assisted preprint $\cdot$ Not yet journal-refereed}
+\footerright{mathdiscoveries.org (2026)}
+\titleformat{\section}[block]{\raggedright\sffamily\bfseries\fontsize{9.5}{11.5}\selectfont\color{hcsNavy}}{{\color{hcsNavy}\rule[0.3pt]{5.5pt}{5.5pt}}\hspace{5pt}\thesection.\hspace{4pt}}{0pt}{}
+\titleformat{name=\section,numberless}[block]{\raggedright\sffamily\bfseries\fontsize{9.5}{11.5}\selectfont\color{hcsNavy}}{{\color{hcsNavy}\rule[0.3pt]{5.5pt}{5.5pt}}\hspace{5pt}}{0pt}{}
+% END OUROPEN GENERATED FRONTMATTER
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\cD}{\overline{\mathbb{D}}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1, #2\rangle}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\BMS}{\textup{(28)}}
+\begin{document}
+\maketitle
+
+% =============================================================================
+\section{Introduction and Main Results}\label{sec:intro}
+% =============================================================================
+
+Let $\omega = (\omega_k)_{k\ge 0}$ be positive weights with $\omega_0 = 1$,
+and let $H^2_\omega$ be the space of power series $g = \sum g_k z^k$ with
+$\nrm{g}_\omega^2 = \sum_k \omega_k |g_k|^2 < \infty$. For a polynomial $f$
+and $n \ge 0$, the optimal polynomial approximant $q_n$ of $1/f$ minimizes
+$\nrm{1 - qf}_\omega$ over polynomials $q$ of degree at most $n$, and
+$r_n = 1 - q_n f$ is the residual. Under the standing hypothesis
+\begin{equation}\label{eq:ar}
+\omega_k > 0,\qquad \omega_0 = 1,\qquad \omega_k/\omega_{k+1} \to 1,
+\end{equation}
+Bénéteau and Centner asked~\cite[Open Question~6, p.~24]{bc2021}:
+
+\begin{quote}
+\emph{Suppose $f$ is a polynomial with zeros $Z(f)$ in the complement of
+$\D$ and let $q_n$ be the $n$-th opa of $1/f$ in $H^2_\omega$. For which
+weights $\{\omega_k\}_{k\in\N}$ is it true that $1 - q_n f$ converges to
+$0$ uniformly on compact subsets of $\cD \smallsetminus Z(f)$?}
+\end{quote}
+
+For simple zeros on $\T$, Bénéteau, Manolaki and Seco proved convergence
+when $\omega$ is monotone, $\sum 1/\omega_k = \infty$, and
+\begin{equation}
+C^{-1}\omega_j \le \omega_k \le C\omega_j \qquad (0 \le j \le k \le 2j+1)
+\tag{28}
+\end{equation}
+\cite[Theorem~6.1]{bms2021}. Acuaviva and Seco proved it for simple zeros
+on or outside $\T$ under their Definition~1.2 ($\omega$ monotone,
+$\omega_0 = 1$, $\omega_n/\omega_{n-\sqrt{n}} \to 1$,
+$\sum 1/\omega_k = \infty$)~\cite[Theorem~1.5]{as2022}, with bounded Wiener
+norms $\sum_k |[z^k] r_n|$~\cite[Theorem~1.4]{as2022}; of removing the
+requirement that the zeros be simple they wrote ``we believe this to be
+possible''~\cite[\S5, p.~23]{as2022}.
+
+Throughout, $f$ is a nonzero complex polynomial with no zero in $\D$,
+of any zero multiplicities. We write
+$d = \deg f$, $N = n + d$, $W_k = 1/\omega_k$ and
+$S_N = \sum_{k=0}^N W_k$. ``Compact convergence for $f$'' means that
+$\sup_K |r_n| \to 0$ for every nonempty compact set
+$K \subseteq \{z : |z| \le 1,\ f(z) \ne 0\}$.
+
+\begin{highlightbox}
+\begin{theorem}[Criterion under the doubling condition]\label{thm:doubling}
+Let $\omega$ satisfy \eqref{eq:ar} and \BMS. Then compact convergence for
+$f$ holds if and only if $f$ has no zero on $\T$ or
+$\sum_{k\ge 0} 1/\omega_k = \infty$.
+\end{theorem}
+\begin{theorem}[A cyclic cubic]\label{thm:cubic}
+Let $f(z) = (1-z)^3$, $\omega_k = \exp(-k^{2/5})$ and $N = n+3$. Then
+$\omega$ is positive and nonincreasing with $\omega_0 = 1$,
+$\omega_n/\omega_{n-\sqrt{n}} \to 1$ and $\sum_{k\ge 0} 1/\omega_k = \infty$;
+$f$ is cyclic in $H^2_\omega$; and
+\[
+\lim_{n\to\infty}\frac{(-1)^N r_n(-1)}{N^{1/5}} = \val{leadConst},
+\qquad
+\sum_{k=0}^N |[z^k] r_n| \to \infty.
+\]
+\end{theorem}
+\end{highlightbox}
+
+Theorem~\ref{thm:doubling} answers OQ6 under \BMS{} for zeros of every
+multiplicity, without monotonicity. The weight properties in
+Theorem~\ref{thm:cubic} are the clauses of Definition~1.2
+of~\cite{as2022}, so for a cyclic $f$ with a triple zero both conclusions
+of their Theorems~1.4 and~1.5 fail, refuting their stated expectation
+(arXiv v1); their theorems assume simple zeros and stand. This
+identification is outside the Lean~4 count.
+
+By our computation, Søvik's earlier Lemma~3~\cite{sovik2026} gives
+residuals unbounded on $\T \smallsetminus Z(f)$ under \eqref{eq:ar} for
+$(1-z)^2$, a block weight outside Definition~1.2, and a subsequence
+(Section~\ref{sec:prior}). Theorem~\ref{thm:general} and
+Corollary~\ref{cor:threshold}, the other main results, give the law for
+every $(1-z)^m$ and $\exp(-k^\alpha)$, threshold $m\alpha = 1$.
+
+\begin{corollary}[All polynomials at once]\label{cor:all}
+Let $\omega$ satisfy \eqref{eq:ar} and \BMS. Compact convergence holds for
+every nonzero polynomial $f$ without zeros in $\D$ if and only if
+$\sum_k 1/\omega_k = \infty$; for the converse it suffices to test
+$f(z) = 1 - z$.
+\end{corollary}
+
+\begin{corollary}[Power weights]\label{cor:power}
+Let $\omega_k = (k+1)^a$ with $a \in \mathbb{R}$. If $f$ has a zero on $\T$,
+compact convergence for $f$ holds if and only if $a \le 1$. If $f$ has no
+zero on $\T$, it holds for every $a$.
+\end{corollary}
+
+\begin{table}[!htbp]
+\centering
+\caption{Compact convergence of $r_n$ on $\cD \smallsetminus Z(f)$.}
+\label{tab:compare}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}@{}}
+\toprule
+Source & Weights & Zeros; conclusion \\
+\midrule
+\cite[Thm~6.1]{bms2021} & monotone, $\sum 1/\omega_k = \infty$, \BMS & simple, on $\T$; convergence \\
+\cite[Thm~1.5]{as2022} & Definition~1.2 & simple; convergence \\
+Theorem~\ref{thm:doubling} & \eqref{eq:ar}, \BMS & any; convergence $\Leftrightarrow$ no zero on $\T$ or $\sum 1/\omega_k = \infty$ \\
+Theorem~\ref{thm:cubic} & $\exp(-k^{2/5})$, Definition~1.2 & $(1-z)^3$; $|r_n(-1)| \to \infty$ \\
+Thm~\ref{thm:general}, Cor.~\ref{cor:threshold} & $\exp(-k^\alpha)$, $0<\alpha<1$ & $(1-z)^m$; convergence $\Leftrightarrow$ $m\alpha < 1$ \\
+\cite[Lem~3]{sovik2026} & block weight~(2) & $(1-z)^2$; $|r_n| \to \infty$ on $\T\smallsetminus\{1\}$, subsequence (our computation) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/discovery_architecture.png}
+\caption{Discovery and proof architecture: what was found, how AI systems
+found it (the criterion under \BMS{} first, then the cubic as a test
+of~\cite[p.~23]{as2022}, then Theorem~\ref{thm:general}), and how each part
+is proved (Sections~\ref{sec:proofs} and~\ref{sec:trust-boundary}). Script:
+\texttt{figures/make\_discovery\_architecture.py}.}
+\label{fig:arch}
+\end{figure*}
+
+Table~\ref{tab:compare} and Figure~\ref{fig:arch} place the results; the
+box solves the Gram system of Lemma~\ref{lem:kernel} for $(1-z)^3$ and
+$\omega_k = 1/(k+1)$.
+
+\begin{pythonbox}{Concept in Action (run verbatim by \texttt{compute.py})}
+\begin{Verbatim}
+from fractions import Fraction as F
+for N in (10, 20, 40):  # f = (1 - z)^3, W_k = k + 1
+    m = [sum(k**i * (k + 1) for k in range(N + 1))
+         for i in range(5)]
+    x = [m[2] * m[4] - m[3]**2, m[2] * m[3] - m[1] * m[4],
+         m[1] * m[3] - m[2]**2]  # first column of adj(A)
+    d = m[0] * x[0] + m[1] * x[1] + m[2] * x[2]
+    c = [F((k + 1) * (x[0] + x[1] * k + x[2] * k * k), d)
+         for k in range(N + 1)]
+    print(N, c[0], sum((-1)**k * y for k, y in enumerate(c)))
+\end{Verbatim}
+\end{pythonbox}
+
+Rounded down, $r_n(0) = \nrm{r_n}_\omega^2$ is $\val{boxRzero10}$,
+$\val{boxRzero20}$, $\val{boxRzero40}$ and $r_n(-1)$ is
+$\val{boxRminus10}$, $\val{boxRminus20}$, $\val{boxRminus40}$, decaying
+as Theorem~\ref{thm:doubling} predicts. First, Section~\ref{sec:setup} sets
+up; second, Section~\ref{sec:proofs} proves; third,
+Sections~\ref{sec:trust-boundary}--\ref{sec:prior} give the rest.
+
+% =============================================================================
+\section{Definitions and Setup}\label{sec:setup}
+% =============================================================================
+
+Weights are positive with $\omega_0 = 1$; \BMS{} is the doubling
+condition of~\cite[\S6]{bms2021}, with constant $C \ge 1$. We write
+$[z^k]g$ for the $k$-th coefficient of $g$ and $P_n$ for the polynomials
+of degree at most $n$ (with $0$); $\nrm{\cdot}_\omega$ is a Hilbert norm
+on $P_N$.
+
+\begin{proposition}[Existence, uniqueness, and injectivity]\label{prop:exists-unique}
+For every nonzero complex polynomial $f$, multiplication $p \mapsto pf$ is
+injective; for every positive weight $\omega$ with $\omega_0 = 1$ and every
+$n \ge 0$, there is a unique polynomial $q_n \in P_n$ minimizing
+$\nrm{1 - qf}_\omega$.
+\end{proposition}
+
+\begin{proof}
+$\C[z]$ is an integral domain, so $p \mapsto pf$ is injective, and $q_nf$
+is the orthogonal projection of $1$ onto the finite-dimensional subspace
+$fP_n$ of $(P_N, \nrm{\cdot}_\omega)$.
+\end{proof}
+
+\begin{lemma}[Zero admissibility and empty compact sets]\label{lem:zero-empty}
+For every $n \ge 0$, the zero polynomial has degree at most $n$ (so
+$0 \in P_n$); for every polynomial $f$ and sequence $(q_n)$, the residuals
+$r_n = 1 - q_n f$ converge uniformly to $0$ on the empty set $\emptyset$.
+\end{lemma}
+
+\begin{proof}
+Both hold by definition of $P_n$ and vacuity over $\emptyset$.
+\end{proof}
+
+If $f$ is constant, $r_n = 0$; otherwise $f(0) \ne 0$, so $\{0\}$ is
+admissible.
+
+\begin{lemma}[Gram representation]\label{lem:kernel}
+Let $f$ have distinct zeros $\lambda$ with multiplicities $m_\lambda$, and
+let $E$ be the space of functions on $\{0,\dots,N\}$ spanned by
+$k \mapsto \cj{\lambda}^k k^h$ with $0 \le h < m_\lambda$. Give $E$ the
+inner product $\ip{a}{b}_W = \sum_{k=0}^N W_k\, a(k)\cj{b(k)}$, and let
+$p \in E$ be the vector with $\ip{p}{a}_W = \cj{a(0)}$ for every $a \in E$.
+Then
+\begin{gather*}
+[z^k] r_n = W_k\, p(k) \quad (0 \le k \le N),\\
+\nrm{r_n}_\omega^2 = r_n(0) = p(0) = \sup_{a\in E,\ \nrm{a}_W \le 1}
+|a(0)|^2 .
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+Let $r$ have degree at most $N$ and coefficients $c_k$. Then
+$1 - r \in fP_n$ if and only if $f \mid 1 - r$, that is, $r(\lambda) = 1$
+and $r^{(h)}(\lambda) = 0$ for $1 \le h < m_\lambda$ at every zero. Since
+$\lambda^h r^{(h)}(\lambda) = \sum_k c_k\, k(k-1)\cdots(k-h+1)\,\lambda^k$,
+$\lambda \ne 0$, and these falling factorials span the polynomials of
+degree below $m_\lambda$, the conditions read
+\begin{equation}\label{eq:moments}
+\sum_{k=0}^N c_k\, \lambda^k P(k) = P(0) \qquad (\deg P < m_\lambda),
+\end{equation}
+that is, $\sum_k c_k \cj{a(k)} = \cj{a(0)}$ for all $a \in E$ (replace $P$
+by $\cj{P}$). The choice $c_k = W_k p(k)$ satisfies this. If $c + \delta$
+does too, then $\sum_k \delta_k \cj{a(k)} = 0$ on $E$, and $a = p$ gives
+$\sum_k \omega_k \delta_k \cj{c_k} = 0$, so
+$\nrm{c + \delta}_\omega^2 = \nrm{c}_\omega^2 + \nrm{\delta}_\omega^2$:
+$c$ is the unique minimizer. Finally $\nrm{r_n}_\omega^2 = \ip{p}{p}_W =
+\cj{p(0)}$, so $p(0) \ge 0$, $r_n(0) = W_0p(0) = p(0)$, and $\nrm{p}_W^2 =
+p(0)$ is the squared norm of evaluation at $0$ on $E$.
+\end{proof}
+
+For $f = (z-1)^d$ this is \cite[Theorem~7.1]{bms2021};
+\cite[\S8(G)]{bms2021} outlines the case of several zeros.
+
+\emph{Reversed coordinates.} For $\omega_k = \exp(-k^\alpha)$
+($0 < \alpha < 1$) and $f = (1-z)^m$ ($m \ge 1$) put $j = N - k$,
+$L = N^{1-\alpha}/\alpha$, $U = \alpha N^\alpha = N/L$,
+\[
+b_j = \frac{W_{N-j}}{W_N} = e^{-\psi(j)},\quad
+\psi(j) = N^\alpha - (N-j)^\alpha,\quad x_j = \frac{j}{L},
+\]
+so $k = 0$ is $j = N$, where $x_N = U$. With $\tilde p(j) = W_N\,p(N-j)$,
+Lemma~\ref{lem:kernel} becomes
+\begin{equation}\label{eq:reversed}
+[z^{N-j}] r_n = b_j\,\tilde p(j), \qquad
+\sum_{j=0}^N b_j\, \tilde p(j)\cj{a(j)} = \cj{a(N)} \text{ for all } a.
+\end{equation}
+Put $s = m - 1$, $M_q = L^{-1}\sum_{j=0}^N b_j x_j^q$,
+$A = (M_{i+l})_{i,l=0}^{s}$, a positive definite Gram matrix, and
+$v(u) = (1, u, \dots, u^s)^{\mathsf T}$. Writing
+$\tilde p(j) = L^{-1}\sum_l \kappa_l x_j^l$, \eqref{eq:reversed} with
+$a(j) = x_j^i$ reads $A\kappa = v(U)$, so
+\begin{equation}\label{eq:endpoint}
+\begin{gathered}
+(-1)^N r_n(-1) = \frac{1}{L}\sum_{l=0}^{s}\kappa_l T_l,\\
+T_l = \sum_{j=0}^N (-1)^j b_j x_j^l,\qquad \kappa = A^{-1}v(U),
+\end{gathered}
+\end{equation}
+and $[z^{N-j}] r_n = L^{-1} b_j \sum_l \kappa_l x_j^l$, all real.
+
+% =============================================================================
+\section{Proof of the Main Results}\label{sec:proofs}
+% =============================================================================
+
+\subsection{Two elementary cases}
+
+\begin{lemma}[Necessity at a circle zero]\label{lem:nec}
+Let $\omega$ be any weight. If $f(\zeta) = 0$ for some $\zeta \in \T$, then
+$r_n(0) \ge 1/S_N$ for every $n$. If moreover $\sum_k 1/\omega_k <
+\infty$, compact convergence for $f$ fails on $K = \{0\}$.
+\end{lemma}
+
+\begin{proof}
+As $r_n(\zeta) = 1$, the Cauchy--Schwarz inequality gives
+$1 \le \nrm{r_n}_\omega S_N^{1/2}$; apply Lemma~\ref{lem:kernel} and
+$S_N \le \sum_k W_k$.
+\end{proof}
+
+\begin{lemma}[Polynomial growth under (28)]\label{lem:growth}
+Under \BMS{} with constant $C$, $C^{-1}\omega_{\lfloor k/2\rfloor} \le
+\omega_k \le C\omega_{\lfloor k/2\rfloor}$ for every $k$, and both
+$W_k/W_N$ and $W_N/W_k$ are at most $C^{2}(N+1)^{2\log_2 C}$ for
+$0 \le k \le N$. On the terminal block $\lfloor N/2\rfloor < k \le N$,
+$C^{-2} \le W_k/W_N \le C^2$.
+\end{lemma}
+
+\begin{proof}
+Take $j = \lfloor k/2\rfloor$ in \BMS. Halving reaches $0$ in at most
+$1 + \log_2\max(k,1)$ steps, so $W_k/W_0$ and $W_0/W_k$ are at most
+$C(N+1)^{\log_2 C}$ for $k \le N$; combine $k$ and $N$. On the terminal
+block, $k, N \in [j, 2j+1]$ with $j = \lfloor N/2\rfloor$.
+\end{proof}
+
+\begin{lemma}[No zero on the circle]\label{lem:exterior-only}
+Let $\omega$ satisfy \BMS. If $f$ is nonconstant and has no zero on $\T$,
+then $\sup_{|z|\le 1}|r_n(z)| \to 0$ exponentially fast.
+\end{lemma}
+
+\begin{proof}
+Fix $1 < R < \min\{|\lambda| : f(\lambda) = 0\}$. The Taylor coefficients
+of $1/f$ are $O(R^{-k})$, so for its Taylor polynomial $t_n$ of degree $n$,
+$1 - t_nf = f\cdot\sum_{k>n}[z^k](1/f)\,z^k$ has degree at most $N$ and at
+most $d$ nonzero coefficients, each $O(R^{-n})$. By
+Lemma~\ref{lem:growth}, $\max_{k\le N}\omega_k$ and $S_N$ grow
+polynomially, so $\sup_{|z|\le1}|r_n| \le S_N^{1/2}\nrm{r_n}_\omega \le
+S_N^{1/2}\nrm{1 - t_nf}_\omega$ decays exponentially.
+\end{proof}
+
+\subsection{The doubling condition: proof of Theorem~\ref{thm:doubling}}
+\label{sec:proof-doubling}
+
+Here \eqref{eq:ar} and \BMS{} hold, $f$ has a zero on $\T$, $S_N \to
+\infty$, and $C, c > 0$ depend only on $f$ and $\omega$. Let
+$\zeta_1, \dots, \zeta_P$ be the zeros on $\T$, of multiplicities $\mu_j$,
+and $B \subseteq E$ their part: $u(k) = \sum_j \cj{\zeta_j}^k p_j(k)$,
+$\deg p_j < \mu_j$.
+
+\begin{lemma}[Gram bound on a block]\label{lem:block}
+For an interval $I = [a, a+L-1]$ of integers write
+$p_j(a + Lx) = \sum_h \beta_{jh} x^h$. There are $L_0 \ge 2$ and $c > 0$
+such that for all $L \ge L_0$, all $a \ge 0$ and all $u \in B$,
+\[
+\frac{1}{L}\sum_{k\in I}|u(k)|^2 \ge c\sum_{j,h}|\beta_{jh}|^2 .
+\]
+If moreover $a \le 2L$, then $|p_j(0)|$, $\sup_{k\in I}|p_j(k)|$, and
+$L\sup_{k\in I}|p_j(k+1) - p_j(k)|$ are each bounded by $C\,\sigma(u,I)$,
+where $\sigma(u,I) = \bigl(L^{-1}\sum_{k\in I}|u(k)|^2\bigr)^{1/2}$.
+\end{lemma}
+
+\begin{proof}
+The left side is a Hermitian form in the $\beta_{jh}$ with entries
+$L^{-1}\sum_{i<L} w^{a+i}g_i$, $g_i = (i/L)^{h+h'}$,
+$w = \zeta_j\cj{\zeta_{j'}}$. For $w = 1$ this is a Riemann sum of
+$\int_0^1 x^{h+h'}dx$ with monotone integrand in $[0,1]$, within $1/L$ of
+it for every $a$, and the limit is a positive definite Hilbert matrix. For
+$w \ne 1$ the partial sums $\sigma_i$ of $w^{a+i}$ are at most $2/|1-w|$,
+and Abel summation, $\sum_i g_iw^{a+i} = g_{L-1}\sigma_{L-1} -
+\sum_{i<L-1}(g_{i+1} - g_i)\sigma_i$ with $g$ nondecreasing in $[0,1]$,
+bounds the entry by $4/(L|1-w|)$. Entry errors at most $\eta$ move the form
+by at most $\eta D\sum|\beta_{jh}|^2$, $D = \sum_j \mu_j$; choose $L_0$ so
+that this is below half the least limiting eigenvalue. For the second
+claim, $p_j(0) = \sum_h \beta_{jh}(-a/L)^h$ with $|a/L| \le 2$,
+$x = (k-a)/L \in [0,1)$ for $k \in I$, and $p_j(k+1) - p_j(k)$ is the change
+of $\sum_h\beta_{jh}x^h$ from $x$ to $x + 1/L \le 1$ (also at the last
+index of $I$), at most $L^{-1}\sum_h h|\beta_{jh}|$; apply the first claim.
+\end{proof}
+
+\begin{lemma}[Dyadic blocks]\label{lem:dyadic}
+Let $N \ge L_0$. Starting from $M = N$, while $M \ge 2L_0$ remove the block
+$[\lfloor M/2\rfloor + 1, M]$ and replace $M$ by $\lfloor M/2\rfloor$; keep
+the rest $[0, M]$ as a last block. Put $\mu(I) = \sum_{k\in I} W_k$. Then
+for every $u \in B$,
+\[
+S_N|u(0)|^2 \le C\nrm{u}_W^2,\qquad
+\sum_I \mu(I)\, H_j(I) \le C S_N^{1/2}\nrm{u}_W ,
+\]
+where $H_j(I)$ is $\sup_I |p_j|$ or $L(I)\sup_I|p_j(k+1)-p_j(k)|$, $L(I)$ is
+the length of $I$, and the sums run over the blocks.
+\end{lemma}
+
+\begin{proof}
+A removed block has length $L = \lceil M/2\rceil \ge L_0$, starts at
+$a = \lfloor M/2\rfloor + 1 \le 2L$, and lies in $[j, 2j+1]$ with
+$j = \lfloor M/2\rfloor$, so its weights agree within $C^2$; the last block
+lies in the fixed prefix $[0, 2L_0]$. So $\mu(I) \le CL\,W_k$ for
+$k \in I$, and Lemma~\ref{lem:block} gives $\mu(I)\,Q(I)^2 \le
+C\sum_{k\in I}W_k|u(k)|^2$ for its three quantities $Q(I)$. Summing with
+$Q = |p_j(0)|$ gives $S_N|p_j(0)|^2 \le C\nrm{u}_W^2$, and
+$u(0) = \sum_j p_j(0)$; for the others, the Cauchy--Schwarz inequality over
+the blocks gives $\sum_I \mu(I)H_j(I) \le (\sum_I\mu(I))^{1/2}(\sum_I
+\mu(I)H_j(I)^2)^{1/2}$.
+\end{proof}
+
+\begin{lemma}[Exterior zeros]\label{lem:exterior}
+Let $e$ lie in the part of $E$ spanned by the zeros with $|\lambda| > 1$,
+written as $e(N - t) = \sum_{\lambda,h} \gamma_{\lambda h} t^h
+\cj{\lambda}^{-t}$ (so $e = 0$ if $f$ has no zero outside $\cD$), and when there are such zeros let $\rho = \max |\lambda|^{-1} < 1$ and $H$ the
+largest multiplicity. For large $N$:
+\begin{enumerate}
+\item $c\,W_N^{1/2}|\gamma| \le \nrm{e}_W \le C W_N^{1/2}|\gamma|$ and
+$\sum_k W_k|e(k)| \le C W_N|\gamma|$;
+\item $|\ip{u}{e}_W| \le C N^{-1/2}\nrm{u}_W\nrm{e}_W$ for $u \in B$;
+\item $\nrm{u}_W, \nrm{e}_W \le 2\nrm{u + e}_W$, and the norm of
+evaluation at $0$ on $E$ is at most $C S_N^{-1/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In $t = N - k$ the exterior part of $E$ is spanned by
+$t^h\cj{\lambda}^{-t}$, and $|e(N-t)| \le C(1+t)^H\rho^t|\gamma|$. On the
+terminal block ($t < \lceil N/2\rceil$), $W_{N-t}/W_N \in [C^{-2}, C^2]$ by
+Lemma~\ref{lem:growth} and $\sum_t (1+t)^{2H}\rho^{2t} < \infty$; beyond
+it $W_{N-t}/W_N$ is polynomial in $N$ and $(1+t)^H\rho^t \le
+C(1+N)^H\rho^{N/2}$, so the tails are $o(W_N)$. This gives the upper
+bounds in~(1). For the lower bound, with $D'$ coordinates of $\gamma$ and
+$N \ge 2D'$, $\nrm{e}_W^2 \ge C^{-2} W_N \sum_{t<D'}|e(N-t)|^2$, and
+$\gamma \mapsto (e(N-t))_{t<D'}$ is a fixed injective map: the sequences
+$t^hv^t$ ($v = \cj{\lambda}^{-1}$) are linearly independent and
+solve a recurrence of order $D'$, so a combination vanishing for $t < D'$
+vanishes. For~(2), Lemma~\ref{lem:block} on the terminal block $I$, where
+$\mu(I) \ge cNW_N$, gives $\sup_I |u| \le C\nrm{u}_W (NW_N)^{-1/2}$; with
+(1) the part of $\ip{u}{e}_W$ over $I$ is at most
+$CN^{-1/2}\nrm{u}_W\nrm{e}_W$, and the tail bound handles the rest.
+For~(3), (2) gives $\nrm{u+e}_W^2 \ge (1 - CN^{-1/2})(\nrm{u}_W^2 +
+\nrm{e}_W^2)$; Lemma~\ref{lem:dyadic} bounds $|u(0)|$, and
+$|e(0)| \le C(1+N)^H\rho^N W_N^{-1/2}\nrm{e}_W = o(S_N^{-1/2})\nrm{e}_W$,
+as $S_N/W_N$ is polynomial in $N$.
+\end{proof}
+
+\begin{lemma}[Convergence away from the circle zeros]\label{lem:conv}
+Under the standing assumptions of this subsection, $\sup_K|r_n| \to 0$ for
+every nonempty compact $K \subseteq \cD\smallsetminus Z(f)$.
+\end{lemma}
+
+\begin{proof}
+By Lemmas~\ref{lem:kernel} and~\ref{lem:exterior},
+$\nrm{u}_W, \nrm{e}_W \le CS_N^{-1/2}$, so on $\cD$ the exterior part of
+$r_n$ is at most $\sum_k W_k|e(k)| \le C(W_N/S_N)^{1/2} \to 0$, as
+$S_N \ge cNW_N$. Write $\Delta g(k) = g(k+1) - g(k)$.
+Lemma~\ref{lem:dyadic} gives $\sum_I\mu(I)\sup_I|p_j| \le C$ and
+$\sum_I\mu(I)L(I)\sup_I|\Delta p_j| \le C$, with $\Delta p_j$ bounded at
+every index of $I$ by Lemma~\ref{lem:block}. On $[0, L_0-1]$ that lemma
+bounds the coefficients of $p_j$ by $C(\max_{k<L_0}\omega_k)^{1/2}
+\nrm{u}_W \to 0$, so $p_j, \Delta p_j \to 0$ on fixed prefixes. A block
+with $L(I) \ge K'$ contributes at most
+$\mu(I)L(I)\sup_I|\Delta p_j|/K'$ to $\sum_{k<N}W_k|\Delta p_j(k)|$, and
+shorter blocks lie in $[0, 2K']$, so this sum tends to $0$. By
+\eqref{eq:ar}, $|W_{k+1} - W_k| = \eta_kW_k$ with $\eta_k \to 0$ and
+$W_{k+1} \le CW_k$; as $\sum_k W_k|p_j(k)| \le C$ and $p_j \to 0$ on fixed
+prefixes, $a_k = W_kp_j(k)$ satisfies $\sum_{k<N}|\Delta a(k)| \to 0$, by
+$\Delta a(k) = W_{k+1}\Delta p_j(k) + (W_{k+1} - W_k)p_j(k)$. Also
+$a_0 \to 0$ and $|a_N| \le C/N$. With $a_{-1} = a_{N+1} = 0$ and
+$|w| \le 1$,
+\begin{equation}\label{eq:abel}
+(1 - w)\sum_{k=0}^N a_k w^k = \sum_{k=0}^{N+1}(a_k - a_{k-1})w^k ,
+\end{equation}
+which is at most $|a_0| + \sum_{k<N}|\Delta a(k)| + |a_N| \to 0$. For
+$w = \cj{\zeta_j}z$, $z \in K$, $|1 - w| \ge \operatorname{dist}(K,
+\zeta_j) > 0$; sum over $j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:doubling} and its corollaries]
+For constant $f$, $r_n = 0$; without zeros on $\T$, use
+Lemma~\ref{lem:exterior-only}. With one, Lemma~\ref{lem:nec} gives failure
+if $\sum_k 1/\omega_k < \infty$, and Lemma~\ref{lem:conv} convergence
+otherwise; Corollary~\ref{cor:all} adds Lemma~\ref{lem:nec} for
+$f = 1 - z$. For Corollary~\ref{cor:power}, $(k+1)^a$ satisfies
+\eqref{eq:ar} and \BMS{} with $C = 2^{|a|}$, as $(k+1)/(j+1) \in [1, 2]$
+for $j \le k \le 2j+1$, and $\sum_k (k+1)^{-a} = \infty$ exactly when
+$a \le 1$. Monotonicity is never used.
+\end{proof}
+
+\subsection{Stretched exponential weights: Theorems~\ref{thm:cubic}
+and~\ref{thm:general}}\label{sec:proof-cubic}
+
+Here $f = (1-z)^m$, $m \ge 1$, $s = m - 1$, $\omega_k = \exp(-k^\alpha)$,
+$0 < \alpha < 1$, $\beta = 1 - \alpha$, and $L \ge 1$ and $U$ are as in
+Section~\ref{sec:setup}.
+
+\begin{theorem}[Every multiplicity and exponent]\label{thm:general}
+With $c_1 = m\bigl[\beta(3m-1)/2 - (m-1)\bigr]$,
+\[
+(-1)^N r_n(-1) = \frac{(-1)^{m-1}\alpha^m N^{m\alpha-1}}{2\,(m-1)!}
+\Bigl(1 + \frac{c_1}{U} + O\bigl(U^{-2} + L^{-1}\bigr)\Bigr).
+\]
+\end{theorem}
+
+The term $c_1/U$ is a genuine second term only when $\alpha < 1/2$, where
+$U^{-2} + L^{-1} = o(U^{-1})$. For $\alpha \ge 1/2$ it lies inside
+$O(L^{-1})$, and Theorem~\ref{thm:general} gives the leading term with
+relative error $O(L^{-1})$.
+
+\begin{corollary}[The threshold $m\alpha = 1$]\label{cor:threshold}
+For $f = (1-z)^m$ and $\omega_k = \exp(-k^\alpha)$, compact convergence holds
+if and only if $m\alpha < 1$. If $m\alpha > 1$, then $|r_n(-1)| \to \infty$
+(compare~\cite[Lemma~3]{sovik2026}); if $m\alpha = 1$, then
+$|r_n(-1)| \to \alpha^m/(2(m-1)!)$.
+\end{corollary}
+
+\begin{corollary}[Second term for the cubic]\label{cor:cubic-second}
+For $f(z) = (1-z)^3$, $\omega_k = \exp(-k^{2/5})$ and $N = n+3$,
+\begin{align*}
+(-1)^N r_n(-1) &= \val{leadConst}\,N^{1/5} + \val{secondConst}\,N^{-1/5} \\
+&\quad + O\bigl(N^{-2/5}\bigr) \qquad (n\to\infty).
+\end{align*}
+\end{corollary}
+
+\begin{corollary}[Residual consequences for the cubic]\label{cor:cubic-conseq}
+For $f(z) = (1-z)^3$ and $\omega_k = \exp(-k^{2/5})$, $r_n(-1)$ is real for
+every $n$, $|r_n(-1)| \to \infty$, and $\nrm{r_n}_\omega \to 0$.
+\end{corollary}
+
+\begin{corollary}[Failure of (28) for the cubic weight]\label{cor:cubic-nodoubling}
+For $\omega_k = \exp(-k^{2/5})$ and every $j \ge 0$,
+$\omega_j/\omega_{2j} = \exp\bigl((2^{2/5}-1)j^{2/5}\bigr)$, which is
+unbounded above; hence $\omega$ fails \BMS.
+\end{corollary}
+
+\begin{lemma}[The weight near the top]\label{lem:top}
+Let $y = j/N$. Then:
+\begin{enumerate}
+\item $\psi(j) \ge x_j$, so $0 < b_j \le e^{-x_j}$, for $0 \le j \le N$;
+\item for $0 \le j \le N/2$,
+$0 \le \psi(j) - x_j - \beta x_j^2/(2U) \le \tfrac{8}{3}x_j^3/U^2$;
+\item for $0 \le j \le N/2$, $|b_j - e^{-x_j}| \le 2e^{-x_j}x_j^2/U$ and
+$|b_j - e^{-x_j}(1 - \beta x_j^2/(2U))| \le e^{-x_j}(\tfrac83 x_j^3 +
+2x_j^4)/U^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$\psi(j) = N^\alpha\sum_{k\ge1} c_k y^k$ with
+$c_k = \alpha(1-\alpha)(2-\alpha)\cdots(k-1-\alpha)/k! > 0$; the term
+$k = 1$ is $x_j$, giving~(1), and $k = 2$ is $\beta x_j^2/(2U)$. For
+$y \le 1/2$ the Lagrange remainder is
+$N^\alpha\alpha\beta(2-\alpha)(1-\theta y)^{\alpha-3}y^3/6 \le
+N^\alpha\cdot 2\alpha\cdot 8\,y^3/6 = \tfrac83 x_j^3/U^2$, giving~(2).
+For~(3), $\tau = \psi(j) - x_j$ satisfies $0 \le \tau \le
+(\beta/2 + 4/3)x_j^2/U \le 2x_j^2/U$ by~(2) and $x_j \le U/2$; use
+$|e^{-\tau} - 1| \le \tau$ and $|e^{-\tau} - 1 + \beta x_j^2/(2U)| \le
+\tau^2/2 + |\tau - \beta x_j^2/(2U)|$.
+\end{proof}
+
+\begin{lemma}[Moments]\label{lem:moments}
+Let $R_q = L^{-1}\sum_{j\ge0} e^{-j/L}(j/L)^q$ and $\tau_q =
+L^{-1}\sum_{x_j > U/2} e^{-x_j}x_j^q$. Then $|R_q - q!| \le 2q!/L$;
+$\tau_q = O(U^qe^{-U/2})$; and
+\[
+M_q = q! - \frac{\beta\,(q+2)!}{2U} + O\bigl(U^{-2} + L^{-1}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+$g(x) = x^qe^{-x}$ is unimodal with maximum at most $q!$, so its variation
+is at most $2q!$ and a left Riemann sum with step $1/L$ is within $2q!/L$
+of $\int_0^\infty g = q!$. Once $U/2 - 1 \ge q$, each term of $\tau_q$ is
+at most the integral of $g$ over the preceding cell, so
+$\tau_q \le \int_{U/2-1}^\infty g$. Split $M_q - R_q + \beta R_{q+2}/(2U)$
+at $j = N/2$ and $j = N$: Lemma~\ref{lem:top}(3) bounds the part
+$j \le N/2$ by $(\tfrac83 R_{q+3} + 2R_{q+4})/U^2$; for $j > N/2$ the term
+$\beta R_{q+2}/(2U)$ contributes at most $\tau_{q+2}$ (when $U \ge 1$) and,
+as $0 < b_j \le e^{-x_j}$, the rest has one sign and size at most $\tau_q$.
+Finally $R_{q+2} = (q+2)! + O(1/L)$.
+\end{proof}
+
+\begin{lemma}[Alternating sums]\label{lem:alt}
+For $N \ge 20$, $U \ge 1$ and every integer $l \ge 0$,
+\[
+\Bigl|T_l - \frac{\delta_{l0}}{2}\Bigr| \le \frac{2 + 37\, l!}{4L} +
+(N+2)\max_{x\ge U/2-1}x^le^{-x}.
+\]
+The last term is $O(e^{-U/3})$, since $N = (U/\alpha)^{1/\alpha}$ is a power
+of $U$.
+\end{lemma}
+
+\begin{proof}
+Let $g_j = b_jx_j^l$ (so $g_0 = \delta_{l0}$, with $0^0 = 1$) and
+$\Delta_j = g_j - g_{j+1}$. Telescoping twice,
+\begin{align*}
+4T_l &= 2g_0 + 2(-1)^Ng_N + \Delta_0 + (-1)^{N-1}\Delta_{N-1} \\
+&\quad + \sum_{j=0}^{N-2}(-1)^j(g_j - 2g_{j+1} + g_{j+2}).
+\end{align*}
+First, $|\Delta_0| \le 2/L$: for $l = 0$, $1 - b_1 \le \psi(1) \le
+\alpha(N-1)^{\alpha-1} \le 2/L$, and for $l \ge 1$, $g_1 \le L^{-l} \le
+1/L$. Second, $g_N$, $\Delta_{N-1}$ and the second differences with
+$j > J = \lfloor N/2\rfloor$ involve only $x_j > U/2$, so by
+Lemma~\ref{lem:top}(1) they total at most
+$4(N+2)\max_{x\ge U/2-1}x^le^{-x}$. Third, for $j \le J$, $g_j = G(j)$
+with $G(t) = (t/L)^le^{-\psi(t)}$ on $[0, J+2] \subseteq [0, 0.6N]$, so
+these terms total at most $2\int_0^{J+2}|G''|$. In $u = t/L$, with
+$\Psi(u) = \psi(Lu)$ and $h(u) = u^le^{-\Psi(u)}$, for $u \le 0.6U$ we
+have $\Psi'(u) = (1 - u/U)^{\alpha-1} \in [1, 2.5]$,
+$0 \le \Psi''(u) = (\beta/U)(1-u/U)^{\alpha-2} \le 6.25/U$ and
+$e^{-\Psi(u)} \le e^{-u}$. As $h'' = (l(l-1)u^{l-2} - 2lu^{l-1}\Psi' +
+u^l(\Psi'^2 - \Psi''))e^{-\Psi}$,
+\begin{align*}
+&\int_0^{J+2}|G''(t)|\,dt = \frac1L\int|h''(u)|\,du \\
+&\quad\le \frac1L\int_0^\infty\bigl(l(l-1)u^{l-2} + 5lu^{l-1} + 12.5u^l\bigr)
+e^{-u}du \\
+&\quad\le \frac{18.5\,l!}{L}.
+\end{align*}
+\end{proof}
+
+\begin{lemma}[Laguerre entries]\label{lem:laguerre}
+Let $G = ((i+l)!)_{i,l=0}^s$ and $G^+ = ((i+l+2)!)_{i,l=0}^s$, the moment
+matrices of $e^{-x}dx$ and $x^2e^{-x}dx$ on $[0,\infty)$. Then
+\begin{gather*}
+(G^{-1})_{0s} = \frac{(-1)^s}{s!},\\
+(G^{-1})_{0,s-1} = \frac{(-1)^{s-1}(s+1)}{(s-1)!}\ (s\ge1),\\
+(G^{-1}G^+G^{-1})_{0s} = \frac{(-1)^s(s+1)(3s+2)}{s!}.
+\end{gather*}
+\end{lemma}
+
+\begin{lemma}[The case $s = 2$]\label{lem:laguerre-two}
+With $G$ and $G^+$ as in Lemma~\ref{lem:laguerre}, for $s = 2$,
+$G^{-1} = \bigl(\begin{smallmatrix}3&-3&1/2\\-3&5&-1\\
+1/2&-1&1/4\end{smallmatrix}\bigr)$ and $(G^{-1}G^+G^{-1})_{02} = 12$.
+\end{lemma}
+
+\begin{proof}[Proof of Lemmas~\ref{lem:laguerre} and~\ref{lem:laguerre-two}]
+$P_0(x) = \sum_i(G^{-1})_{i0}x^i$ has $\int_0^\infty x^kP_0e^{-x}dx =
+\delta_{k0}$ for $k \le s$, so it is the reproducing kernel at $0$ for
+degree at most $s$ in $L^2(e^{-x}dx)$. The Laguerre polynomials $L_k$ are
+orthonormal there with $L_k(0) = 1$, so $P_0 = \sum_{k\le s}L_k =
+L_s^{(1)} = \sum_{i\le s}\binom{s+1}{s-i}(-x)^i/i!$; its coefficients of
+$x^s$ and $x^{s-1}$ give the first two entries ($G$ is symmetric). Next,
+$p(x) = \sum_i(G^{-1})_{is}x^i$ has $\int x^kpe^{-x} = \delta_{ks}$ for
+$k \le s$, so $p = (-1)^sL_s/s!$, and by Rodrigues' formula with $s$
+integrations by parts $\mu_i = \int x^ipe^{-x} = (i!)^2/((s!)^2(i-s)!)$
+for $i \ge s$: $\mu_s = 1$, $\mu_{s+1} = (s+1)^2$,
+$\mu_{s+2} = (s+1)^2(s+2)^2/2$. The sandwich entry is
+$\int x^2P_0\,p\,e^{-x}$; with $x^2P_0 = \sum_i a_ix^i$ only $i \ge s$
+contributes, and $(-1)^s s!\,(a_s\mu_s + a_{s+1}\mu_{s+1} +
+a_{s+2}\mu_{s+2}) = (s+1)s^2(s-1)/2 - s(s+1)^3 + (s+1)^2(s+2)^2/2 =
+(s+1)(3s+2)$. Lemma~\ref{lem:laguerre-two} is rational arithmetic.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+Let $\epsilon_N = U^{-2} + L^{-1}$. By Lemma~\ref{lem:moments},
+$A = G - (\beta/(2U))G^+ + E'$ with entries of $E'$ of size $O(\epsilon_N)$,
+so $A = G(I - Y)$ with $\nrm{Y} = O(U^{-1} + L^{-1})$, and the Neumann
+series gives $A^{-1} = G^{-1} + (\beta/(2U))G^{-1}G^+G^{-1} +
+O(\epsilon_N)$. As $\kappa_l = \sum_i(A^{-1})_{li}U^i$, every $\kappa_l$
+is $O(U^s)$, and
+\begin{align*}
+\kappa_0 = U^s\Bigl[&(G^{-1})_{0s} + U^{-1}\bigl((G^{-1})_{0,s-1} \\
+&+ \tfrac{\beta}{2}(G^{-1}G^+G^{-1})_{0s}\bigr) + O(\epsilon_N)\Bigr],
+\end{align*}
+with $(G^{-1})_{0,-1} = 0$. By Lemma~\ref{lem:alt}, $T_0 = 1/2 + O(L^{-1})$
+and $T_l = O(L^{-1})$ for $l \ge 1$, so by \eqref{eq:endpoint}
+$L(-1)^Nr_n(-1) = (\kappa_0/2)(1 + O(L^{-1})) + O(U^s/L)$, and
+Lemma~\ref{lem:laguerre} turns the bracket into
+$((-1)^s/s!)(1 + c_1/U + O(\epsilon_N))$ with $c_1 = -s(s+1) +
+(\beta/2)(s+1)(3s+2)$, the stated $c_1$. Finally
+$U^s/L = \alpha^mN^{m\alpha-1}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:threshold}]
+If $m\alpha \ge 1$, take $K = \{-1\}$ in Theorem~\ref{thm:general}. If
+$m\alpha < 1$, \eqref{eq:abel} with $w = z$ and $a_k = [z^k]r_n$ bounds
+$|1 - z|\,|r_n(z)|$ by the variation of $([z^k]r_n)_k$ extended by zeros,
+and $[z^{N-j}]r_n = \sum_l(\kappa_l/L)\,b_jx_j^l$. Each
+$j \mapsto b_jx_j^l$ is log-concave ($\psi$ convex, $j^l$ log-concave),
+hence unimodal, so its variation is twice its maximum, at most
+$2l^le^{-l}$ by Lemma~\ref{lem:top}(1). The variation is thus
+$O(U^s/L) = O(N^{m\alpha-1}) \to 0$, and $\sup_K|r_n| \le
+O(N^{m\alpha-1})/\operatorname{dist}(K, 1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubic} and its corollaries]
+At $m = 3$, $\alpha = 2/5$, Theorem~\ref{thm:general} has
+$\alpha^3/(2\cdot 2!) = \val{leadConst}$, $c_1 = \val{cOne}$ and
+$c_1/U = 3N^{-2/5}$; multiplying the relative error
+$O(N^{-4/5} + N^{-3/5})$ by $N^{1/5}$ gives Corollary~\ref{cor:cubic-second}
+and the limit $\val{leadConst} > 0$. The weight is positive and decreasing
+with $\omega_0 = 1$, and $\sum e^{k^{2/5}} = \infty$. For $n \ge 8$ and real
+$t \in [n - \sqrt n - 1, n]$, covering every rounding of $n - \sqrt n$, the
+mean value theorem gives $|n^{2/5} - t^{2/5}| \le \tfrac25(n/2)^{-3/5}
+(\sqrt n + 1) \to 0$, so $\omega_n/\omega_t \to 1$; replacing
+$\sqrt n + 1$ by $1$ gives \eqref{eq:ar}. Lean~4 checks this clause with
+the floor $\lfloor\sqrt n\rfloor$ only; other roundings in Definition~1.2
+of~\cite{as2022} rest on this written step. Corollary~\ref{cor:cubic-nodoubling} is $\omega_j/\omega_{2j} =
+\exp((2^{2/5}-1)j^{2/5})$ with $2j \in [j, 2j+1]$. By Lemma~\ref{lem:kernel} and
+Section~\ref{sec:setup}, $\nrm{r_n}_\omega^2 = r_n(0) =
+L^{-1}b_N\,v(U)^{\mathsf T}A^{-1}v(U)$ with $b_N = e^{-N^{2/5}}$ and
+$v(U)^{\mathsf T}A^{-1}v(U) = O(U^4)$, so $\nrm{r_n}_\omega \to 0$. Thus
+$1 \in \overline{f\C[z]}$, which is invariant under the contraction
+$g \mapsto zg$ ($\omega$ decreases), so it contains $\C[z]$ and $f$ is cyclic. The coefficients of $r_n$ are real by
+\eqref{eq:endpoint}, giving Corollary~\ref{cor:cubic-conseq}, and
+$\sum_k|[z^k]r_n| \ge |r_n(-1)| \to \infty$.
+\end{proof}
+
+% =============================================================================
+% Trust section (machine-generated by ouropen trust -g)
+% =============================================================================
+\tbFullTrustBoundarySection
+
+% =============================================================================
+\section{Computational Verification}\label{sec:computation}
+% =============================================================================
+
+\emph{Exact checks.} Every computed number here comes from
+\texttt{compute.py}, which decides $\val{checkCount}$ checks in exact
+rational arithmetic: Lemma~\ref{lem:kernel} against the normal equations
+for $\val{kernelCases}$ pairs of a polynomial and a weight (zeros at
+$\pm 1$ and outside $\cD$ of multiplicity up to three; increasing,
+decreasing, oscillating and summable-reciprocal weights), with the bound of
+Lemma~\ref{lem:nec}; Lemma~\ref{lem:laguerre} for
+$s \le \val{laguerreMax}$ and Lemma~\ref{lem:laguerre-two}; $c_1$ and the
+leading factor of Theorem~\ref{thm:general} for $m \le 8$ and six values of
+$\alpha$; the constants of Lemmas~\ref{lem:top} and~\ref{lem:alt} and of
+Corollaries~\ref{cor:power} and~\ref{cor:cubic-nodoubling}; and the
+box of Section~\ref{sec:intro}. They cover algebra and constants, not
+the analytic estimates.
+
+\emph{Certified numerics (not used in any proof).} An AI system of another
+model family enclosed $r_n$ for the weight of Theorem~\ref{thm:cubic} in
+outward-rounded interval arithmetic at $\val{caPoints}$ sizes from
+$N = \val{caFirstN}$ to $N = \val{caLastN}$
+(fixture in \texttt{data/}): $(-1)^Nr_n(-1) > 0$, the Wiener
+norm rises from $\val{caWienerFirst}$ to $\val{caWienerLast}$, and at
+$N = \val{caLastN}$, where $U$ is about six, $(-1)^Nr_n(-1)/N^{1/5} \ge
+\val{caScaledLo}$, above $\val{leadConst}$ (values rounded down).
+
+\emph{Checks of the proofs.} AI systems of two model families audited the
+proofs line by line, one with planted errors. Of the Lean~4~\cite{demoura2021}
+and Mathlib~\cite{mathlib2020} witnesses of Section~\ref{sec:trust-boundary},
+the Dossier tabulates the ten closed sanity equalities; the other ten show
+only that each theorem's hypotheses can hold together.
+
+% =============================================================================
+\section{Prior Work and Scope}\label{sec:prior}
+% =============================================================================
+
+\subsection{Earlier results}
+
+Open Question~6 follows \cite[Theorem~5.5]{bc2021} (simple zeros in Hardy
+and Bergman spaces). Theorem~\ref{thm:doubling} drops the monotonicity and
+simplicity of \cite[Theorem~6.1]{bms2021}; the estimates of
+Section~\ref{sec:proof-doubling} are ours. Acuaviva and
+Seco~\cite[\S5]{as2022} also cite Felder and Le on repeated zeros ``in a
+very similar context''; Felder and Le~\cite[Prop.~4.1, Thm.~4.5]{fl2022}
+describe
+$[f] = \overline{f\C[z]}$ as the orthogonal complement of the kernels and their
+derivatives at reproducible zeros, and show that inner combinations of
+kernels, their analogues of finite Blaschke products, are constant
+multiples of projections of $k_0^{(d)}$ ($k_0 = 1$) onto $[f]$. We study
+the residuals $r_n$ instead.
+
+\subsection{Søvik's note}
+
+Søvik~\cite{sovik2026} studies the zeros of $q_n$. For his block weight~\cite[(2)]{sovik2026}, which
+satisfies \eqref{eq:ar}, and $f = (1-z)^2$, he writes the residual of degree
+$M = M_m = 4^m$ as $z^MP(1/z)$ and proves $P(x)/P_0 \to 1$,
+$P_0 = -M\varepsilon^2/(1-\cj\zeta)$, uniformly for
+$x = \cj\zeta e^{-s/M}$, $|s| < (\log M)^2$, at each fixed
+$\zeta \in \T\smallsetminus\{1\}$~\cite[Lemma~3]{sovik2026}, with
+$\varepsilon = M^{-1/4}$ for even $m$. At $s = 0$ this gives, by our
+computation, $|r_n(\zeta)| \sim M^{1/2}/|1-\zeta| \to \infty$ along
+$n = M_m - 2$, $m$ even; he does not state this, and uses Lemma~3 to locate
+zeros of $q_{M_m-2}$ (his Theorem~2). We credit unboundedness on $\T$ under
+\eqref{eq:ar} to his Lemma~3. His weight fails Definition~1.2
+($\omega_{k-\sqrt k}/\omega_k = e^{k^{1/4}}$ at $k = M_m$, $m$ even) and
+\BMS; Theorem~\ref{thm:cubic} also holds for all $n$ with explicit
+asymptotics. This comparison is our reading of his note.
+
+\subsection{Searches and scope}
+
+Logged searches on 30 November and 1 December 2026 (arXiv, OEIS, zbMATH,
+CORE, Google Scholar, Semantic Scholar forward citations of~\cite{bc2021},
+\cite{bms2021} and~\cite{as2022}, Stack Exchange, alphaXiv, Zenodo, Hexagon,
+GitHub) found no statement of Theorem~\ref{thm:doubling}, \ref{thm:cubic}
+or~\ref{thm:general}; a plain-ID GitHub screen found \cite{sovik2026},
+which a quoted-ID sweep had missed. Not searched: MathSciNet, zbMATH full
+text, published versions, the 2022 theses of R.~Centner and C.~Felder
+(access refused), OpenAlex, HAL, DataCite, OSF and books. GitHub
+phrase-screen hits in other repositories were not opened. Absence of a hit
+is not evidence that none exists. Untreated: weights outside \BMS{} other
+than $\exp(-k^\alpha)$, Wiener norms under \BMS, and $r_n$ on $Z(f)$.
+
+\emph{Limitations.} Lemmas~\ref{lem:kernel}--\ref{lem:conv} are written
+proofs outside the Lean~4 count: the Lean~4 proof of
+Theorem~\ref{thm:doubling} bounds the Wiener norm of the conjugate reverse
+of $f$ times $r_n$, and its helper declarations implying
+Lemma~\ref{lem:conv} and weaker forms of Lemmas~\ref{lem:nec}
+and~\ref{lem:exterior-only} are not compared or counted. Identifying the
+weight of Theorem~\ref{thm:cubic} with Definition~1.2 is a citation outside
+Lean~4. No human mathematician has refereed the proofs.
+
+% =============================================================================
+\section{Data Availability, Reproducibility, and Use of AI}\label{sec:data}
+% =============================================================================
+
+{\raggedright
+\emph{Data and code.} Manuscript, \texttt{compute.py}, \texttt{data/},
+figures, \texttt{references-checked.md}, and trust manifests accompany this
+draft (\url{https://mathdiscoveries.org/results/optimal-approximants-oq6-multiple-zeros});
+rebuild via \texttt{ouropen check -p . -s -o receipt.json}.\par}
+\noindent\emph{Use of AI.} Generated and checked by AI systems; no human mathematician
+has yet refereed the proof. AI systems found the results, wrote the proofs,
+code and text, and ran the Section~\ref{sec:computation} checks.
+
+\begin{thebibliography}{9}
+\interlinepenalty=10000
+\bibitem{as2022} A.~Acuaviva and D.~Seco, Equidistribution of zeros of some
+polynomials related to cyclic functions, arXiv:2110.06788v1 (published in
+\emph{Anal. Math. Phys.} \textbf{12} (2022), no.~2, Paper No.~53,
+doi:10.1007/s13324-022-00655-z).
+\bibitem{bc2021} C.~Bénéteau and R.~Centner, A survey of optimal polynomial
+approximants, applications to digital filter design, and related open
+problems, arXiv:2102.01725v1 (published in \emph{Complex Anal. Synerg.}
+\textbf{7} (2021), no.~2, Paper No.~16, doi:10.1007/s40627-021-00068-x).
+\bibitem{bms2021} C.~Bénéteau, M.~Manolaki and D.~Seco, Boundary behavior of
+optimal polynomial approximants, arXiv:1901.00694v2 (published in
+\emph{Constr. Approx.} \textbf{54} (2021), 157--183,
+doi:10.1007/s00365-020-09508-z).
+\bibitem{demoura2021} L.~de~Moura and S.~Ullrich, The Lean~4 theorem prover
+and programming language, in \emph{Automated Deduction -- CADE 28}, LNCS
+\textbf{12699}, Springer (2021), 625--635,
+doi:10.1007/978-3-030-79876-5\_37; author copy at
+\url{https://lean-lang.org/papers/lean4.pdf}.
+\bibitem{fl2022} C.~Felder and T.~Le, Analogues of finite Blaschke products
+as inner functions, arXiv:2105.01766v2 (published in \emph{Bull. London Math.
+Soc.} \textbf{54} (2022), no.~4, 1197--1219, doi:10.1112/blms.12620).
+\bibitem{mathlib2020} The mathlib Community, The Lean mathematical library,
+arXiv:1910.09336v2 (published in \emph{Proc. 9th ACM SIGPLAN Int. Conf.
+Certified Programs and Proofs (CPP '20)}, ACM (2020), 367--381,
+doi:10.1145/3372885.3373824).
+\bibitem{sovik2026} Ø.~Søvik, Remarks on the zeros of optimal polynomial
+approximants, preprint dated 13 October 2026,
+\url{https://github.com/Oisov/math-preprints}, file
+\texttt{papers/opa-zeros-remarks.pdf}.
+\end{thebibliography}
+
+\end{document}

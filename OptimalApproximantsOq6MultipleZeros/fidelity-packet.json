@@ -1,0 +1,1116 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.AdjacentRatio",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight → Prop",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) =>\n  Filter.Tendsto (fun (k : ℕ) => ω k / ω (k + 1)) Filter.atTop (nhds 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.BlockGramBound",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly → ℕ → ℝ → ℝ → Prop",
+      "value": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) (L0 : ℕ) (c C : ℝ) =>\n  ∀ (L : ℕ),\n    L0 ≤ L →\n      ∀ (a : ℕ) (pj : ℂ → OptimalApproximantsOq6MultipleZeros.Poly),\n        OptimalApproximantsOq6MultipleZeros.CircleFamily f pj →\n          c * OptimalApproximantsOq6MultipleZeros.blockBetaSq f pj a L ≤\n              1 / ↑L * ∑ k ∈ Finset.Ico a (a + L), ‖OptimalApproximantsOq6MultipleZeros.circlePart f pj k‖ ^ 2 ∧\n            (a ≤ 2 * L →\n              ∀ ζ ∈ OptimalApproximantsOq6MultipleZeros.circleZeros f,\n                ‖Polynomial.eval 0 (pj ζ)‖ ≤\n                    C *\n                      OptimalApproximantsOq6MultipleZeros.blockRms (OptimalApproximantsOq6MultipleZeros.circlePart f pj)\n                        a L ∧\n                  (∀ k ∈ Finset.Ico a (a + L),\n                      ‖Polynomial.eval (↑k) (pj ζ)‖ ≤\n                        C *\n                          OptimalApproximantsOq6MultipleZeros.blockRms\n                            (OptimalApproximantsOq6MultipleZeros.circlePart f pj) a L) ∧\n                    ∀ k ∈ Finset.Ico a (a + L),\n                      ↑L * ‖Polynomial.eval (↑(k + 1)) (pj ζ) - Polynomial.eval (↑k) (pj ζ)‖ ≤\n                        C *\n                          OptimalApproximantsOq6MultipleZeros.blockRms\n                            (OptimalApproximantsOq6MultipleZeros.circlePart f pj) a L)",
+      "value_typed": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) (L0 : ℕ) (c C : ℝ) =>\n  ∀ (L : ℕ),\n    L0 ≤ L →\n      ∀ (a : ℕ) (pj : ℂ → OptimalApproximantsOq6MultipleZeros.Poly),\n        OptimalApproximantsOq6MultipleZeros.CircleFamily f pj →\n          c * OptimalApproximantsOq6MultipleZeros.blockBetaSq f pj a L ≤\n              1 / (↑L : ℝ) * ∑ k ∈ Finset.Ico a (a + L), ‖OptimalApproximantsOq6MultipleZeros.circlePart f pj k‖ ^ 2 ∧\n            (a ≤ 2 * L →\n              ∀ ζ ∈ OptimalApproximantsOq6MultipleZeros.circleZeros f,\n                ‖Polynomial.eval 0 (pj ζ)‖ ≤\n                    C *\n                      OptimalApproximantsOq6MultipleZeros.blockRms (OptimalApproximantsOq6MultipleZeros.circlePart f pj)\n                        a L ∧\n                  (∀ k ∈ Finset.Ico a (a + L),\n                      ‖Polynomial.eval (↑k : ℂ) (pj ζ)‖ ≤\n                        C *\n                          OptimalApproximantsOq6MultipleZeros.blockRms\n                            (OptimalApproximantsOq6MultipleZeros.circlePart f pj) a L) ∧\n                    ∀ k ∈ Finset.Ico a (a + L),\n                      (↑L : ℝ) * ‖Polynomial.eval (↑(k + 1) : ℂ) (pj ζ) - Polynomial.eval (↑k : ℂ) (pj ζ)‖ ≤\n                        C *\n                          OptimalApproximantsOq6MultipleZeros.blockRms\n                            (OptimalApproximantsOq6MultipleZeros.circlePart f pj) a L)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → WithBot ℕ"
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.CircleFamily",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly → (ℂ → OptimalApproximantsOq6MultipleZeros.Poly) → Prop",
+      "value": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) (pj : ℂ → OptimalApproximantsOq6MultipleZeros.Poly) =>\n  ∀ ζ ∈ OptimalApproximantsOq6MultipleZeros.circleZeros f, Polynomial.degree (pj ζ) < ↑(Polynomial.rootMultiplicity ζ f)",
+      "value_typed": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) (pj : ℂ → OptimalApproximantsOq6MultipleZeros.Poly) =>\n  ∀ ζ ∈ OptimalApproximantsOq6MultipleZeros.circleZeros f,\n    Polynomial.degree (pj ζ) < (↑(Polynomial.rootMultiplicity ζ f) : WithBot ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.CompactConvergence",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly → (ℕ → OptimalApproximantsOq6MultipleZeros.Poly) → Prop",
+      "value": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) =>\n  ∀ (K : Set ℂ),\n    IsCompact K →\n      (∀ z ∈ K, ‖z‖ ≤ 1 ∧ Polynomial.eval z f ≠ 0) →\n        TendstoUniformlyOn\n          (fun (n : ℕ) (z : ℂ) => Polynomial.eval z (OptimalApproximantsOq6MultipleZeros.residual f (q n)))\n          (fun (x : ℂ) => 0) Filter.atTop K"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "OptimalApproximantsOq6MultipleZeros.CubicAsymptotic.eq_1",
+          "statement": "∀ (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly),\n  OptimalApproximantsOq6MultipleZeros.CubicAsymptotic q =\n    Filter.Tendsto\n      (fun (n : ℕ) =>\n        have N := n + 3;\n        (-1) ^ N * Polynomial.eval (-1) (OptimalApproximantsOq6MultipleZeros.residual OptimalApproximantsOq6MultipleZeros.cubic (q n)) / (↑(2 / 125 * (↑N : ℝ) ^ (1 / 5)) : ℂ))\n      Filter.atTop (nhds 1)"
+        }
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.CubicAsymptotic",
+      "type": "(ℕ → OptimalApproximantsOq6MultipleZeros.Poly) → Prop",
+      "value": "fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) =>\n  Filter.Tendsto\n    (fun (n : ℕ) =>\n      have N := n + 3;\n      (-1) ^ N *\n          Polynomial.eval (-1)\n            (OptimalApproximantsOq6MultipleZeros.residual OptimalApproximantsOq6MultipleZeros.cubic (q n)) /\n        ↑(2 / 125 * ↑N ^ (1 / 5)))\n    Filter.atTop (nhds 1)",
+      "value_typed": "fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) =>\n  Filter.Tendsto\n    (fun (n : ℕ) =>\n      have N := n + 3;\n      (-1) ^ N *\n          Polynomial.eval (-1)\n            (OptimalApproximantsOq6MultipleZeros.residual OptimalApproximantsOq6MultipleZeros.cubic (q n)) /\n        (↑(2 / 125 * (↑N : ℝ) ^ (1 / 5)) : ℂ))\n    Filter.atTop (nhds 1)"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.Cyclic",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight → OptimalApproximantsOq6MultipleZeros.Poly → Prop",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly) =>\n  ∀ (ε : ℝ),\n    0 < ε →\n      ∃ (q : OptimalApproximantsOq6MultipleZeros.Poly),\n        OptimalApproximantsOq6MultipleZeros.energy ω (OptimalApproximantsOq6MultipleZeros.residual f q) < ε"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.Doubling",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight → Prop",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) =>\n  ∃ (C : ℝ), 1 ≤ C ∧ ∀ (j k : ℕ), j ≤ k → k ≤ 2 * j + 1 → ω j ≤ C * ω k ∧ ω k ≤ C * ω j"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.DoublingConst",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight → ℝ → Prop",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) (C : ℝ) =>\n  1 ≤ C ∧ ∀ (j k : ℕ), j ≤ k → k ≤ 2 * j + 1 → ω j ≤ C * ω k ∧ ω k ≤ C * ω j"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.ForOptimal",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight →\n  OptimalApproximantsOq6MultipleZeros.Poly → ((ℕ → OptimalApproximantsOq6MultipleZeros.Poly) → Prop) → Prop",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly)\n    (P : (ℕ → OptimalApproximantsOq6MultipleZeros.Poly) → Prop) =>\n  (∃ (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly), OptimalApproximantsOq6MultipleZeros.OptimalSequence ω f q) ∧\n    ∀ (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly),\n      OptimalApproximantsOq6MultipleZeros.OptimalSequence ω f q → P q"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.IsOptimal",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight →\n  OptimalApproximantsOq6MultipleZeros.Poly → ℕ → OptimalApproximantsOq6MultipleZeros.Poly → Prop",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly) (n : ℕ)\n    (q : OptimalApproximantsOq6MultipleZeros.Poly) =>\n  Polynomial.natDegree q ≤ n ∧\n    ∀ (p : OptimalApproximantsOq6MultipleZeros.Poly),\n      Polynomial.natDegree p ≤ n →\n        OptimalApproximantsOq6MultipleZeros.energy ω (OptimalApproximantsOq6MultipleZeros.residual f q) ≤\n          OptimalApproximantsOq6MultipleZeros.energy ω (OptimalApproximantsOq6MultipleZeros.residual f p)"
+    },
+    {
+      "equations": [
+        {
+          "name": "OptimalApproximantsOq6MultipleZeros.IsRepresenter.eq_1",
+          "statement": "∀ (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly) (N : ℕ) (p : Fin (N + 1) → ℂ), OptimalApproximantsOq6MultipleZeros.IsRepresenter ω f N p = (p ∈ OptimalApproximantsOq6MultipleZeros.gramSpace f N ∧ ∀ a ∈ OptimalApproximantsOq6MultipleZeros.gramSpace f N, OptimalApproximantsOq6MultipleZeros.gramInner ω N p a = (starRingEnd ℂ : ℂ → ℂ) (a 0))"
+        }
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.IsRepresenter",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight →\n  OptimalApproximantsOq6MultipleZeros.Poly → (N : ℕ) → (Fin (N + 1) → ℂ) → Prop",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly) (N : ℕ)\n    (p : Fin (N + 1) → ℂ) =>\n  p ∈ OptimalApproximantsOq6MultipleZeros.gramSpace f N ∧\n    ∀ a ∈ OptimalApproximantsOq6MultipleZeros.gramSpace f N,\n      OptimalApproximantsOq6MultipleZeros.gramInner ω N p a = (starRingEnd ℂ) (a 0)",
+      "value_typed": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly) (N : ℕ)\n    (p : Fin (N + 1) → ℂ) =>\n  p ∈ OptimalApproximantsOq6MultipleZeros.gramSpace f N ∧\n    ∀ a ∈ OptimalApproximantsOq6MultipleZeros.gramSpace f N,\n      OptimalApproximantsOq6MultipleZeros.gramInner ω N p a = (starRingEnd ℂ : ℂ → ℂ) (a 0)"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.NoBoundaryZero",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly → Prop",
+      "value": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) => ∀ (z : ℂ), ‖z‖ = 1 → Polynomial.eval z f ≠ 0"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.NoInteriorZero",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly → Prop",
+      "value": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) => ∀ (z : ℂ), ‖z‖ < 1 → Polynomial.eval z f ≠ 0"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.NormalizedPositive",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight → Prop",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) => ω 0 = 1 ∧ ∀ (k : ℕ), 0 < ω k"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.OptimalSequence",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight →\n  OptimalApproximantsOq6MultipleZeros.Poly → (ℕ → OptimalApproximantsOq6MultipleZeros.Poly) → Prop",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly)\n    (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) =>\n  ∀ (n : ℕ), OptimalApproximantsOq6MultipleZeros.IsOptimal ω f n (q n)"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.Poly",
+      "type": "Type",
+      "value": "Polynomial ℂ"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.ReciprocalDiverges",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight → Prop",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) =>\n  Filter.Tendsto (fun (n : ℕ) => ∑ k ∈ Finset.range (n + 1), (ω k)⁻¹) Filter.atTop Filter.atTop"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.SqrtWindow",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight → Prop",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) =>\n  Filter.Tendsto (fun (n : ℕ) => ω n / ω (n - n.sqrt)) Filter.atTop (nhds 1)"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.Weight",
+      "type": "Type",
+      "value": "ℕ → ℝ"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.blockBeta",
+      "type": "(ℂ → OptimalApproximantsOq6MultipleZeros.Poly) → ℕ → ℕ → ℂ → ℕ → ℂ",
+      "value": "fun (pj : ℂ → OptimalApproximantsOq6MultipleZeros.Poly) (a L : ℕ) (ζ : ℂ) (h : ℕ) =>\n  (Polynomial.comp (pj ζ) (Polynomial.C ↑a + Polynomial.C ↑L * Polynomial.X)).coeff h",
+      "value_typed": "fun (pj : ℂ → OptimalApproximantsOq6MultipleZeros.Poly) (a L : ℕ) (ζ : ℂ) (h : ℕ) =>\n  ((Polynomial.comp (pj ζ)\n          ((Polynomial.C : ℂ → Polynomial ℂ) (↑a : ℂ) +\n            (Polynomial.C : ℂ → Polynomial ℂ) (↑L : ℂ) * Polynomial.X)).coeff :\n      ℕ → ℂ)\n    h"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.blockBetaSq",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly → (ℂ → OptimalApproximantsOq6MultipleZeros.Poly) → ℕ → ℕ → ℝ",
+      "value": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) (pj : ℂ → OptimalApproximantsOq6MultipleZeros.Poly) (a L : ℕ) =>\n  ∑ ζ ∈ OptimalApproximantsOq6MultipleZeros.circleZeros f,\n    ∑ h ∈ Finset.range (Polynomial.rootMultiplicity ζ f), ‖OptimalApproximantsOq6MultipleZeros.blockBeta pj a L ζ h‖ ^ 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.blockLength",
+      "type": "ℕ × ℕ → ℝ",
+      "value": "fun (I : ℕ × ℕ) => ↑(I.2 + 1 - I.1)",
+      "value_typed": "fun (I : ℕ × ℕ) => (↑(I.2 + 1 - I.1) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.blockMass",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight → ℕ × ℕ → ℝ",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) (I : ℕ × ℕ) =>\n  ∑ k ∈ Finset.Icc I.1 I.2, OptimalApproximantsOq6MultipleZeros.recipWeight ω k"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.blockRms",
+      "type": "(ℕ → ℂ) → ℕ → ℕ → ℝ",
+      "value": "fun (u : ℕ → ℂ) (a L : ℕ) => √((↑L)⁻¹ * ∑ k ∈ Finset.Ico a (a + L), ‖u k‖ ^ 2)",
+      "value_typed": "fun (u : ℕ → ℂ) (a L : ℕ) => √((↑L : ℝ)⁻¹ * ∑ k ∈ Finset.Ico a (a + L), ‖u k‖ ^ 2)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.blockSupAbs",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly → ℕ × ℕ → ℝ",
+      "value": "fun (p : OptimalApproximantsOq6MultipleZeros.Poly) (I : ℕ × ℕ) =>\n  ↑((Finset.Icc I.1 I.2).sup fun (k : ℕ) => ‖Polynomial.eval (↑k) p‖₊)",
+      "value_typed": "fun (p : OptimalApproximantsOq6MultipleZeros.Poly) (I : ℕ × ℕ) =>\n  (↑((Finset.Icc I.1 I.2).sup fun (k : ℕ) => ‖Polynomial.eval (↑k : ℂ) p‖₊) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.blockSupDiff",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly → ℕ × ℕ → ℝ",
+      "value": "fun (p : OptimalApproximantsOq6MultipleZeros.Poly) (I : ℕ × ℕ) =>\n  ↑((Finset.Icc I.1 I.2).sup fun (k : ℕ) => ‖Polynomial.eval (↑(k + 1)) p - Polynomial.eval (↑k) p‖₊)",
+      "value_typed": "fun (p : OptimalApproximantsOq6MultipleZeros.Poly) (I : ℕ × ℕ) =>\n  (↑((Finset.Icc I.1 I.2).sup fun (k : ℕ) => ‖Polynomial.eval (↑(k + 1) : ℂ) p - Polynomial.eval (↑k : ℂ) p‖₊) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.circlePart",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly → (ℂ → OptimalApproximantsOq6MultipleZeros.Poly) → ℕ → ℂ",
+      "value": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) (pj : ℂ → OptimalApproximantsOq6MultipleZeros.Poly) (k : ℕ) =>\n  ∑ ζ ∈ OptimalApproximantsOq6MultipleZeros.circleZeros f, (starRingEnd ℂ) ζ ^ k * Polynomial.eval (↑k) (pj ζ)",
+      "value_typed": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) (pj : ℂ → OptimalApproximantsOq6MultipleZeros.Poly) (k : ℕ) =>\n  ∑ ζ ∈ OptimalApproximantsOq6MultipleZeros.circleZeros f,\n    (starRingEnd ℂ : ℂ → ℂ) ζ ^ k * Polynomial.eval (↑k : ℂ) (pj ζ)"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.circleZeros",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly → Finset ℂ",
+      "value": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) => {z ∈ OptimalApproximantsOq6MultipleZeros.zeroSet f | ‖z‖ = 1}"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.cubic",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly",
+      "value": "(1 - Polynomial.X) ^ 3"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "OptimalApproximantsOq6MultipleZeros.cubicWeight.eq_1",
+          "statement": "∀ (k : ℕ), OptimalApproximantsOq6MultipleZeros.cubicWeight k = Real.exp (-(↑k : ℝ) ^ (2 / 5))"
+        }
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.cubicWeight",
+      "type": "ℕ → ℝ",
+      "value": "fun (k : ℕ) => Real.exp (-↑k ^ (2 / 5))",
+      "value_typed": "fun (k : ℕ) => Real.exp (-(↑k : ℝ) ^ (2 / 5))"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.dyadicBlocks",
+      "type": "ℕ → ℕ → List (ℕ × ℕ)",
+      "value": "fun (L0 N : ℕ) => OptimalApproximantsOq6MultipleZeros.dyadicBlocksAux L0 N N"
+    },
+    {
+      "equations": [
+        {
+          "name": "OptimalApproximantsOq6MultipleZeros.dyadicBlocksAux.eq_1",
+          "statement": "∀ (L0 x : ℕ), OptimalApproximantsOq6MultipleZeros.dyadicBlocksAux L0 0 x = [(0, x)]"
+        },
+        {
+          "name": "OptimalApproximantsOq6MultipleZeros.dyadicBlocksAux.eq_2",
+          "statement": "∀ (L0 x fuel : ℕ), OptimalApproximantsOq6MultipleZeros.dyadicBlocksAux L0 fuel.succ x = if 2 * L0 ≤ x then (x / 2 + 1, x) :: OptimalApproximantsOq6MultipleZeros.dyadicBlocksAux L0 fuel (x / 2) else [(0, x)]"
+        }
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.dyadicBlocksAux",
+      "type": "ℕ → ℕ → ℕ → List (ℕ × ℕ)",
+      "value": "fun (L0 x x_1 : ℕ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => ℕ → List (ℕ × ℕ)) x (OptimalApproximantsOq6MultipleZeros.dyadicBlocksAux._f L0)\n    x_1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.endpointLead",
+      "type": "ℕ → ℝ → ℕ → ℝ",
+      "value": "fun (m : ℕ) (α : ℝ) (N : ℕ) => (-1) ^ (m - 1) * α ^ m * ↑N ^ (↑m * α - 1) / (2 * ↑(m - 1).factorial)",
+      "value_typed": "fun (m : ℕ) (α : ℝ) (N : ℕ) => (-1) ^ (m - 1) * α ^ m * (↑N : ℝ) ^ ((↑m : ℝ) * α - 1) / (2 * (↑(m - 1).factorial : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "OptimalApproximantsOq6MultipleZeros.endpointSecond.eq_1",
+          "statement": "∀ (m : ℕ) (α : ℝ), OptimalApproximantsOq6MultipleZeros.endpointSecond m α = (↑m : ℝ) * ((1 - α) * (3 * (↑m : ℝ) - 1) / 2 - ((↑m : ℝ) - 1))"
+        }
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.endpointSecond",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (m : ℕ) (α : ℝ) => ↑m * ((1 - α) * (3 * ↑m - 1) / 2 - (↑m - 1))",
+      "value_typed": "fun (m : ℕ) (α : ℝ) => (↑m : ℝ) * ((1 - α) * (3 * (↑m : ℝ) - 1) / 2 - ((↑m : ℝ) - 1))"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.energy",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight → OptimalApproximantsOq6MultipleZeros.Poly → ℝ",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) (p : OptimalApproximantsOq6MultipleZeros.Poly) =>\n  ∑ k ∈ Polynomial.support p, ω k * ‖(Polynomial.coeff p) k‖ ^ 2",
+      "value_typed": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) (p : OptimalApproximantsOq6MultipleZeros.Poly) =>\n  ∑ k ∈ Polynomial.support p, ω k * ‖(Polynomial.coeff p : ℕ → ℂ) k‖ ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.evalSqSet",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight → OptimalApproximantsOq6MultipleZeros.Poly → ℕ → Set ℝ",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly) (N : ℕ) =>\n  {x : ℝ |\n    ∃ a ∈ OptimalApproximantsOq6MultipleZeros.gramSpace f N,\n      OptimalApproximantsOq6MultipleZeros.gramNorm ω N a ≤ 1 ∧ x = ‖a 0‖ ^ 2}"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.expMoment",
+      "type": "ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (α : ℝ) (N q : ℕ) =>\n  (OptimalApproximantsOq6MultipleZeros.scaleL α N)⁻¹ *\n    ∑' (j : ℕ),\n      Real.exp (-OptimalApproximantsOq6MultipleZeros.topNode α N j) *\n        OptimalApproximantsOq6MultipleZeros.topNode α N j ^ q"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.expTail",
+      "type": "ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (α : ℝ) (N q : ℕ) =>\n  (OptimalApproximantsOq6MultipleZeros.scaleL α N)⁻¹ *\n    ∑' (j : ℕ),\n      if OptimalApproximantsOq6MultipleZeros.scaleU α N / 2 < OptimalApproximantsOq6MultipleZeros.topNode α N j then\n        Real.exp (-OptimalApproximantsOq6MultipleZeros.topNode α N j) *\n          OptimalApproximantsOq6MultipleZeros.topNode α N j ^ q\n      else 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.exteriorPart",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly → (N : ℕ) → (ℂ → ℕ → ℂ) → Fin (N + 1) → ℂ",
+      "value": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) (N : ℕ) (γ : ℂ → ℕ → ℂ) (k : Fin (N + 1)) =>\n  ∑ z ∈ OptimalApproximantsOq6MultipleZeros.exteriorZeros f,\n    ∑ h ∈ Finset.range (Polynomial.rootMultiplicity z f), γ z h * ↑(N - ↑k) ^ h * ((starRingEnd ℂ) z)⁻¹ ^ (N - ↑k)",
+      "value_typed": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) (N : ℕ) (γ : ℂ → ℕ → ℂ) (k : Fin (N + 1)) =>\n  ∑ z ∈ OptimalApproximantsOq6MultipleZeros.exteriorZeros f,\n    ∑ h ∈ Finset.range (Polynomial.rootMultiplicity z f),\n      γ z h * (↑(N - (↑k : ℕ)) : ℂ) ^ h * ((starRingEnd ℂ : ℂ → ℂ) z)⁻¹ ^ (N - (↑k : ℕ))"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.exteriorRho",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly → ℝ",
+      "value": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) =>\n  ↑((OptimalApproximantsOq6MultipleZeros.exteriorZeros f).sup fun (z : ℂ) => ‖z‖₊⁻¹)",
+      "value_typed": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) =>\n  (↑((OptimalApproximantsOq6MultipleZeros.exteriorZeros f).sup fun (z : ℂ) => ‖z‖₊⁻¹) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.exteriorZeros",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly → Finset ℂ",
+      "value": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) => {z ∈ OptimalApproximantsOq6MultipleZeros.zeroSet f | 1 < ‖z‖}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.factorialHankel",
+      "type": "(s : ℕ) → ℕ → Matrix (Fin (s + 1)) (Fin (s + 1)) ℝ",
+      "value": "fun (s c : ℕ) => Matrix.of fun (i l : Fin (s + 1)) => ↑(↑i + ↑l + c).factorial",
+      "value_typed": "fun (s c : ℕ) =>\n  (Matrix.of : (Fin (s + 1) → Fin (s + 1) → ℝ) → Matrix (Fin (s + 1)) (Fin (s + 1)) ℝ) fun (i l : Fin (s + 1)) =>\n    (↑((↑i : ℕ) + (↑l : ℕ) + c).factorial : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.gammaNorm",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly → (ℂ → ℕ → ℂ) → ℝ",
+      "value": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) (γ : ℂ → ℕ → ℂ) =>\n  √(∑ z ∈ OptimalApproximantsOq6MultipleZeros.exteriorZeros f,\n      ∑ h ∈ Finset.range (Polynomial.rootMultiplicity z f), ‖γ z h‖ ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.gramInner",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight → (N : ℕ) → (Fin (N + 1) → ℂ) → (Fin (N + 1) → ℂ) → ℂ",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) (N : ℕ) (a b : Fin (N + 1) → ℂ) =>\n  ∑ k : Fin (N + 1), ↑(OptimalApproximantsOq6MultipleZeros.recipWeight ω ↑k) * a k * (starRingEnd ℂ) (b k)",
+      "value_typed": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) (N : ℕ) (a b : Fin (N + 1) → ℂ) =>\n  ∑ k : Fin (N + 1),\n    (↑(OptimalApproximantsOq6MultipleZeros.recipWeight ω (↑k : ℕ)) : ℂ) * a k * (starRingEnd ℂ : ℂ → ℂ) (b k)"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.gramNorm",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight → (N : ℕ) → (Fin (N + 1) → ℂ) → ℝ",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) (N : ℕ) (a : Fin (N + 1) → ℂ) =>\n  √(∑ k : Fin (N + 1), OptimalApproximantsOq6MultipleZeros.recipWeight ω ↑k * ‖a k‖ ^ 2)",
+      "value_typed": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) (N : ℕ) (a : Fin (N + 1) → ℂ) =>\n  √(∑ k : Fin (N + 1), OptimalApproximantsOq6MultipleZeros.recipWeight ω (↑k : ℕ) * ‖a k‖ ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.gramSpace",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly → (N : ℕ) → Submodule ℂ (Fin (N + 1) → ℂ)",
+      "value": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) (N : ℕ) =>\n  Submodule.span ℂ\n    {a : Fin (N + 1) → ℂ |\n      ∃ (z : ℂ), ∃ h < Polynomial.rootMultiplicity z f, a = OptimalApproximantsOq6MultipleZeros.zeroMode N z h}"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.onePow",
+      "type": "ℕ → OptimalApproximantsOq6MultipleZeros.Poly",
+      "value": "fun (m : ℕ) => (1 - Polynomial.X) ^ m"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.partialSum",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight → ℕ → ℝ",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) (N : ℕ) =>\n  ∑ k ∈ Finset.range (N + 1), OptimalApproximantsOq6MultipleZeros.recipWeight ω k"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.recipWeight",
+      "type": "OptimalApproximantsOq6MultipleZeros.Weight → ℕ → ℝ",
+      "value": "fun (ω : OptimalApproximantsOq6MultipleZeros.Weight) (k : ℕ) => (ω k)⁻¹"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.residual",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly →\n  OptimalApproximantsOq6MultipleZeros.Poly → OptimalApproximantsOq6MultipleZeros.Poly",
+      "value": "fun (f q : OptimalApproximantsOq6MultipleZeros.Poly) => 1 - q * f"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.restrictN",
+      "type": "(N : ℕ) → (ℕ → ℂ) → Fin (N + 1) → ℂ",
+      "value": "fun (N : ℕ) (u : ℕ → ℂ) (k : Fin (N + 1)) => u ↑k",
+      "value_typed": "fun (N : ℕ) (u : ℕ → ℂ) (k : Fin (N + 1)) => u (↑k : ℕ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.scaleL",
+      "type": "ℝ → ℕ → ℝ",
+      "value": "fun (α : ℝ) (N : ℕ) => ↑N ^ (1 - α) / α",
+      "value_typed": "fun (α : ℝ) (N : ℕ) => (↑N : ℝ) ^ (1 - α) / α"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.scaleU",
+      "type": "ℝ → ℕ → ℝ",
+      "value": "fun (α : ℝ) (N : ℕ) => α * ↑N ^ α",
+      "value_typed": "fun (α : ℝ) (N : ℕ) => α * (↑N : ℝ) ^ α"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.stretchedWeight",
+      "type": "ℝ → ℕ → ℝ",
+      "value": "fun (α : ℝ) (k : ℕ) => Real.exp (-↑k ^ α)",
+      "value_typed": "fun (α : ℝ) (k : ℕ) => Real.exp (-(↑k : ℝ) ^ α)"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.topAlternating",
+      "type": "ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (α : ℝ) (N l : ℕ) =>\n  ∑ j ∈ Finset.range (N + 1),\n    (-1) ^ j * OptimalApproximantsOq6MultipleZeros.topRatio α N j *\n      OptimalApproximantsOq6MultipleZeros.topNode α N j ^ l"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.topExponent",
+      "type": "ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (α : ℝ) (N j : ℕ) => ↑N ^ α - (↑N - ↑j) ^ α",
+      "value_typed": "fun (α : ℝ) (N j : ℕ) => (↑N : ℝ) ^ α - ((↑N : ℝ) - (↑j : ℝ)) ^ α"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.topMoment",
+      "type": "ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (α : ℝ) (N q : ℕ) =>\n  (OptimalApproximantsOq6MultipleZeros.scaleL α N)⁻¹ *\n    ∑ j ∈ Finset.range (N + 1),\n      OptimalApproximantsOq6MultipleZeros.topRatio α N j * OptimalApproximantsOq6MultipleZeros.topNode α N j ^ q"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.topNode",
+      "type": "ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (α : ℝ) (N j : ℕ) => ↑j / OptimalApproximantsOq6MultipleZeros.scaleL α N",
+      "value_typed": "fun (α : ℝ) (N j : ℕ) => (↑j : ℝ) / OptimalApproximantsOq6MultipleZeros.scaleL α N"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.topRatio",
+      "type": "ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (α : ℝ) (N j : ℕ) => Real.exp (-OptimalApproximantsOq6MultipleZeros.topExponent α N j)"
+    },
+    {
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.wienerNorm",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly → ℝ",
+      "value": "fun (p : OptimalApproximantsOq6MultipleZeros.Poly) => ∑ k ∈ Polynomial.support p, ‖(Polynomial.coeff p) k‖",
+      "value_typed": "fun (p : OptimalApproximantsOq6MultipleZeros.Poly) => ∑ k ∈ Polynomial.support p, ‖(Polynomial.coeff p : ℕ → ℂ) k‖"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ"
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.zeroMode",
+      "type": "(N : ℕ) → ℂ → ℕ → Fin (N + 1) → ℂ",
+      "value": "fun (N : ℕ) (z : ℂ) (h : ℕ) (k : Fin (N + 1)) => (starRingEnd ℂ) z ^ ↑k * ↑↑k ^ h",
+      "value_typed": "fun (N : ℕ) (z : ℂ) (h : ℕ) (k : Fin (N + 1)) => (starRingEnd ℂ : ℂ → ℂ) z ^ (↑k : ℕ) * (↑(↑k : ℕ) : ℂ) ^ h"
+    },
+    {
+      "equations": [
+        {
+          "name": "OptimalApproximantsOq6MultipleZeros.zeroSet.eq_1",
+          "statement": "∀ (f : OptimalApproximantsOq6MultipleZeros.Poly), OptimalApproximantsOq6MultipleZeros.zeroSet f = (Polynomial.roots f).toFinset"
+        }
+      ],
+      "kind": "def",
+      "name": "OptimalApproximantsOq6MultipleZeros.zeroSet",
+      "type": "OptimalApproximantsOq6MultipleZeros.Poly → Finset ℂ",
+      "value": "fun (f : OptimalApproximantsOq6MultipleZeros.Poly) => (Polynomial.roots f).toFinset"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.AdjacentRatio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.BlockGramBound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.CubicAsymptotic",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.IsOptimal",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.ReciprocalDiverges",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.SqrtWindow",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.SqrtWindow",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.SqrtWindow",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.alternating",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.blockLength",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.blockRms",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.blockRms",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.blockSupAbs",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.blockSupDiff",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.cubicWeight",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.cubic_residual_consequences",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.cubic_two_term",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.cubic_weight_fails_doubling",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.endpointLead",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.endpointLead",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.endpointSecond",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.endpoint_two_term",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.expMoment",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.expMoment",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.expTail",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.expTail",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.exteriorMaxMult",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.exteriorPart",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.exteriorPart",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.exteriorRho",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at NNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.exteriorRho",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.gammaNorm",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.gramNorm",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.laguerre_entries",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Matrix"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.laguerre_entries",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.laguerre_entries",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.laguerre_two",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Matrix"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.lemma10_no_circle_zero",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.lemma12_dyadic_blocks",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.lemma13_exterior_zeros",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.lemma7_gram_representation",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.lemma8_necessity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.lemma8_necessity",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.lemma9_polynomial_growth",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.lemma9_polynomial_growth",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.moments",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.recipWeight",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.residual",
+      "details": [
+        "residual"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.scaleL",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.threshold",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.threshold",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.topMoment",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.topNode",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.top_weight",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.top_weight",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OptimalApproximantsOq6MultipleZeros.zero_admissible_and_residual_converges_on_empty",
+      "details": [
+        "Polynomial.natDegree"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "OptimalApproximantsOq6MultipleZeros.Spec",
+  "theorems": [
+    {
+      "name": "OptimalApproximantsOq6MultipleZeros.all_polynomials_criterion",
+      "statement": "∀ (ω : OptimalApproximantsOq6MultipleZeros.Weight), OptimalApproximantsOq6MultipleZeros.NormalizedPositive ω → OptimalApproximantsOq6MultipleZeros.AdjacentRatio ω → OptimalApproximantsOq6MultipleZeros.Doubling ω → ((∀ (f : OptimalApproximantsOq6MultipleZeros.Poly), f ≠ 0 → OptimalApproximantsOq6MultipleZeros.NoInteriorZero f → OptimalApproximantsOq6MultipleZeros.ForOptimal ω f (OptimalApproximantsOq6MultipleZeros.CompactConvergence f)) ↔ OptimalApproximantsOq6MultipleZeros.ReciprocalDiverges ω) ∧ (OptimalApproximantsOq6MultipleZeros.ForOptimal ω (1 - Polynomial.X) (OptimalApproximantsOq6MultipleZeros.CompactConvergence (1 - Polynomial.X)) → OptimalApproximantsOq6MultipleZeros.ReciprocalDiverges ω)",
+      "statement_sha256": "d8c287447e4ff6aec1bec60f18af1c0e0ab701243f503a9a08a44ad4e099abdc"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OptimalApproximantsOq6MultipleZeros.alternating",
+      "statement": "∀ (α : ℝ), 0 < α → α < 1 → ∀ (l : ℕ), (∀ (N : ℕ), 20 ≤ N → 1 ≤ OptimalApproximantsOq6MultipleZeros.scaleU α N → ∀ (B : ℝ), (∀ (x : ℝ), OptimalApproximantsOq6MultipleZeros.scaleU α N / 2 - 1 ≤ x → x ^ l * Real.exp (-x) ≤ B) → |OptimalApproximantsOq6MultipleZeros.topAlternating α N l - if l = 0 then 1 / 2 else 0| ≤ (2 + 37 * ↑l.factorial) / (4 * OptimalApproximantsOq6MultipleZeros.scaleL α N) + (↑N + 2) * B) ∧ ∃ (C : ℝ), ∀ᶠ (N : ℕ) in Filter.atTop, ∀ (x : ℝ), OptimalApproximantsOq6MultipleZeros.scaleU α N / 2 - 1 ≤ x → (↑N + 2) * (x ^ l * Real.exp (-x)) ≤ C * Real.exp (-(OptimalApproximantsOq6MultipleZeros.scaleU α N / 3))",
+      "statement_sha256": "7e690f296024b66cf87da23af00dca7562296b13ccd6ee85d6d69e0e49ba4783",
+      "statement_typed": "∀ (α : ℝ), 0 < α → α < 1 → ∀ (l : ℕ), (∀ (N : ℕ), 20 ≤ N → 1 ≤ OptimalApproximantsOq6MultipleZeros.scaleU α N → ∀ (B : ℝ), (∀ (x : ℝ), OptimalApproximantsOq6MultipleZeros.scaleU α N / 2 - 1 ≤ x → x ^ l * Real.exp (-x) ≤ B) → |OptimalApproximantsOq6MultipleZeros.topAlternating α N l - if l = 0 then 1 / 2 else 0| ≤ (2 + 37 * (↑l.factorial : ℝ)) / (4 * OptimalApproximantsOq6MultipleZeros.scaleL α N) + ((↑N : ℝ) + 2) * B) ∧ ∃ (C : ℝ), ∀ᶠ (N : ℕ) in Filter.atTop, ∀ (x : ℝ), OptimalApproximantsOq6MultipleZeros.scaleU α N / 2 - 1 ≤ x → ((↑N : ℝ) + 2) * (x ^ l * Real.exp (-x)) ≤ C * Real.exp (-(OptimalApproximantsOq6MultipleZeros.scaleU α N / 3))"
+    },
+    {
+      "name": "OptimalApproximantsOq6MultipleZeros.cubic_residual_consequences",
+      "statement": "OptimalApproximantsOq6MultipleZeros.ForOptimal OptimalApproximantsOq6MultipleZeros.cubicWeight OptimalApproximantsOq6MultipleZeros.cubic fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) => (∀ (n : ℕ), (Polynomial.eval (-1) (OptimalApproximantsOq6MultipleZeros.residual OptimalApproximantsOq6MultipleZeros.cubic (q n))).im = 0) ∧ Filter.Tendsto (fun (n : ℕ) => ‖Polynomial.eval (-1) (OptimalApproximantsOq6MultipleZeros.residual OptimalApproximantsOq6MultipleZeros.cubic (q n))‖) Filter.atTop Filter.atTop ∧ Filter.Tendsto (fun (n : ℕ) => √(OptimalApproximantsOq6MultipleZeros.energy OptimalApproximantsOq6MultipleZeros.cubicWeight (OptimalApproximantsOq6MultipleZeros.residual OptimalApproximantsOq6MultipleZeros.cubic (q n)))) Filter.atTop (nhds 0)",
+      "statement_sha256": "82f8d96010c9c126504b5dd0e4b25c9d8ba7291834ae028a5264a79aa2c1ba3e"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OptimalApproximantsOq6MultipleZeros.cubic_two_term",
+      "statement": "OptimalApproximantsOq6MultipleZeros.ForOptimal OptimalApproximantsOq6MultipleZeros.cubicWeight OptimalApproximantsOq6MultipleZeros.cubic fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) => (fun (n : ℕ) => (-1) ^ (n + 3) * Polynomial.eval (-1) (OptimalApproximantsOq6MultipleZeros.residual OptimalApproximantsOq6MultipleZeros.cubic (q n)) - ↑(2 / 125 * ↑(n + 3) ^ (1 / 5) + 6 / 125 * ↑(n + 3) ^ (-(1 / 5)))) =O[Filter.atTop] fun (n : ℕ) => ↑(n + 3) ^ (-(2 / 5))",
+      "statement_sha256": "cd89d0ff33d2d11bed8e2be6218859d74db5c1d1a7e926dfe12ea7dfae784e09",
+      "statement_typed": "OptimalApproximantsOq6MultipleZeros.ForOptimal OptimalApproximantsOq6MultipleZeros.cubicWeight OptimalApproximantsOq6MultipleZeros.cubic fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) => (fun (n : ℕ) => (-1) ^ (n + 3) * Polynomial.eval (-1) (OptimalApproximantsOq6MultipleZeros.residual OptimalApproximantsOq6MultipleZeros.cubic (q n)) - (↑(2 / 125 * (↑(n + 3) : ℝ) ^ (1 / 5) + 6 / 125 * (↑(n + 3) : ℝ) ^ (-(1 / 5))) : ℂ)) =O[Filter.atTop] fun (n : ℕ) => (↑(n + 3) : ℝ) ^ (-(2 / 5))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OptimalApproximantsOq6MultipleZeros.cubic_weight_fails_doubling",
+      "statement": "(∀ (j : ℕ), OptimalApproximantsOq6MultipleZeros.cubicWeight j / OptimalApproximantsOq6MultipleZeros.cubicWeight (2 * j) = Real.exp ((2 ^ (2 / 5) - 1) * ↑j ^ (2 / 5))) ∧ (∀ (C : ℝ), ∃ (j : ℕ), C < OptimalApproximantsOq6MultipleZeros.cubicWeight j / OptimalApproximantsOq6MultipleZeros.cubicWeight (2 * j)) ∧ ¬OptimalApproximantsOq6MultipleZeros.Doubling OptimalApproximantsOq6MultipleZeros.cubicWeight",
+      "statement_sha256": "e8769349f6995e6c0d0ab04a90b5b8bce6aa6e31af2f18b4fa90ac12e47db22f",
+      "statement_typed": "(∀ (j : ℕ), OptimalApproximantsOq6MultipleZeros.cubicWeight j / OptimalApproximantsOq6MultipleZeros.cubicWeight (2 * j) = Real.exp ((2 ^ (2 / 5) - 1) * (↑j : ℝ) ^ (2 / 5))) ∧ (∀ (C : ℝ), ∃ (j : ℕ), C < OptimalApproximantsOq6MultipleZeros.cubicWeight j / OptimalApproximantsOq6MultipleZeros.cubicWeight (2 * j)) ∧ ¬OptimalApproximantsOq6MultipleZeros.Doubling OptimalApproximantsOq6MultipleZeros.cubicWeight"
+    },
+    {
+      "name": "OptimalApproximantsOq6MultipleZeros.cyclic_cubic_counterexample",
+      "statement": "OptimalApproximantsOq6MultipleZeros.NormalizedPositive OptimalApproximantsOq6MultipleZeros.cubicWeight ∧ Antitone OptimalApproximantsOq6MultipleZeros.cubicWeight ∧ OptimalApproximantsOq6MultipleZeros.SqrtWindow OptimalApproximantsOq6MultipleZeros.cubicWeight ∧ OptimalApproximantsOq6MultipleZeros.ReciprocalDiverges OptimalApproximantsOq6MultipleZeros.cubicWeight ∧ OptimalApproximantsOq6MultipleZeros.Cyclic OptimalApproximantsOq6MultipleZeros.cubicWeight OptimalApproximantsOq6MultipleZeros.cubic ∧ OptimalApproximantsOq6MultipleZeros.ForOptimal OptimalApproximantsOq6MultipleZeros.cubicWeight OptimalApproximantsOq6MultipleZeros.cubic fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) => OptimalApproximantsOq6MultipleZeros.CubicAsymptotic q ∧ Filter.Tendsto (fun (n : ℕ) => OptimalApproximantsOq6MultipleZeros.wienerNorm (OptimalApproximantsOq6MultipleZeros.residual OptimalApproximantsOq6MultipleZeros.cubic (q n))) Filter.atTop Filter.atTop",
+      "statement_sha256": "8d807519db50e4bab430060a1c0e7c73f61566c8aa6e3fd8a566f507f12a6231"
+    },
+    {
+      "name": "OptimalApproximantsOq6MultipleZeros.doubling_criterion",
+      "statement": "∀ (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly), OptimalApproximantsOq6MultipleZeros.NormalizedPositive ω → OptimalApproximantsOq6MultipleZeros.AdjacentRatio ω → OptimalApproximantsOq6MultipleZeros.Doubling ω → f ≠ 0 → OptimalApproximantsOq6MultipleZeros.NoInteriorZero f → OptimalApproximantsOq6MultipleZeros.ForOptimal ω f fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) => OptimalApproximantsOq6MultipleZeros.CompactConvergence f q ↔ OptimalApproximantsOq6MultipleZeros.NoBoundaryZero f ∨ OptimalApproximantsOq6MultipleZeros.ReciprocalDiverges ω",
+      "statement_sha256": "b5da25f57b4a6f5b14acb97225f54432f69fb2ec7b3d53f3b343741d372b1837"
+    },
+    {
+      "name": "OptimalApproximantsOq6MultipleZeros.endpoint_two_term",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∀ (α : ℝ), 0 < α → α < 1 → OptimalApproximantsOq6MultipleZeros.ForOptimal (OptimalApproximantsOq6MultipleZeros.stretchedWeight α) (OptimalApproximantsOq6MultipleZeros.onePow m) fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) => (fun (n : ℕ) => (-1) ^ (n + m) * Polynomial.eval (-1) (OptimalApproximantsOq6MultipleZeros.residual (OptimalApproximantsOq6MultipleZeros.onePow m) (q n)) - ↑(OptimalApproximantsOq6MultipleZeros.endpointLead m α (n + m) * (1 + OptimalApproximantsOq6MultipleZeros.endpointSecond m α / OptimalApproximantsOq6MultipleZeros.scaleU α (n + m)))) =O[Filter.atTop] fun (n : ℕ) => OptimalApproximantsOq6MultipleZeros.endpointLead m α (n + m) * ((OptimalApproximantsOq6MultipleZeros.scaleU α (n + m) ^ 2)⁻¹ + (OptimalApproximantsOq6MultipleZeros.scaleL α (n + m))⁻¹)",
+      "statement_sha256": "d8c742750aec724748d5b8c1268388614a09c13405aa3d5cfbd213cef84b1c97",
+      "statement_typed": "∀ (m : ℕ), 1 ≤ m → ∀ (α : ℝ), 0 < α → α < 1 → OptimalApproximantsOq6MultipleZeros.ForOptimal (OptimalApproximantsOq6MultipleZeros.stretchedWeight α) (OptimalApproximantsOq6MultipleZeros.onePow m) fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) => (fun (n : ℕ) => (-1) ^ (n + m) * Polynomial.eval (-1) (OptimalApproximantsOq6MultipleZeros.residual (OptimalApproximantsOq6MultipleZeros.onePow m) (q n)) - (↑(OptimalApproximantsOq6MultipleZeros.endpointLead m α (n + m) * (1 + OptimalApproximantsOq6MultipleZeros.endpointSecond m α / OptimalApproximantsOq6MultipleZeros.scaleU α (n + m))) : ℂ)) =O[Filter.atTop] fun (n : ℕ) => OptimalApproximantsOq6MultipleZeros.endpointLead m α (n + m) * ((OptimalApproximantsOq6MultipleZeros.scaleU α (n + m) ^ 2)⁻¹ + (OptimalApproximantsOq6MultipleZeros.scaleL α (n + m))⁻¹)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OptimalApproximantsOq6MultipleZeros.laguerre_entries",
+      "statement": "∀ (s : ℕ), (∀ (c : ℕ) (i l : Fin (s + 1)), OptimalApproximantsOq6MultipleZeros.factorialHankel s c i l = ∫ (x : ℝ) in Set.Ioi 0, x ^ (↑i + ↑l + c) * Real.exp (-x)) ∧ (OptimalApproximantsOq6MultipleZeros.factorialHankel s 0)⁻¹ 0 (Fin.last s) = (-1) ^ s / ↑s.factorial ∧ (∀ (i : Fin (s + 1)), ↑i + 1 = s → (OptimalApproximantsOq6MultipleZeros.factorialHankel s 0)⁻¹ 0 i = (-1) ^ (s - 1) * (↑s + 1) / ↑(s - 1).factorial) ∧ ((OptimalApproximantsOq6MultipleZeros.factorialHankel s 0)⁻¹ * OptimalApproximantsOq6MultipleZeros.factorialHankel s 2 * (OptimalApproximantsOq6MultipleZeros.factorialHankel s 0)⁻¹) 0 (Fin.last s) = (-1) ^ s * (↑s + 1) * (3 * ↑s + 2) / ↑s.factorial",
+      "statement_sha256": "4f91343b0d86178ae32afcc549dc7f0687f7bee84cf3df3991661552465dcffa",
+      "statement_typed": "∀ (s : ℕ), (∀ (c : ℕ) (i l : Fin (s + 1)), OptimalApproximantsOq6MultipleZeros.factorialHankel s c i l = ∫ (x : ℝ) in Set.Ioi 0, x ^ ((↑i : ℕ) + (↑l : ℕ) + c) * Real.exp (-x)) ∧ (OptimalApproximantsOq6MultipleZeros.factorialHankel s 0)⁻¹ 0 (Fin.last s) = (-1) ^ s / (↑s.factorial : ℝ) ∧ (∀ (i : Fin (s + 1)), (↑i : ℕ) + 1 = s → (OptimalApproximantsOq6MultipleZeros.factorialHankel s 0)⁻¹ 0 i = (-1) ^ (s - 1) * ((↑s : ℝ) + 1) / (↑(s - 1).factorial : ℝ)) ∧ ((OptimalApproximantsOq6MultipleZeros.factorialHankel s 0)⁻¹ * OptimalApproximantsOq6MultipleZeros.factorialHankel s 2 * (OptimalApproximantsOq6MultipleZeros.factorialHankel s 0)⁻¹) 0 (Fin.last s) = (-1) ^ s * ((↑s : ℝ) + 1) * (3 * (↑s : ℝ) + 2) / (↑s.factorial : ℝ)"
+    },
+    {
+      "name": "OptimalApproximantsOq6MultipleZeros.laguerre_two",
+      "statement": "(OptimalApproximantsOq6MultipleZeros.factorialHankel 2 0)⁻¹ = !![3, -3, 1 / 2; -3, 5, -1; 1 / 2, -1, 1 / 4] ∧ ((OptimalApproximantsOq6MultipleZeros.factorialHankel 2 0)⁻¹ * OptimalApproximantsOq6MultipleZeros.factorialHankel 2 2 * (OptimalApproximantsOq6MultipleZeros.factorialHankel 2 0)⁻¹) 0 2 = 12",
+      "statement_sha256": "8ce6d432ead2938389fa190eb8ecd629875112d6dcfc5de47c6132ec25207601"
+    },
+    {
+      "name": "OptimalApproximantsOq6MultipleZeros.lemma10_no_circle_zero",
+      "statement": "∀ (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly), OptimalApproximantsOq6MultipleZeros.NormalizedPositive ω → OptimalApproximantsOq6MultipleZeros.Doubling ω → f ≠ 0 → OptimalApproximantsOq6MultipleZeros.NoInteriorZero f → 0 < Polynomial.natDegree f → OptimalApproximantsOq6MultipleZeros.NoBoundaryZero f → OptimalApproximantsOq6MultipleZeros.ForOptimal ω f fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) => ∃ (C : ℝ) (ρ : ℝ), 0 < ρ ∧ ρ < 1 ∧ ∀ (n : ℕ) (z : ℂ), ‖z‖ ≤ 1 → ‖Polynomial.eval z (OptimalApproximantsOq6MultipleZeros.residual f (q n))‖ ≤ C * ρ ^ n",
+      "statement_sha256": "ef8d37f4ff7b95d0b968f29e74006d8ea329c26bbffe3318423df058c525131b"
+    },
+    {
+      "name": "OptimalApproximantsOq6MultipleZeros.lemma11_block_gram_bound",
+      "statement": "∀ (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly), OptimalApproximantsOq6MultipleZeros.NormalizedPositive ω → OptimalApproximantsOq6MultipleZeros.AdjacentRatio ω → OptimalApproximantsOq6MultipleZeros.Doubling ω → f ≠ 0 → OptimalApproximantsOq6MultipleZeros.NoInteriorZero f → (∃ (ζ : ℂ), ‖ζ‖ = 1 ∧ Polynomial.eval ζ f = 0) → OptimalApproximantsOq6MultipleZeros.ReciprocalDiverges ω → ∃ (L0 : ℕ), 2 ≤ L0 ∧ ∃ (c : ℝ), 0 < c ∧ ∃ (C : ℝ), 0 < C ∧ OptimalApproximantsOq6MultipleZeros.BlockGramBound f L0 c C",
+      "statement_sha256": "8e414d26185642af29f2c802ab3e051fd547c5b7820c61dcf6a47725f192d821"
+    },
+    {
+      "name": "OptimalApproximantsOq6MultipleZeros.lemma12_dyadic_blocks",
+      "statement": "∀ (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly), OptimalApproximantsOq6MultipleZeros.NormalizedPositive ω → OptimalApproximantsOq6MultipleZeros.AdjacentRatio ω → OptimalApproximantsOq6MultipleZeros.Doubling ω → f ≠ 0 → OptimalApproximantsOq6MultipleZeros.NoInteriorZero f → (∃ (ζ : ℂ), ‖ζ‖ = 1 ∧ Polynomial.eval ζ f = 0) → OptimalApproximantsOq6MultipleZeros.ReciprocalDiverges ω → ∀ (L0 : ℕ), 2 ≤ L0 → (∃ (c : ℝ) (C₁ : ℝ), 0 < c ∧ 0 < C₁ ∧ OptimalApproximantsOq6MultipleZeros.BlockGramBound f L0 c C₁) → ∃ (C : ℝ), 0 < C ∧ ∀ (N : ℕ), L0 ≤ N → ∀ (pj : ℂ → OptimalApproximantsOq6MultipleZeros.Poly), OptimalApproximantsOq6MultipleZeros.CircleFamily f pj → OptimalApproximantsOq6MultipleZeros.partialSum ω N * ‖OptimalApproximantsOq6MultipleZeros.circlePart f pj 0‖ ^ 2 ≤ C * OptimalApproximantsOq6MultipleZeros.gramNorm ω N (OptimalApproximantsOq6MultipleZeros.restrictN N (OptimalApproximantsOq6MultipleZeros.circlePart f pj)) ^ 2 ∧ ∀ ζ ∈ OptimalApproximantsOq6MultipleZeros.circleZeros f, (List.map (fun (I : ℕ × ℕ) => OptimalApproximantsOq6MultipleZeros.blockMass ω I * OptimalApproximantsOq6MultipleZeros.blockSupAbs (pj ζ) I) (OptimalApproximantsOq6MultipleZeros.dyadicBlocks L0 N)).sum ≤ C * OptimalApproximantsOq6MultipleZeros.partialSum ω N ^ (1 / 2) * OptimalApproximantsOq6MultipleZeros.gramNorm ω N (OptimalApproximantsOq6MultipleZeros.restrictN N (OptimalApproximantsOq6MultipleZeros.circlePart f pj)) ∧ (List.map (fun (I : ℕ × ℕ) => OptimalApproximantsOq6MultipleZeros.blockMass ω I * (OptimalApproximantsOq6MultipleZeros.blockLength I * OptimalApproximantsOq6MultipleZeros.blockSupDiff (pj ζ) I)) (OptimalApproximantsOq6MultipleZeros.dyadicBlocks L0 N)).sum ≤ C * OptimalApproximantsOq6MultipleZeros.partialSum ω N ^ (1 / 2) * OptimalApproximantsOq6MultipleZeros.gramNorm ω N (OptimalApproximantsOq6MultipleZeros.restrictN N (OptimalApproximantsOq6MultipleZeros.circlePart f pj))",
+      "statement_sha256": "1b702fa222bdf60b39a23b1055d6f7cdae7d6cf66924723716789b2d2f406a73"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OptimalApproximantsOq6MultipleZeros.lemma13_exterior_zeros",
+      "statement": "∀ (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly),\n  OptimalApproximantsOq6MultipleZeros.NormalizedPositive ω →\n    OptimalApproximantsOq6MultipleZeros.AdjacentRatio ω →\n      OptimalApproximantsOq6MultipleZeros.Doubling ω →\n        f ≠ 0 →\n          OptimalApproximantsOq6MultipleZeros.NoInteriorZero f →\n            (∃ (ζ : ℂ), ‖ζ‖ = 1 ∧ Polynomial.eval ζ f = 0) →\n              OptimalApproximantsOq6MultipleZeros.ReciprocalDiverges ω →\n                ((OptimalApproximantsOq6MultipleZeros.exteriorZeros f).Nonempty → OptimalApproximantsOq6MultipleZeros.exteriorRho f < 1) ∧\n                  ∃ (c : ℝ),\n                    0 < c ∧\n                      ∃ (C : ℝ),\n                        0 < C ∧\n                          ∃ (N₀ : ℕ),\n                            ∀ (N : ℕ),\n                              N₀ ≤ N →\n                                ∀ (γ : ℂ → ℕ → ℂ) (pj : ℂ → OptimalApproximantsOq6MultipleZeros.Poly),\n                                  OptimalApproximantsOq6MultipleZeros.CircleFamily f pj →\n                                    have e := OptimalApproximantsOq6MultipleZeros.exteriorPart f N γ;\n                                    have u := OptimalApproximantsOq6MultipleZeros.restrictN N (OptimalApproximantsOq6MultipleZeros.circlePart f pj);\n                                    (c * OptimalApproximantsOq6MultipleZeros.recipWeight ω N ^ (1 / 2) * OptimalApproximantsOq6MultipleZeros.gammaNorm f γ ≤ OptimalApproximantsOq6MultipleZeros.gramNorm ω N e ∧ OptimalApproximantsOq6MultipleZeros.gramNorm ω N e ≤ C * OptimalApproximantsOq6MultipleZeros.recipWeight ω N ^ (1 / 2) * OptimalApproximantsOq6MultipleZeros.gammaNorm f γ ∧ ∑ k : Fin (N + 1), OptimalApproximantsOq6MultipleZeros.recipWeight ω ↑k * ‖e k‖ ≤ C * OptimalApproximantsOq6MultipleZeros.recipWeight ω N * OptimalApproximantsOq6MultipleZeros.gammaNorm f γ) ∧ ‖OptimalApproximantsOq6MultipleZeros.gramInner ω N u e‖ ≤ C * ↑N ^ (-(1 / 2)) * OptimalApproximantsOq6MultipleZeros.gramNorm ω N u * OptimalApproximantsOq6MultipleZeros.gramNorm ω N e ∧ OptimalApproximantsOq6MultipleZeros.gramNorm ω N u ≤ 2 * OptimalApproximantsOq6MultipleZeros.gramNorm ω N (u + e) ∧ OptimalApproximantsOq6MultipleZeros.gramNorm ω N e ≤ 2 * OptimalApproximantsOq6MultipleZeros.gramNorm ω N (u + e) ∧ ∀ a ∈ OptimalApproximantsOq6MultipleZeros.gramSpace f N, ‖a 0‖ ≤ C * OptimalApproximantsOq6MultipleZeros.partialSum ω N ^ (-(1 / 2)) * OptimalApproximantsOq6MultipleZeros.gramNorm ω N a",
+      "statement_sha256": "e7448d715a5e17d7b8743649984f33ff74a7c90d8613dd8cbef01c39364221ad",
+      "statement_typed": "∀ (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly),\n  OptimalApproximantsOq6MultipleZeros.NormalizedPositive ω →\n    OptimalApproximantsOq6MultipleZeros.AdjacentRatio ω →\n      OptimalApproximantsOq6MultipleZeros.Doubling ω →\n        f ≠ 0 →\n          OptimalApproximantsOq6MultipleZeros.NoInteriorZero f →\n            (∃ (ζ : ℂ), ‖ζ‖ = 1 ∧ Polynomial.eval ζ f = 0) →\n              OptimalApproximantsOq6MultipleZeros.ReciprocalDiverges ω →\n                ((OptimalApproximantsOq6MultipleZeros.exteriorZeros f).Nonempty → OptimalApproximantsOq6MultipleZeros.exteriorRho f < 1) ∧\n                  ∃ (c : ℝ),\n                    0 < c ∧\n                      ∃ (C : ℝ),\n                        0 < C ∧\n                          ∃ (N₀ : ℕ),\n                            ∀ (N : ℕ),\n                              N₀ ≤ N →\n                                ∀ (γ : ℂ → ℕ → ℂ) (pj : ℂ → OptimalApproximantsOq6MultipleZeros.Poly),\n                                  OptimalApproximantsOq6MultipleZeros.CircleFamily f pj →\n                                    have e := OptimalApproximantsOq6MultipleZeros.exteriorPart f N γ;\n                                    have u := OptimalApproximantsOq6MultipleZeros.restrictN N (OptimalApproximantsOq6MultipleZeros.circlePart f pj);\n                                    (c * OptimalApproximantsOq6MultipleZeros.recipWeight ω N ^ (1 / 2) * OptimalApproximantsOq6MultipleZeros.gammaNorm f γ ≤ OptimalApproximantsOq6MultipleZeros.gramNorm ω N e ∧ OptimalApproximantsOq6MultipleZeros.gramNorm ω N e ≤ C * OptimalApproximantsOq6MultipleZeros.recipWeight ω N ^ (1 / 2) * OptimalApproximantsOq6MultipleZeros.gammaNorm f γ ∧ ∑ k : Fin (N + 1), OptimalApproximantsOq6MultipleZeros.recipWeight ω (↑k : ℕ) * ‖e k‖ ≤ C * OptimalApproximantsOq6MultipleZeros.recipWeight ω N * OptimalApproximantsOq6MultipleZeros.gammaNorm f γ) ∧ ‖OptimalApproximantsOq6MultipleZeros.gramInner ω N u e‖ ≤ C * (↑N : ℝ) ^ (-(1 / 2)) * OptimalApproximantsOq6MultipleZeros.gramNorm ω N u * OptimalApproximantsOq6MultipleZeros.gramNorm ω N e ∧ OptimalApproximantsOq6MultipleZeros.gramNorm ω N u ≤ 2 * OptimalApproximantsOq6MultipleZeros.gramNorm ω N (u + e) ∧ OptimalApproximantsOq6MultipleZeros.gramNorm ω N e ≤ 2 * OptimalApproximantsOq6MultipleZeros.gramNorm ω N (u + e) ∧ ∀ a ∈ OptimalApproximantsOq6MultipleZeros.gramSpace f N, ‖a 0‖ ≤ C * OptimalApproximantsOq6MultipleZeros.partialSum ω N ^ (-(1 / 2)) * OptimalApproximantsOq6MultipleZeros.gramNorm ω N a"
+    },
+    {
+      "name": "OptimalApproximantsOq6MultipleZeros.lemma14_convergence_off_circle_zeros",
+      "statement": "∀ (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly), OptimalApproximantsOq6MultipleZeros.NormalizedPositive ω → OptimalApproximantsOq6MultipleZeros.AdjacentRatio ω → OptimalApproximantsOq6MultipleZeros.Doubling ω → f ≠ 0 → OptimalApproximantsOq6MultipleZeros.NoInteriorZero f → (∃ (ζ : ℂ), ‖ζ‖ = 1 ∧ Polynomial.eval ζ f = 0) → OptimalApproximantsOq6MultipleZeros.ReciprocalDiverges ω → OptimalApproximantsOq6MultipleZeros.ForOptimal ω f fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) => ∀ (K : Set ℂ), K.Nonempty → IsCompact K → (∀ z ∈ K, ‖z‖ ≤ 1 ∧ Polynomial.eval z f ≠ 0) → TendstoUniformlyOn (fun (n : ℕ) (z : ℂ) => Polynomial.eval z (OptimalApproximantsOq6MultipleZeros.residual f (q n))) (fun (x : ℂ) => 0) Filter.atTop K",
+      "statement_sha256": "e0c4bbdafeeae57a50c2e2e938d5a6f97c060843d89df41b3e8f3f9e6f749b9b"
+    },
+    {
+      "name": "OptimalApproximantsOq6MultipleZeros.lemma7_gram_representation",
+      "statement": "∀ (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly), OptimalApproximantsOq6MultipleZeros.NormalizedPositive ω → f ≠ 0 → OptimalApproximantsOq6MultipleZeros.NoInteriorZero f → OptimalApproximantsOq6MultipleZeros.ForOptimal ω f fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) => ∀ (n : ℕ), (∃ (p : Fin (n + Polynomial.natDegree f + 1) → ℂ), OptimalApproximantsOq6MultipleZeros.IsRepresenter ω f (n + Polynomial.natDegree f) p) ∧ ∀ (p : Fin (n + Polynomial.natDegree f + 1) → ℂ), OptimalApproximantsOq6MultipleZeros.IsRepresenter ω f (n + Polynomial.natDegree f) p → (∀ (k : Fin (n + Polynomial.natDegree f + 1)), (Polynomial.coeff (OptimalApproximantsOq6MultipleZeros.residual f (q n))) ↑k = ↑(OptimalApproximantsOq6MultipleZeros.recipWeight ω ↑k) * p k) ∧ ↑(OptimalApproximantsOq6MultipleZeros.energy ω (OptimalApproximantsOq6MultipleZeros.residual f (q n))) = Polynomial.eval 0 (OptimalApproximantsOq6MultipleZeros.residual f (q n)) ∧ Polynomial.eval 0 (OptimalApproximantsOq6MultipleZeros.residual f (q n)) = p 0 ∧ IsLUB (OptimalApproximantsOq6MultipleZeros.evalSqSet ω f (n + Polynomial.natDegree f)) (OptimalApproximantsOq6MultipleZeros.energy ω (OptimalApproximantsOq6MultipleZeros.residual f (q n)))",
+      "statement_sha256": "7917b172ce9370143fcc07395edc79d3a1c4a99f8ad4a36d7319290e7210c3c9",
+      "statement_typed": "∀ (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly), OptimalApproximantsOq6MultipleZeros.NormalizedPositive ω → f ≠ 0 → OptimalApproximantsOq6MultipleZeros.NoInteriorZero f → OptimalApproximantsOq6MultipleZeros.ForOptimal ω f fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) => ∀ (n : ℕ), (∃ (p : Fin (n + Polynomial.natDegree f + 1) → ℂ), OptimalApproximantsOq6MultipleZeros.IsRepresenter ω f (n + Polynomial.natDegree f) p) ∧ ∀ (p : Fin (n + Polynomial.natDegree f + 1) → ℂ), OptimalApproximantsOq6MultipleZeros.IsRepresenter ω f (n + Polynomial.natDegree f) p → (∀ (k : Fin (n + Polynomial.natDegree f + 1)), (Polynomial.coeff (OptimalApproximantsOq6MultipleZeros.residual f (q n)) : ℕ → ℂ) (↑k : ℕ) = (↑(OptimalApproximantsOq6MultipleZeros.recipWeight ω (↑k : ℕ)) : ℂ) * p k) ∧ (↑(OptimalApproximantsOq6MultipleZeros.energy ω (OptimalApproximantsOq6MultipleZeros.residual f (q n))) : ℂ) = Polynomial.eval 0 (OptimalApproximantsOq6MultipleZeros.residual f (q n)) ∧ Polynomial.eval 0 (OptimalApproximantsOq6MultipleZeros.residual f (q n)) = p 0 ∧ IsLUB (OptimalApproximantsOq6MultipleZeros.evalSqSet ω f (n + Polynomial.natDegree f)) (OptimalApproximantsOq6MultipleZeros.energy ω (OptimalApproximantsOq6MultipleZeros.residual f (q n)))"
+    },
+    {
+      "name": "OptimalApproximantsOq6MultipleZeros.lemma8_necessity",
+      "statement": "∀ (ω : OptimalApproximantsOq6MultipleZeros.Weight) (f : OptimalApproximantsOq6MultipleZeros.Poly), OptimalApproximantsOq6MultipleZeros.NormalizedPositive ω → f ≠ 0 → OptimalApproximantsOq6MultipleZeros.NoInteriorZero f → (∃ (ζ : ℂ), ‖ζ‖ = 1 ∧ Polynomial.eval ζ f = 0) → OptimalApproximantsOq6MultipleZeros.ForOptimal ω f fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) => (∀ (n : ℕ), (Polynomial.eval 0 (OptimalApproximantsOq6MultipleZeros.residual f (q n))).im = 0 ∧ 1 / OptimalApproximantsOq6MultipleZeros.partialSum ω (n + Polynomial.natDegree f) ≤ (Polynomial.eval 0 (OptimalApproximantsOq6MultipleZeros.residual f (q n))).re) ∧ ((Summable fun (k : ℕ) => (ω k)⁻¹) → ¬TendstoUniformlyOn (fun (n : ℕ) (z : ℂ) => Polynomial.eval z (OptimalApproximantsOq6MultipleZeros.residual f (q n))) (fun (x : ℂ) => 0) Filter.atTop {0})",
+      "statement_sha256": "7ba83522a3a98c01c5a35374fa0483b2f39bf5bf245291c75539390d94deb53b"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OptimalApproximantsOq6MultipleZeros.lemma9_polynomial_growth",
+      "statement": "∀ (ω : OptimalApproximantsOq6MultipleZeros.Weight), OptimalApproximantsOq6MultipleZeros.NormalizedPositive ω → ∀ (C : ℝ), OptimalApproximantsOq6MultipleZeros.DoublingConst ω C → (∀ (k : ℕ), C⁻¹ * ω (k / 2) ≤ ω k ∧ ω k ≤ C * ω (k / 2)) ∧ (∀ (N k : ℕ), k ≤ N → OptimalApproximantsOq6MultipleZeros.recipWeight ω k / OptimalApproximantsOq6MultipleZeros.recipWeight ω N ≤ C ^ 2 * (↑N + 1) ^ (2 * Real.logb 2 C) ∧ OptimalApproximantsOq6MultipleZeros.recipWeight ω N / OptimalApproximantsOq6MultipleZeros.recipWeight ω k ≤ C ^ 2 * (↑N + 1) ^ (2 * Real.logb 2 C)) ∧ ∀ (N k : ℕ), N / 2 < k → k ≤ N → (C ^ 2)⁻¹ ≤ OptimalApproximantsOq6MultipleZeros.recipWeight ω k / OptimalApproximantsOq6MultipleZeros.recipWeight ω N ∧ OptimalApproximantsOq6MultipleZeros.recipWeight ω k / OptimalApproximantsOq6MultipleZeros.recipWeight ω N ≤ C ^ 2",
+      "statement_sha256": "eef18158bbe1e7faf7dec810e6a4c4137d954e84c48d684cadb1115e5f3b5bb3",
+      "statement_typed": "∀ (ω : OptimalApproximantsOq6MultipleZeros.Weight), OptimalApproximantsOq6MultipleZeros.NormalizedPositive ω → ∀ (C : ℝ), OptimalApproximantsOq6MultipleZeros.DoublingConst ω C → (∀ (k : ℕ), C⁻¹ * ω (k / 2) ≤ ω k ∧ ω k ≤ C * ω (k / 2)) ∧ (∀ (N k : ℕ), k ≤ N → OptimalApproximantsOq6MultipleZeros.recipWeight ω k / OptimalApproximantsOq6MultipleZeros.recipWeight ω N ≤ C ^ 2 * ((↑N : ℝ) + 1) ^ (2 * Real.logb 2 C) ∧ OptimalApproximantsOq6MultipleZeros.recipWeight ω N / OptimalApproximantsOq6MultipleZeros.recipWeight ω k ≤ C ^ 2 * ((↑N : ℝ) + 1) ^ (2 * Real.logb 2 C)) ∧ ∀ (N k : ℕ), N / 2 < k → k ≤ N → (C ^ 2)⁻¹ ≤ OptimalApproximantsOq6MultipleZeros.recipWeight ω k / OptimalApproximantsOq6MultipleZeros.recipWeight ω N ∧ OptimalApproximantsOq6MultipleZeros.recipWeight ω k / OptimalApproximantsOq6MultipleZeros.recipWeight ω N ≤ C ^ 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OptimalApproximantsOq6MultipleZeros.moments",
+      "statement": "∀ (α : ℝ), 0 < α → α < 1 → ∀ (q : ℕ), (∀ (N : ℕ), 1 ≤ N → |OptimalApproximantsOq6MultipleZeros.expMoment α N q - ↑q.factorial| ≤ 2 * ↑q.factorial / OptimalApproximantsOq6MultipleZeros.scaleL α N) ∧ ((fun (N : ℕ) => OptimalApproximantsOq6MultipleZeros.expTail α N q) =O[Filter.atTop] fun (N : ℕ) => OptimalApproximantsOq6MultipleZeros.scaleU α N ^ q * Real.exp (-(OptimalApproximantsOq6MultipleZeros.scaleU α N / 2))) ∧ (fun (N : ℕ) => OptimalApproximantsOq6MultipleZeros.topMoment α N q - (↑q.factorial - (1 - α) * ↑(q + 2).factorial / (2 * OptimalApproximantsOq6MultipleZeros.scaleU α N))) =O[Filter.atTop] fun (N : ℕ) => (OptimalApproximantsOq6MultipleZeros.scaleU α N ^ 2)⁻¹ + (OptimalApproximantsOq6MultipleZeros.scaleL α N)⁻¹",
+      "statement_sha256": "65ea66eb9cc13c99085ad3fd5834eb92e4dffaf0b51e05e2b6184333b404c931",
+      "statement_typed": "∀ (α : ℝ), 0 < α → α < 1 → ∀ (q : ℕ), (∀ (N : ℕ), 1 ≤ N → |OptimalApproximantsOq6MultipleZeros.expMoment α N q - (↑q.factorial : ℝ)| ≤ 2 * (↑q.factorial : ℝ) / OptimalApproximantsOq6MultipleZeros.scaleL α N) ∧ ((fun (N : ℕ) => OptimalApproximantsOq6MultipleZeros.expTail α N q) =O[Filter.atTop] fun (N : ℕ) => OptimalApproximantsOq6MultipleZeros.scaleU α N ^ q * Real.exp (-(OptimalApproximantsOq6MultipleZeros.scaleU α N / 2))) ∧ (fun (N : ℕ) => OptimalApproximantsOq6MultipleZeros.topMoment α N q - ((↑q.factorial : ℝ) - (1 - α) * (↑(q + 2).factorial : ℝ) / (2 * OptimalApproximantsOq6MultipleZeros.scaleU α N))) =O[Filter.atTop] fun (N : ℕ) => (OptimalApproximantsOq6MultipleZeros.scaleU α N ^ 2)⁻¹ + (OptimalApproximantsOq6MultipleZeros.scaleL α N)⁻¹"
+    },
+    {
+      "name": "OptimalApproximantsOq6MultipleZeros.optimal_existsUnique",
+      "statement": "∀ (f : OptimalApproximantsOq6MultipleZeros.Poly), f ≠ 0 → (Function.Injective fun (p : OptimalApproximantsOq6MultipleZeros.Poly) => p * f) ∧ ∀ (ω : OptimalApproximantsOq6MultipleZeros.Weight), OptimalApproximantsOq6MultipleZeros.NormalizedPositive ω → ∀ (n : ℕ), ∃! q : OptimalApproximantsOq6MultipleZeros.Poly, OptimalApproximantsOq6MultipleZeros.IsOptimal ω f n q",
+      "statement_sha256": "e4f83cb3189dac0bc0f61b789611c6dcf0b8dcbe4d5e8099d792a488b65da65a"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OptimalApproximantsOq6MultipleZeros.power_weight_criterion",
+      "statement": "∀ (a : ℝ) (f : OptimalApproximantsOq6MultipleZeros.Poly), f ≠ 0 → OptimalApproximantsOq6MultipleZeros.NoInteriorZero f → OptimalApproximantsOq6MultipleZeros.ForOptimal (fun (k : ℕ) => (↑k + 1) ^ a) f fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) => OptimalApproximantsOq6MultipleZeros.CompactConvergence f q ↔ OptimalApproximantsOq6MultipleZeros.NoBoundaryZero f ∨ a ≤ 1",
+      "statement_sha256": "6bd3d797adb7618dfbc0dfc5d467c0ce5ced9945b9daef3c7dd17a1c744d62a5",
+      "statement_typed": "∀ (a : ℝ) (f : OptimalApproximantsOq6MultipleZeros.Poly), f ≠ 0 → OptimalApproximantsOq6MultipleZeros.NoInteriorZero f → OptimalApproximantsOq6MultipleZeros.ForOptimal (fun (k : ℕ) => ((↑k : ℝ) + 1) ^ a) f fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) => OptimalApproximantsOq6MultipleZeros.CompactConvergence f q ↔ OptimalApproximantsOq6MultipleZeros.NoBoundaryZero f ∨ a ≤ 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OptimalApproximantsOq6MultipleZeros.threshold",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ∀ (α : ℝ), 0 < α → α < 1 → OptimalApproximantsOq6MultipleZeros.ForOptimal (OptimalApproximantsOq6MultipleZeros.stretchedWeight α) (OptimalApproximantsOq6MultipleZeros.onePow m) fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) => (OptimalApproximantsOq6MultipleZeros.CompactConvergence (OptimalApproximantsOq6MultipleZeros.onePow m) q ↔ ↑m * α < 1) ∧ (1 < ↑m * α → Filter.Tendsto (fun (n : ℕ) => ‖Polynomial.eval (-1) (OptimalApproximantsOq6MultipleZeros.residual (OptimalApproximantsOq6MultipleZeros.onePow m) (q n))‖) Filter.atTop Filter.atTop) ∧ (↑m * α = 1 → Filter.Tendsto (fun (n : ℕ) => ‖Polynomial.eval (-1) (OptimalApproximantsOq6MultipleZeros.residual (OptimalApproximantsOq6MultipleZeros.onePow m) (q n))‖) Filter.atTop (nhds (α ^ m / (2 * ↑(m - 1).factorial))))",
+      "statement_sha256": "861f31b2503274a7d898657805ac87e8a8fd38dd024962de72fe828d7e657fdf",
+      "statement_typed": "∀ (m : ℕ), 1 ≤ m → ∀ (α : ℝ), 0 < α → α < 1 → OptimalApproximantsOq6MultipleZeros.ForOptimal (OptimalApproximantsOq6MultipleZeros.stretchedWeight α) (OptimalApproximantsOq6MultipleZeros.onePow m) fun (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly) => (OptimalApproximantsOq6MultipleZeros.CompactConvergence (OptimalApproximantsOq6MultipleZeros.onePow m) q ↔ (↑m : ℝ) * α < 1) ∧ (1 < (↑m : ℝ) * α → Filter.Tendsto (fun (n : ℕ) => ‖Polynomial.eval (-1) (OptimalApproximantsOq6MultipleZeros.residual (OptimalApproximantsOq6MultipleZeros.onePow m) (q n))‖) Filter.atTop Filter.atTop) ∧ ((↑m : ℝ) * α = 1 → Filter.Tendsto (fun (n : ℕ) => ‖Polynomial.eval (-1) (OptimalApproximantsOq6MultipleZeros.residual (OptimalApproximantsOq6MultipleZeros.onePow m) (q n))‖) Filter.atTop (nhds (α ^ m / (2 * (↑(m - 1).factorial : ℝ)))))"
+    },
+    {
+      "name": "OptimalApproximantsOq6MultipleZeros.top_weight",
+      "statement": "∀ (α : ℝ), 0 < α → α < 1 → ∀ (N : ℕ), 1 ≤ N → (∀ j ≤ N, OptimalApproximantsOq6MultipleZeros.stretchedWeight α N / OptimalApproximantsOq6MultipleZeros.stretchedWeight α (N - j) = OptimalApproximantsOq6MultipleZeros.topRatio α N j ∧ OptimalApproximantsOq6MultipleZeros.topNode α N j ≤ OptimalApproximantsOq6MultipleZeros.topExponent α N j ∧ 0 < OptimalApproximantsOq6MultipleZeros.topRatio α N j ∧ OptimalApproximantsOq6MultipleZeros.topRatio α N j ≤ Real.exp (-OptimalApproximantsOq6MultipleZeros.topNode α N j)) ∧ ∀ (j : ℕ), 2 * j ≤ N → 0 ≤ OptimalApproximantsOq6MultipleZeros.topExponent α N j - OptimalApproximantsOq6MultipleZeros.topNode α N j - (1 - α) * OptimalApproximantsOq6MultipleZeros.topNode α N j ^ 2 / (2 * OptimalApproximantsOq6MultipleZeros.scaleU α N) ∧ OptimalApproximantsOq6MultipleZeros.topExponent α N j - OptimalApproximantsOq6MultipleZeros.topNode α N j - (1 - α) * OptimalApproximantsOq6MultipleZeros.topNode α N j ^ 2 / (2 * OptimalApproximantsOq6MultipleZeros.scaleU α N) ≤ 8 / 3 * OptimalApproximantsOq6MultipleZeros.topNode α N j ^ 3 / OptimalApproximantsOq6MultipleZeros.scaleU α N ^ 2 ∧ |OptimalApproximantsOq6MultipleZeros.topRatio α N j - Real.exp (-OptimalApproximantsOq6MultipleZeros.topNode α N j)| ≤ 2 * Real.exp (-OptimalApproximantsOq6MultipleZeros.topNode α N j) * OptimalApproximantsOq6MultipleZeros.topNode α N j ^ 2 / OptimalApproximantsOq6MultipleZeros.scaleU α N ∧ |OptimalApproximantsOq6MultipleZeros.topRatio α N j - Real.exp (-OptimalApproximantsOq6MultipleZeros.topNode α N j) * (1 - (1 - α) * OptimalApproximantsOq6MultipleZeros.topNode α N j ^ 2 / (2 * OptimalApproximantsOq6MultipleZeros.scaleU α N))| ≤ Real.exp (-OptimalApproximantsOq6MultipleZeros.topNode α N j) * (8 / 3 * OptimalApproximantsOq6MultipleZeros.topNode α N j ^ 3 + 2 * OptimalApproximantsOq6MultipleZeros.topNode α N j ^ 4) / OptimalApproximantsOq6MultipleZeros.scaleU α N ^ 2",
+      "statement_sha256": "f9a6af329ac4c45b3e2ad0f0d8772467bdfafc3ababc2ea24a3b0abe9d671986"
+    },
+    {
+      "name": "OptimalApproximantsOq6MultipleZeros.zero_admissible_and_residual_converges_on_empty",
+      "statement": "(∀ (n : ℕ), Polynomial.natDegree 0 ≤ n) ∧ ∀ (f : OptimalApproximantsOq6MultipleZeros.Poly) (q : ℕ → OptimalApproximantsOq6MultipleZeros.Poly), TendstoUniformlyOn (fun (n : ℕ) (z : ℂ) => Polynomial.eval z (OptimalApproximantsOq6MultipleZeros.residual f (q n))) (fun (x : ℂ) => 0) Filter.atTop ∅",
+      "statement_sha256": "15308a95c32449f32b4122fe28ef9ce61541f0f4243c57ff205d918e73fa4813"
+    }
+  ]
+}

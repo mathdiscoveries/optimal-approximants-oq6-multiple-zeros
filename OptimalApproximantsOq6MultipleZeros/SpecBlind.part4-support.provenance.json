@@ -1,0 +1,38 @@
+{
+ "deliverable": "part 4 of SpecBlind.lean (seat file SpecBlind.lean, byte-identical below its set_option line; its public imports merged into the sorted header import block)",
+ "status": "ACCEPTED (elaborated by the coordinator: 0 errors, 8 sorry theorems; statement fidelity judged in SpecEquiv.lean section SupportLemmas and the fidelity audit)",
+ "family": "google",
+ "model": "gemini-4-neon-xhigh",
+ "runner": "~/.claude/skills/cross-model-seats/scripts/run_seat.sh -f gemini -L -b brief.md -d SEAT -a ~/repos/ourotrix/.runs/mathlib-packages",
+ "locked": true,
+ "session": "028a4e27-cf14-4b1f-8043-56d212104e3c",
+ "started": "2026-12-02T00:02:24-0700",
+ "finished": "2026-12-02T00:30:17-0700",
+ "seat_exit": 0,
+ "turns_to_seat": 1,
+ "follow_up_rounds": 0,
+ "input": "theorem.md: byte-for-byte excerpts of Draft 3 LaTeX (standing setup, subsection assumptions, Lemmas 7 to 14); no Spec.lean, no Lean names, no proof files",
+ "sha256": {
+  "theorem.md": "588f79384376a54efc718dd018c5a58fb29b73acee488ec9e9054cd80ba245aa",
+  "brief.md": "9d58b21a0e0ce9ef195806bab038cc22df90c4ae3469f867824295ff6190490a",
+  "SpecBlind.lean": "671a143e671b5b3a9e1ad2338d60f0a0b20f6f17d8ee53649f9dd0c4487b74e8",
+  "seat.log": "e9f7d6776a88356472702ab205232a7968780549957210e74b59486e9415650c",
+  "seat.json": "9256b29e0800a5aef601712fd7531b6365ef19a0391b3401c89ac62bc9bf4335",
+  "last-message.md": "81da5ac4c7e832ea3692db64e1e10035fd4dd0d8bd3cf69b4b7dc1d19d2f026a",
+  "notes.md": "eb2dae647120c85193366f7fbf9b3246f0367d174076814e82527426a4988063",
+  "seat-denied.jsonl": "296afe7efb0b7d57347e478bb7f626283364dfd9b3a51fd695606fe894672f27"
+ },
+ "names": {
+  "namespace": "OptimalPolyApproxSupportLemmas",
+  "theorems": [
+   "lemma7",
+   "lemma8",
+   "lemma9",
+   "lemma10",
+   "lemma11",
+   "lemma12",
+   "lemma13",
+   "lemma14"
+  ]
+ }
+}

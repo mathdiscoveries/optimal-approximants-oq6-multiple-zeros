@@ -1,0 +1,68 @@
+{
+ "deliverable": "part 3 of SpecBlind.lean (seat file SpecBlind.lean, byte-identical below its set_option line)",
+ "status": "ACCEPTED (elaborated by the seat; statement fidelity judged in SpecEquiv.lean section TopLemmas and the fidelity audit)",
+ "family": "google",
+ "model": "gemini-4-neon-xhigh",
+ "runner": "~/.claude/skills/cross-model-seats/scripts/run_seat.sh -f gemini -L -b brief.md -d SEAT -a ~/repos/ourotrix/.runs/mathlib-packages",
+ "locked": true,
+ "session": "f752f1f6-9fe9-42af-9fcd-a598d3c4e3cd",
+ "started": "2026-12-01T01:53:22-0700",
+ "finished": "2026-12-01T02:12:43-0700",
+ "seat_exit": 0,
+ "wrapper_exit": 0,
+ "turns_to_seat": 1,
+ "follow_up_rounds": 0,
+ "input": "theorem.md: informal statements of the setting (L, U, psi, b, x, M, T, R, tau, G, G+) and Lemmas 1 to 4 (the weight near the top, moments, alternating sums, Laguerre entries), written by the coordinator from Draft 1 section setup and lemmas lem_top, lem_moments, lem_alt, lem_laguerre; no Spec.lean, no Lean names, no proof files",
+ "sha256": {
+  "theorem.md": "2d28158f3457ae82b9f9b577655cb2cc6a3d75e20188e988ec9d0884f5262f32",
+  "brief.md": "10056abbd99b04147ae6e574e9890b926ce4373ed2cf41d09760dc6742832103",
+  "SpecBlind.lean": "014fc083ab81766741a9bb494afa465f656ea54d2a9345c1fc6c5ff67c1fcff7",
+  "seat.log": "2ff9100e77f33693d5b302d15977a5d9ad62e4452ffe81979e17f0505d8909dc",
+  "seat.json": "529c8fb440dc08ad85f9565d90e4a9a240a33dc415f47dc62380328894a0626f",
+  "last-message.md": "82f1026746c9e3d82b3536938bc9d1b0d39e8dfa5d4e0ae3e71de36bfaa8f92e",
+  "notes.md": "8a5399c3f08471e05000773d2bf1152f90efac182e39c341e915fc706606f90e",
+  "seat-denied.jsonl": "ee0a9c6c541482824b2c864597a3c0ee9edd8d79d4c1c58642025d9873ed7749",
+  "wrapper.log": "f20ae69d9272dc77a24a1c67001afc92a3f8730addcb63a8f4e9b2ab5680b037"
+ },
+ "names": {
+  "namespace": "OptimalPolyApproxTopLemmas",
+  "theorems": [
+   "lemma1_part1",
+   "lemma1_part2",
+   "lemma1_part3",
+   "lemma2_part1",
+   "lemma2_part2",
+   "lemma2_part3",
+   "lemma3_part1",
+   "lemma3_part2",
+   "lemma4_moment_integrals",
+   "lemma4_inv_zero_last",
+   "lemma4_inv_zero_pred",
+   "lemma4_inv_GPlus_inv_zero_last",
+   "lemma4_s2_inv",
+   "lemma4_s2_inv_GPlus_inv"
+  ]
+ },
+ "log_audit": {
+  "tool_counts": {
+   "read_file": 27,
+   "run_command": 90,
+   "write_file": 2,
+   "edit_file": 1
+  },
+  "paths_touched": [
+   "SEAT and its five files (theorem.md, brief.md, SpecBlind.lean, notes.md)",
+   "/Users/tyler/repos/ourotrix/.runs/mathlib-packages (75 distinct paths)"
+  ],
+  "web_tools_called": 0,
+  "note": "The seat proxy refused 488 background requests to unlisted hosts (play.googleapis.com x456, aicode.googleapis.com x22, mcp.cloudflare.com x8, lh3.googleusercontent.com x2), all CLI telemetry or assets."
+ },
+ "cannot_show": [
+  "hidden reasoning tokens",
+  "CLI-injected context under ~/.gemini",
+  "prior exposure from model training"
+ ],
+ "landing": {
+  "coordinator_edit": "none to the part; merged into SpecBlind.lean by tools/merge_blind.py (import header union, part comment, closing end)"
+ }
+}

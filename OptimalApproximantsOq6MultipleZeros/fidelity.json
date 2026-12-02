@@ -1,0 +1,1511 @@
+{
+  "schema_version": 2,
+  "target": "OptimalApproximantsOq6MultipleZeros",
+  "pinned_commit": "7b22425",
+  "spec_commit": "d81ac7d",
+  "sources_sha256": "f8df4ac17bfec5a3637fc44743397a4e33173d15517a73b2ee7a0b0840ca3b6c",
+  "packet_sha256": "243372b31924db009ceec94380692cc1a59790b0f457557e980145af76a22340",
+  "first_reading_sha256": "c8224520e77cc600bdc056d5037f5a18b055866cd861f3ad14ce7ab303798c06",
+  "spec_author": {
+    "model": "gpt-6.2-astra",
+    "family": "openai"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "gemini-4-neon-xhigh",
+      "family": "google",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "c8224520e77cc600bdc056d5037f5a18b055866cd861f3ad14ce7ab303798c06",
+      "first_reading_a3_sha256": "b92fa3540cebe58dcb2eba4003e465d827472841932cbc1418c1be2d9cd90f71"
+    }
+  ],
+  "scope": {
+    "covered": "All 24 frozen Spec theorems and 64 definitions in OptimalApproximantsOq6MultipleZeros/Spec.lean (30 claims C1-C30 across three source parts: Part 1 statements.md, Part 2 Draft 1 LaTeX, and Part 3 Draft 3 LaTeX): (1) CA01 answers OQ6 under the doubling condition (BMS (28)), and not without it (doubling_criterion, optimal_existsUnique, all_polynomials_criterion, power_weight_criterion, zero_admissible_and_residual_converges_on_empty); (2) CA02 treats one cubic f(z) = (1 - z)^3 with one stretched exponential weight ω_k = exp(-k^(2/5)) (cyclic_cubic_counterexample, cubic_residual_consequences, cubic_weight_fails_doubling); (3) the 2026-12-01 section covers the family (1 - z)^m (m ≥ 1) with ω_k = exp(-k^α) (0 < α < 1) and its four supporting lemmas (endpoint_two_term, threshold, cubic_two_term, top_weight, moments, alternating, laguerre_entries, laguerre_two); (4) the 2026-12-02 supporting-lemma section covers Draft 3 Lemmas 7-14 (lemma7_gram_representation, lemma8_necessity, lemma9_polynomial_growth, lemma10_no_circle_zero, lemma11_block_gram_bound, lemma12_dyadic_blocks, lemma13_exterior_zeros, lemma14_convergence_off_circle_zeros).",
+    "spec_section_authors": {
+      "pre_2026_12_01_parts_1_and_2_8_theorems": {
+        "model": "gpt-6.2-astra",
+        "family": "openai",
+        "theorems": [
+          "doubling_criterion",
+          "cyclic_cubic_counterexample",
+          "optimal_existsUnique",
+          "all_polynomials_criterion",
+          "power_weight_criterion",
+          "cubic_residual_consequences",
+          "cubic_weight_fails_doubling",
+          "zero_admissible_and_residual_converges_on_empty"
+        ]
+      },
+      "section_2026_12_01_8_theorems": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "frozen_commit": "494b072",
+        "theorems": [
+          "endpoint_two_term",
+          "threshold",
+          "cubic_two_term",
+          "top_weight",
+          "moments",
+          "alternating",
+          "laguerre_entries",
+          "laguerre_two"
+        ]
+      },
+      "section_2026_12_02_supporting_lemmas_8_theorems": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "frozen_commit": "d81ac7d",
+        "session_id": "3b0323f1-ed0d-43fa-a3c9-3d0aa543a512",
+        "theorems": [
+          "lemma7_gram_representation",
+          "lemma8_necessity",
+          "lemma9_polynomial_growth",
+          "lemma10_no_circle_zero",
+          "lemma11_block_gram_bound",
+          "lemma12_dyadic_blocks",
+          "lemma13_exterior_zeros",
+          "lemma14_convergence_off_circle_zeros"
+        ]
+      }
+    },
+    "not_covered_in_spec": {
+      "U1": "Literature identification that CA01 'answers OQ6' of Beneteau-Centner (2021) and that Doubling is BMS condition (28) of Beneteau-Manolaki-Seco (2021).",
+      "U2": "Definitional identification that cubicWeight satisfies Acuaviva-Seco (arXiv:2601.18691) Definition 1.2 as a named class of the cited paper (reflected in C4 = different).",
+      "U3": "Proof step behind C9 ('the least-squares problem is invariant under complex conjugation'), which describes the proof mechanism rather than a separate Spec theorem.",
+      "U4": "Definitional remark describing CA02 as a 'cubic with one boundary zero' (degree three and unique unit-circle zero at z = 1), not exported as a separate Spec theorem.",
+      "U5": "Numerical positivity link ('2/125' is positive, used in 'This positive limit' before C10); implicit in C10, which states |r_n(-1)| -> infinity directly.",
+      "U6": "Statements about cited prior work (Beneteau-Manolaki-Seco Theorem 6.1 and 7.1, Acuaviva-Seco Theorems 1.4-1.5 and p. 23 expectation, overlap of simple-root conclusions on common weight classes, and Draft 1 comparisons with Sovik Lemma 3 / Theorem 2).",
+      "L1": "Proof method remark that the minimizer 'exists by finite-dimensional orthogonal projection'; optimal_existsUnique formalizes existence and uniqueness without asserting the projection characterization.",
+      "M1": "Unformalized rates, numerical checks, and proof-internal remarks not listed in C1-C30 (the explicit convergence rate in Corollary C2 / Corollary D proof, Section 4 computational and interval-arithmetic checks, and proof-internal remarks of CA02-proof.md; Theorem A's second term, Theorem B, Corollary D, and Lemmas lem:top, lem:moments, lem:alt, lem:laguerre are formalized as C15-C22, and Draft 3 Lemmas 7-14 lem:kernel, lem:nec, lem:growth, lem:exterior-only, lem:block, lem:dyadic, lem:exterior, lem:conv are now formalized as C23-C30)."
+    },
+    "addendum_2026_12_02": {
+      "first_reading_a3_sha256": "b92fa3540cebe58dcb2eba4003e465d827472841932cbc1418c1be2d9cd90f71",
+      "spec_2026_12_01_commit": "494b072",
+      "spec_supporting_lemmas_commit": "d81ac7d",
+      "pinned_commit": "7b22425",
+      "spec_blind_part4": {
+        "namespace": "OptimalPolyApproxSupportLemmas",
+        "model": "gemini-4-neon-xhigh",
+        "family": "google",
+        "session_id": "028a4e27-cf14-4b1f-8043-56d212104e3c",
+        "theorems": 8,
+        "equiv_section": "SpecEquivSupport",
+        "bridges": 8
+      },
+      "challenge_comparator_refresh": "Challenge.lean inlines all 64 Spec definitions and states all 24 Spec theorems (0 diffs against Spec.lean); Solution.lean publicly re-exports OptimalApproximantsOq6MultipleZeros; comparator.json lists all 24 Spec theorems.",
+      "root_closure_and_verify": "OptimalApproximantsOq6MultipleZeros.lean publicly imports Basic, Defs, Lemma11, Lemma12, Lemma13, Main, PolynomialDensity, Projection, Sanity, Support, SupportingLemmas (excluding SpecEquiv to avoid Spec name clashes); Verify.lean checks 434 public declarations via #print axioms with 0 lint errors."
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "Then the following statements are equivalent. 1. For every nonempty compact K ⊆ {z ∈ ℂ : |z| ≤ 1 and f(z) ≠ 0}, sup on K of |rₙ| tends to zero as n → ∞. 2. Either f has no zero on the unit circle or ∑ₖ₌₀^∞ 1/ωₖ diverges.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.doubling_criterion",
+      "blind_theorem": "OptimalPolyApprox.ca01_equiv",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.equiv_ca01_equiv",
+      "lean_statement_sha256": "b5da25f57b4a6f5b14acb97225f54432f69fb2ec7b3d53f3b343741d372b1837",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.doubling_criterion_nonvacuous",
+      "notes": "Exact match to CA01 under the doubling condition (BMS (28)), including NormalizedPositive, AdjacentRatio, Doubling, f ≠ 0, and NoInteriorZero. For nonempty compact K, TendstoUniformlyOn to 0 is equivalent to sup_K |r_n| → 0, and K = ∅ is vacuous. SpecEquiv.equiv_ca01_equiv proves ↔."
+    },
+    {
+      "claim_id": "C2",
+      "is_main": true,
+      "informal_statement": "lim[n → ∞] (−1)^N rₙ(−1) / N^(1/5) = 2/125.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.cyclic_cubic_counterexample",
+      "blind_theorem": "OptimalPolyApprox.ca02_limit",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.cyclic_cubic_imp_ca02_limit",
+      "lean_statement_sha256": "8d807519db50e4bab430060a1c0e7c73f61566c8aa6e3fd8a566f507f12a6231",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match for the cubic f(z) = (1 - z)^3 with stretched weight ω_k = exp(-k^(2/5)) and N = n + 3: dividing by (2/125) N^(1/5) with limit 1 (CubicAsymptotic) is equivalent to dividing by N^(1/5) with limit 2/125 (proved in SpecEquiv.cyclic_cubic_imp_ca02_limit). 0 leading binders."
+    },
+    {
+      "claim_id": "C3",
+      "is_main": false,
+      "informal_statement": "The Wiener norm ∑ₖ|[zᵏ]rₙ| also tends to infinity.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.cyclic_cubic_counterexample",
+      "blind_theorem": "OptimalPolyApprox.ca02_wienerNorm_tendsto_atTop",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.cyclic_cubic_imp_ca02_wienerNorm_tendsto_atTop",
+      "lean_statement_sha256": "8d807519db50e4bab430060a1c0e7c73f61566c8aa6e3fd8a566f507f12a6231",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match: wienerNorm sums ‖coeff k‖ over Finset.range (p.natDegree + 1), which equals ∑_k |[z^k] p| for every polynomial p (including p = 0), and cyclic_cubic_counterexample asserts it tends to atTop. 0 leading binders."
+    },
+    {
+      "claim_id": "C4",
+      "is_main": false,
+      "informal_statement": "The weight satisfies Definition 1.2 and f is cyclic",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.cyclic_cubic_counterexample",
+      "blind_theorem": "OptimalPolyApprox.ca02_cyclic",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.cyclic_cubic_imp_ca02_cyclic",
+      "lean_statement_sha256": "8d807519db50e4bab430060a1c0e7c73f61566c8aa6e3fd8a566f507f12a6231",
+      "fidelity": "different",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "Part 1 (statements.md) cites Acuaviva-Seco (arXiv:2601.18691) Definition 1.2 without stating its clauses in the source text, and Definition 1.2 is not formalized in Mathlib; Lean verifies four explicit weight predicates (NormalizedPositive, Antitone, SqrtWindow with Nat.sqrt, ReciprocalDiverges) plus 1-approximability (Cyclic) rather than certifying equivalence with the external paper's Definition 1.2.",
+      "notes": "Graded different in Phase 1 (first-reading.md) for two reasons: (1) Part 1 names Definition 1.2 without printing its clauses, so Lean substitutes four explicit predicates and cannot certify the external literature match (U2); (2) Spec.lean defines Cyclic only as 1-approximability, though on cubicWeight Antitone + Cyclic implies full polynomial density (proved in Sanity.lean cubic_cyclic_iff_hardyCyclic and SpecEquiv.cyclic_cubic_imp_ca02_cyclic). Not a main claim; counts_as_lean is false."
+    },
+    {
+      "claim_id": "C5",
+      "is_main": false,
+      "informal_statement": "qₙ is the unique polynomial of degree at most n minimizing ‖1 − qf‖ω.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.optimal_existsUnique",
+      "blind_theorem": "OptimalPolyApprox.existsUnique_optimalApprox",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.equiv_existsUnique_optimalApprox",
+      "lean_statement_sha256": "e4f83cb3189dac0bc0f61b789611c6dcf0b8dcbe4d5e8099d792a488b65da65a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.optimal_existsUnique_nonvacuous",
+      "notes": "Exact match: for every nonzero f, NormalizedPositive ω, and degree bound n, ∃! q : Poly, IsOptimal ω f n q (minimizing energy is equivalent to minimizing √energy since energy ≥ 0). Also bridged to OptimalPolyApproxThmB.existsUnique_optimalApproximant via SpecEquivThmB.existsUnique_optimalApproximant_of."
+    },
+    {
+      "claim_id": "C6",
+      "is_main": false,
+      "informal_statement": "multiplication by f is injective.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.optimal_existsUnique",
+      "blind_theorem": "OptimalPolyApprox.existsUnique_optimalApprox",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.equiv_existsUnique_optimalApprox",
+      "lean_statement_sha256": "e4f83cb3189dac0bc0f61b789611c6dcf0b8dcbe4d5e8099d792a488b65da65a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.optimal_existsUnique_nonvacuous",
+      "notes": "Exact match: the first conjunct of optimal_existsUnique states Function.Injective (fun p : Poly => p * f) for every f ≠ 0. Note: SpecBlind.lean omits a separate injectivity theorem; equiv_existsUnique_optimalApprox establishes ↔ by proving injectivity in the converse via Mathlib's mul_left_injective₀ hf."
+    },
+    {
+      "claim_id": "C7",
+      "is_main": false,
+      "informal_statement": "A fixed weight has this convergence property for **all** such polynomials precisely when its reciprocal series diverges. The reverse implication for that formulation already follows by testing f(z) = 1 − z.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.all_polynomials_criterion",
+      "blind_theorem": "OptimalPolyApprox.ca01_fixed_weight, OptimalPolyApprox.ca01_reverse_from_one_sub_X",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.equiv_all_polynomials_criterion",
+      "lean_statement_sha256": "d8c287447e4ff6aec1bec60f18af1c0e0ab701243f503a9a08a44ad4e099abdc",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.all_polynomials_criterion_nonvacuous",
+      "notes": "Exact match under NormalizedPositive, AdjacentRatio, and Doubling: both the all-polynomials ↔ reciprocal divergence characterization and the single-test-polynomial (1 - X) reverse implication are stated verbatim and bridged by joint ↔ (equiv_all_polynomials_criterion) and component implications."
+    },
+    {
+      "claim_id": "C8",
+      "is_main": false,
+      "informal_statement": "For ωₖ = (k+1)ᵃ and any real a, the criterion with a boundary root is a ≤ 1. Every a is allowed when all roots are strictly exterior.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.power_weight_criterion",
+      "blind_theorem": "OptimalPolyApprox.ca01_powerWeight_boundary_root, OptimalPolyApprox.ca01_powerWeight_exterior_roots",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.equiv_power_weight_criterion",
+      "lean_statement_sha256": "6bd3d797adb7618dfbc0dfc5d467c0ce5ced9945b9daef3c7dd17a1c744d62a5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.power_weight_criterion_nonvacuous",
+      "notes": "Exact match for ω_k = (k + 1)^a, a : ℝ, f ≠ 0, NoInteriorZero f: CompactConvergence f q ↔ NoBoundaryZero f ∨ a ≤ 1. Logically equivalent to the two split blind theorems (boundary root case and exterior roots case) via SpecEquiv.equiv_power_weight_criterion."
+    },
+    {
+      "claim_id": "C9",
+      "is_main": false,
+      "informal_statement": "Here rₙ(−1) is real",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.cubic_residual_consequences",
+      "blind_theorem": "OptimalPolyApprox.ca02_eval_neg_one_isReal",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.cubic_residual_imp_ca02_eval_neg_one_isReal",
+      "lean_statement_sha256": "82f8d96010c9c126504b5dd0e4b25c9d8ba7291834ae028a5264a79aa2c1ba3e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match: first conjunct of cubic_residual_consequences proves ((residual cubic (q n)).eval (-1)).im = 0 for every n and every optimal sequence q. 0 leading binders (ForOptimal unfolds to And)."
+    },
+    {
+      "claim_id": "C10",
+      "is_main": false,
+      "informal_statement": "This positive limit implies |rₙ(−1)| → ∞.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.cubic_residual_consequences",
+      "blind_theorem": "OptimalPolyApprox.ca02_eval_neg_one_norm_tendsto_atTop",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.cubic_residual_imp_ca02_eval_neg_one_norm_tendsto_atTop",
+      "lean_statement_sha256": "82f8d96010c9c126504b5dd0e4b25c9d8ba7291834ae028a5264a79aa2c1ba3e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match: second conjunct of cubic_residual_consequences proves ‖(residual cubic (q n)).eval (-1)‖ → atTop. Also bridged from cyclic_cubic_counterexample via cyclic_cubic_imp_ca02_eval_neg_one_norm_tendsto_atTop. 0 leading binders."
+    },
+    {
+      "claim_id": "C11",
+      "is_main": false,
+      "informal_statement": "so ‖rₙ‖ω → 0.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.cubic_residual_consequences",
+      "blind_theorem": "OptimalPolyApprox.ca02_weightedNorm_tendsto_zero",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.cubic_residual_imp_ca02_weightedNorm_tendsto_zero",
+      "lean_statement_sha256": "82f8d96010c9c126504b5dd0e4b25c9d8ba7291834ae028a5264a79aa2c1ba3e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match: third conjunct of cubic_residual_consequences proves Real.sqrt (energy cubicWeight (residual cubic (q n))) → 0. Also bridged from cyclic_cubic_counterexample via cyclic_cubic_imp_ca02_weightedNorm_tendsto_zero. 0 leading binders."
+    },
+    {
+      "claim_id": "C12",
+      "is_main": false,
+      "informal_statement": "The example fails BMS (28) since ωⱼ/ω₂ⱼ = exp((2^(2/5)−1)j^(2/5)) is unbounded.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.cubic_weight_fails_doubling",
+      "blind_theorem": "OptimalPolyApprox.ca02_ratio_eq, OptimalPolyApprox.ca02_ratio_unbounded, OptimalPolyApprox.ca02_not_doubling",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.equiv_cubic_weight_fails_doubling",
+      "lean_statement_sha256": "e8769349f6995e6c0d0ab04a90b5b8bce6aa6e31af2f18b4fa90ac12e47db22f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match: cubic_weight_fails_doubling proves the exact formula ω_j / ω_{2j} = exp((2^(2/5) - 1) j^(2/5)) for all j : ℕ (including j = 0 since 0^(2/5) = 0 in Mathlib and exp(0) = 1 = ω_0 / ω_0), unboundedness above, and ¬ Doubling cubicWeight. Joint ↔ proved in equiv_cubic_weight_fails_doubling. 0 leading binders."
+    },
+    {
+      "claim_id": "C13",
+      "is_main": false,
+      "informal_statement": "The zero polynomial is admissible.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.zero_admissible_and_residual_converges_on_empty",
+      "blind_theorem": "OptimalPolyApprox.ca01_empty_compact_vacuous",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.zero_admissible_imp_ca01_empty_compact_vacuous",
+      "lean_statement_sha256": "15308a95c32449f32b4122fe28ef9ce61541f0f4243c57ff205d918e73fa4813",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match: first conjunct of zero_admissible_and_residual_converges_on_empty proves ∀ n : ℕ, (0 : Poly).natDegree ≤ n (note: fidelity-packet.json omits the type annotation on 0 in pretty-printing, but Spec.lean line 142 explicitly types (0 : Poly)). SpecBlind part 1 encodes zero admissibility inside IsOptimalApproximant rather than a standalone theorem, so P.1 is unused in zero_admissible_imp_ca01_empty_compact_vacuous. 0 leading binders."
+    },
+    {
+      "claim_id": "C14",
+      "is_main": false,
+      "informal_statement": "The empty compact set imposes no condition.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.zero_admissible_and_residual_converges_on_empty",
+      "blind_theorem": "OptimalPolyApprox.ca01_empty_compact_vacuous",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.zero_admissible_imp_ca01_empty_compact_vacuous",
+      "lean_statement_sha256": "15308a95c32449f32b4122fe28ef9ce61541f0f4243c57ff205d918e73fa4813",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match: second conjunct proves TendstoUniformlyOn to 0 on (∅ : Set ℂ) for every polynomial f and sequence q. In zero_admissible_imp_ca01_empty_compact_vacuous, P.2 discharges the K = ∅ branch of the forward implication while the nonempty K equivalence and reverse direction follow from Mathlib. 0 leading binders."
+    },
+    {
+      "claim_id": "C15",
+      "is_main": true,
+      "informal_statement": "With $c_1 = m\\bigl[\\beta(3m-1)/2 - (m-1)\\bigr]$, \\[ (-1)^N r_n(-1) = \\frac{(-1)^{m-1}\\alpha^m N^{m\\alpha-1}}{2\\,(m-1)!} \\Bigl(1 + \\frac{c_1}{U} + O\\bigl(U^{-2} + L^{-1}\\bigr)\\Bigr). \\]",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.endpoint_two_term",
+      "blind_theorem": "OptimalPolyApproxThmB.theoremB",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.SpecEquivThmB.equiv_theoremB",
+      "lean_statement_sha256": "d8c742750aec724748d5b8c1268388614a09c13405aa3d5cfbd213cef84b1c97",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.endpoint_two_term_nonvacuous",
+      "notes": "Exact match to Draft 1 Theorem B (thm_general) for m ≥ 1, 0 < α < 1, N = n + m, U = α N^α, L = N^(1-α)/α, β = 1 - α: subtracting the two-term asymptotic and asserting =O[atTop] of endpointLead * (U^(-2) + L^(-1)) matches multiplying the relative O(U^(-2) + L^(-1)) error by the nonzero prefactor endpointLead m α (n + m) (nonzero for all n since m ≥ 1 and α > 0). Bridged by ↔ in SpecEquivThmB.equiv_theoremB."
+    },
+    {
+      "claim_id": "C16",
+      "is_main": true,
+      "informal_statement": "For $f = (1-z)^m$ and $\\omega_k = \\exp(-k^\\alpha)$, compact convergence holds if and only if $m\\alpha < 1$. If $m\\alpha > 1$, then $|r_n(-1)| \\to \\infty$ (compare~\\cite[Lemma~3]{sovik2026}); if $m\\alpha = 1$, then $|r_n(-1)| \\to \\alpha^m/(2(m-1)!)$.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.threshold",
+      "blind_theorem": "OptimalPolyApproxThmB.corollaryD_compactConvergence_iff, OptimalPolyApproxThmB.corollaryD_tendsto_atTop, OptimalPolyApproxThmB.corollaryD_tendsto_critical",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.SpecEquivThmB.equiv_threshold",
+      "lean_statement_sha256": "861f31b2503274a7d898657805ac87e8a8fd38dd024962de72fe828d7e657fdf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.threshold_nonvacuous",
+      "notes": "Exact match to Draft 1 Corollary D (cor_threshold) for f = (1 - z)^m (m ≥ 1) and ω_k = exp(-k^α) (0 < α < 1): compact convergence ↔ mα < 1, mα > 1 → |r_n(-1)| → ∞, and mα = 1 → |r_n(-1)| → α^m / (2 (m - 1)!). Bridged by joint ↔ in SpecEquivThmB.equiv_threshold and three component → bridges."
+    },
+    {
+      "claim_id": "C17",
+      "is_main": false,
+      "informal_statement": "For $f(z) = (1-z)^3$, $\\omega_k = \\exp(-k^{2/5})$ and $N = n+3$, \\begin{align*} (-1)^N r_n(-1) &= \\val{leadConst}\\,N^{1/5} + \\val{secondConst}\\,N^{-1/5} \\\\ &\\quad + O\\bigl(N^{-2/5}\\bigr) \\qquad (n\\to\\infty). \\end{align*}",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.cubic_two_term",
+      "blind_theorem": "OptimalPolyApproxThmB.corollary_cubic",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.SpecEquivThmB.equiv_cubic",
+      "lean_statement_sha256": "cd89d0ff33d2d11bed8e2be6218859d74db5c1d1a7e926dfe12ea7dfae784e09",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Draft 1 Corollary cor_cubic_second: Draft 1 (lines 88, 747-750) fixes leadConst = 2/125 and secondConst = 6/125 for m = 3, α = 2/5, N = n + 3, matching Spec.lean's (2/125) N^(1/5) + (6/125) N^(-1/5) + O(N^(-2/5)). Bridged by ↔ in SpecEquivThmB.equiv_cubic. 0 leading binders (ForOptimal unfolds to And)."
+    },
+    {
+      "claim_id": "C18",
+      "is_main": false,
+      "informal_statement": "Let $y = j/N$. Then: \\begin{enumerate} \\item $\\psi(j) \\ge x_j$, so $0 < b_j \\le e^{-x_j}$, for $0 \\le j \\le N$; \\item for $0 \\le j \\le N/2$, $0 \\le \\psi(j) - x_j - \\beta x_j^2/(2U) \\le \\tfrac{8}{3}x_j^3/U^2$; \\item for $0 \\le j \\le N/2$, $|b_j - e^{-x_j}| \\le 2e^{-x_j}x_j^2/U$ and $|b_j - e^{-x_j}(1 - \\beta x_j^2/(2U))| \\le e^{-x_j}(\\tfrac83 x_j^3 + 2x_j^4)/U^2$. \\end{enumerate}",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.top_weight",
+      "blind_theorem": "OptimalPolyApproxTopLemmas.lemma1_part1, OptimalPolyApproxTopLemmas.lemma1_part2, OptimalPolyApproxTopLemmas.lemma1_part3",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.SpecEquivTop.top_weight_imp_lemma1_part1, OptimalApproximantsOq6MultipleZeros.SpecEquivTop.top_weight_imp_lemma1_part2, OptimalApproximantsOq6MultipleZeros.SpecEquivTop.top_weight_imp_lemma1_part3",
+      "lean_statement_sha256": "f9a6af329ac4c45b3e2ad0f0d8772467bdfafc3ababc2ea24a3b0abe9d671986",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.top_weight_nonvacuous",
+      "notes": "Exact match to Draft 1 Lemma 1 (lem_top) for 0 < α < 1, N ≥ 1: proves b_j = ω_N / ω_{N-j}, ψ(j) ≥ x_j, 0 < b_j ≤ e^(-x_j) for 0 ≤ j ≤ N, and all four Taylor/exponential bounds for 2j ≤ N (equivalent to j ≤ N/2 over ℕ). Note: Draft 1's y = j/N is an internal notation unused in the final inequalities."
+    },
+    {
+      "claim_id": "C19",
+      "is_main": false,
+      "informal_statement": "Let $R_q = L^{-1}\\sum_{j\\ge0} e^{-j/L}(j/L)^q$ and $\\tau_q = L^{-1}\\sum_{x_j > U/2} e^{-x_j}x_j^q$. Then $|R_q - q!| \\le 2q!/L$; $\\tau_q = O(U^qe^{-U/2})$; and \\[ M_q = q! - \\frac{\\beta\\,(q+2)!}{2U} + O\\bigl(U^{-2} + L^{-1}\\bigr). \\]",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.moments",
+      "blind_theorem": "OptimalPolyApproxTopLemmas.lemma2_part1, OptimalPolyApproxTopLemmas.lemma2_part2, OptimalPolyApproxTopLemmas.lemma2_part3",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.SpecEquivTop.moments_imp_lemma2_part1, OptimalApproximantsOq6MultipleZeros.SpecEquivTop.moments_imp_lemma2_part2, OptimalApproximantsOq6MultipleZeros.SpecEquivTop.moments_imp_lemma2_part3",
+      "lean_statement_sha256": "65ea66eb9cc13c99085ad3fd5834eb92e4dffaf0b51e05e2b6184333b404c931",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.moments_nonvacuous",
+      "notes": "Exact match to Draft 1 Lemma 2 (lem_moments) for 0 < α < 1, q : ℕ: |R_q - q!| ≤ 2 q! / L for N ≥ 1, τ_q = O(U^q e^(-U/2)), and M_q - (q! - (1-α)(q+2)!/(2U)) = O(U^(-2) + L^(-1)) along atTop in N. Both tsum definitions (expMoment, expTail) are strictly summable for N ≥ 1, α ∈ (0,1), so tsum never returns 0 by junk convention."
+    },
+    {
+      "claim_id": "C20",
+      "is_main": false,
+      "informal_statement": "For $N \\ge 20$, $U \\ge 1$ and every integer $l \\ge 0$, \\[ \\Bigl|T_l - \\frac{\\delta_{l0}}{2}\\Bigr| \\le \\frac{2 + 37\\, l!}{4L} + (N+2)\\max_{x\\ge U/2-1}x^le^{-x}. \\] The last term is $O(e^{-U/3})$, since $N = (U/\\alpha)^{1/\\alpha}$ is a power of $U$.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.alternating",
+      "blind_theorem": "OptimalPolyApproxTopLemmas.lemma3_part1, OptimalPolyApproxTopLemmas.lemma3_part2",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.SpecEquivTop.alternating_imp_lemma3_part1, OptimalApproximantsOq6MultipleZeros.SpecEquivTop.alternating_imp_lemma3_part2",
+      "lean_statement_sha256": "7e690f296024b66cf87da23af00dca7562296b13ccd6ee85d6d69e0e49ba4783",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.alternating_nonvacuous",
+      "notes": "Exact match to Draft 1 Lemma 3 (lem_alt) for 0 < α < 1, l : ℕ: for N ≥ 20, U ≥ 1, any upper bound B on x^l e^(-x) over x ≥ U/2 - 1 (which includes the attained maximum max_{x ≥ U/2-1} x^l e^(-x)) gives the stated bound on |T_l - δ_{l0}/2|, and ∃ C, ∀ᶠ N, ∀ x ≥ U/2 - 1, (N+2) x^l e^(-x) ≤ C e^(-U/3) implies the O(e^(-U/3)) bound on (N+2) max_{x ≥ U/2-1} x^l e^(-x) (bridged to sSup in SpecEquivTop.alternating_imp_lemma3_part1/part2)."
+    },
+    {
+      "claim_id": "C21",
+      "is_main": false,
+      "informal_statement": "Let $G = ((i+l)!)_{i,l=0}^s$ and $G^+ = ((i+l+2)!)_{i,l=0}^s$, the moment matrices of $e^{-x}dx$ and $x^2e^{-x}dx$ on $[0,\\infty)$. Then \\begin{gather*} (G^{-1})_{0s} = \\frac{(-1)^s}{s!},\\\\ (G^{-1})_{0,s-1} = \\frac{(-1)^{s-1}(s+1)}{(s-1)!}\\ (s\\ge1),\\\\ (G^{-1}G^+G^{-1})_{0s} = \\frac{(-1)^s(s+1)(3s+2)}{s!}. \\end{gather*}",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.laguerre_entries",
+      "blind_theorem": "OptimalPolyApproxTopLemmas.lemma4_moment_integrals, OptimalPolyApproxTopLemmas.lemma4_inv_zero_last, OptimalPolyApproxTopLemmas.lemma4_inv_zero_pred, OptimalPolyApproxTopLemmas.lemma4_inv_GPlus_inv_zero_last",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.SpecEquivTop.laguerre_entries_imp_lemma4_moment_integrals, OptimalApproximantsOq6MultipleZeros.SpecEquivTop.laguerre_entries_imp_lemma4_inv_zero_last, OptimalApproximantsOq6MultipleZeros.SpecEquivTop.laguerre_entries_imp_lemma4_inv_zero_pred, OptimalApproximantsOq6MultipleZeros.SpecEquivTop.laguerre_entries_imp_lemma4_inv_GPlus_inv_zero_last",
+      "lean_statement_sha256": "4f91343b0d86178ae32afcc549dc7f0687f7bee84cf3df3991661552465dcffa",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.laguerre_entries_nonvacuous",
+      "notes": "Exact match to Draft 1 Lemma 4 (lem_laguerre, general part) for all s : ℕ: moment integrals on (0, ∞) (equal to [0, ∞) since {0} has Lebesgue measure 0; proved for all c : ℕ, strictly covering c = 0, 2), (G⁻¹)_{0,s}, (G⁻¹)_{0,s-1} guarded by i.val + 1 = s (which forces s ≥ 1 so s - 1 never truncates), and (G⁻¹ G⁺ G⁻¹)_{0,s}. G = factorialHankel s 0 is positive definite (det > 0), so Matrix.inv is the true inverse."
+    },
+    {
+      "claim_id": "C22",
+      "is_main": false,
+      "informal_statement": "For $s = 2$, $G^{-1} = \\bigl(\\begin{smallmatrix}3&-3&1/2\\\\-3&5&-1\\\\ 1/2&-1&1/4\\end{smallmatrix}\\bigr)$ and $(G^{-1}G^+G^{-1})_{02} = 12$.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.laguerre_two",
+      "blind_theorem": "OptimalPolyApproxTopLemmas.lemma4_s2_inv, OptimalPolyApproxTopLemmas.lemma4_s2_inv_GPlus_inv",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.SpecEquivTop.laguerre_two_imp_lemma4_s2_inv, OptimalApproximantsOq6MultipleZeros.SpecEquivTop.laguerre_two_imp_lemma4_s2_inv_GPlus_inv",
+      "lean_statement_sha256": "8ce6d432ead2938389fa190eb8ecd629875112d6dcfc5de47c6132ec25207601",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Draft 1 Lemma 4 (lem_laguerre, s = 2 case): explicit 3x3 inverse matrix G⁻¹ and (G⁻¹ G⁺ G⁻¹)_{0,2} = 12. 0 leading binders."
+    },
+    {
+      "claim_id": "C23",
+      "is_main": false,
+      "informal_statement": "Let $f$ have distinct zeros $\\lambda$ with multiplicities $m_\\lambda$, and let $E$ be the space of functions on $\\{0,\\dots,N\\}$ spanned by $k \\mapsto \\cj{\\lambda}^k k^h$ with $0 \\le h < m_\\lambda$. Give $E$ the inner product $\\ip{a}{b}_W = \\sum_{k=0}^N W_k\\, a(k)\\cj{b(k)}$, and let $p \\in E$ be the vector with $\\ip{p}{a}_W = \\cj{a(0)}$ for every $a \\in E$. Then \\begin{gather*} [z^k] r_n = W_k\\, p(k) \\quad (0 \\le k \\le N),\\\\ \\nrm{r_n}_\\omega^2 = r_n(0) = p(0) = \\sup_{a\\in E,\\ \\nrm{a}_W \\le 1} |a(0)|^2 . \\end{gather*}",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.lemma7_gram_representation",
+      "blind_theorem": "OptimalPolyApproxSupportLemmas.lemma7",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.SpecEquivSupport.lemma7_gram_representation_imp_lemma7",
+      "lean_statement_sha256": "7917b172ce9370143fcc07395edc79d3a1c4a99f8ad4a36d7319290e7210c3c9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma7_gram_representation_nonvacuous",
+      "notes": "Exact match to Draft 3 Lemma 7 (lem:kernel) under global setup (NormalizedPositive ω, f ≠ 0, NoInteriorZero f; neither (1) nor (28) assumed). Asserts ForOptimal with existence of representer p ∈ gramSpace f (n + f.natDegree) and, for every representer p, [z^k] r_n = W_k p(k), ‖r_n‖_ω^2 = r_n(0) = p(0) in ℂ, and IsLUB (evalSqSet ω f N) (energy ω r_n) (avoiding sSup junk values on unbounded sets). Bridged to blind lemma7 (which adds ∃! p' proved from positive weights in SpecEquivSupport.isRepresenter_unique)."
+    },
+    {
+      "claim_id": "C24",
+      "is_main": false,
+      "informal_statement": "Let $\\omega$ be any weight. If $f(\\zeta) = 0$ for some $\\zeta \\in \\T$, then $r_n(0) \\ge 1/S_N$ for every $n$. If moreover $\\sum_k 1/\\omega_k < \\infty$, compact convergence for $f$ fails on $K = \\{0\\}$.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.lemma8_necessity",
+      "blind_theorem": "OptimalPolyApproxSupportLemmas.lemma8",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.SpecEquivSupport.lemma8_necessity_imp_lemma8",
+      "lean_statement_sha256": "7ba83522a3a98c01c5a35374fa0483b2f39bf5bf245291c75539390d94deb53b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma8_necessity_nonvacuous",
+      "notes": "Exact match to Draft 3 Lemma 8 (lem:nec) under NormalizedPositive ω (any weight), f ≠ 0, NoInteriorZero f, and a circle zero ζ ∈ 𝕋. States r_n(0) is real (.im = 0) with .re ≥ 1 / S_N (N = n + deg f) for all n, and Summable (fun k => (ω k)⁻¹) → ¬ TendstoUniformlyOn to 0 on {0} (equivalent to sup_{{0}} |r_n| → 0 failing)."
+    },
+    {
+      "claim_id": "C25",
+      "is_main": false,
+      "informal_statement": "Under \\BMS{} with constant $C$, $C^{-1}\\omega_{\\lfloor k/2\\rfloor} \\le \\omega_k \\le C\\omega_{\\lfloor k/2\\rfloor}$ for every $k$, and both $W_k/W_N$ and $W_N/W_k$ are at most $C^{2}(N+1)^{2\\log_2 C}$ for $0 \\le k \\le N$. On the terminal block $\\lfloor N/2\\rfloor < k \\le N$, $C^{-2} \\le W_k/W_N \\le C^2$.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.lemma9_polynomial_growth",
+      "blind_theorem": "OptimalPolyApproxSupportLemmas.lemma9",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.SpecEquivSupport.lemma9_polynomial_growth_imp_lemma9",
+      "lean_statement_sha256": "eef18158bbe1e7faf7dec810e6a4c4137d954e84c48d684cadb1115e5f3b5bb3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma9_polynomial_growth_nonvacuous",
+      "notes": "Exact match to Draft 3 Lemma 9 (lem:growth) under NormalizedPositive ω and DoublingConst ω C (which includes 1 ≤ C): all three displayed bounds hold with the same constant C, natural floor division k/2 and N/2, and Real.logb 2 C ≥ 0."
+    },
+    {
+      "claim_id": "C26",
+      "is_main": false,
+      "informal_statement": "Let $\\omega$ satisfy \\BMS. If $f$ is nonconstant and has no zero on $\\T$, then $\\sup_{|z|\\le 1}|r_n(z)| \\to 0$ exponentially fast.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.lemma10_no_circle_zero",
+      "blind_theorem": "OptimalPolyApproxSupportLemmas.lemma10",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.SpecEquivSupport.lemma10_no_circle_zero_imp_lemma10",
+      "lean_statement_sha256": "ef8d37f4ff7b95d0b968f29e74006d8ea329c26bbffe3318423df058c525131b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma10_no_circle_zero_nonvacuous",
+      "notes": "Exact match to Draft 3 Lemma 10 (lem:exterior-only) under NormalizedPositive ω, Doubling ω, f ≠ 0, NoInteriorZero f, 0 < f.natDegree (nonconstant), and NoBoundaryZero f (without (1) or S_N → ∞). Exponential decay of sup_{|z| ≤ 1} |r_n(z)| is rendered as ∃ C, ∃ ρ ∈ (0, 1), ∀ n, ∀ ‖z‖ ≤ 1, ‖r_n(z)‖ ≤ C * ρ^n inside ForOptimal (bridged to supOn with C' = max C 1 > 0)."
+    },
+    {
+      "claim_id": "C27",
+      "is_main": false,
+      "informal_statement": "For an interval $I = [a, a+L-1]$ of integers write $p_j(a + Lx) = \\sum_h \\beta_{jh} x^h$. There are $L_0 \\ge 2$ and $c > 0$ such that for all $L \\ge L_0$, all $a \\ge 0$ and all $u \\in B$, \\[ \\frac{1}{L}\\sum_{k\\in I}|u(k)|^2 \\ge c\\sum_{j,h}|\\beta_{jh}|^2 . \\] If moreover $a \\le 2L$, then $|p_j(0)|$, $\\sup_{k\\in I}|p_j(k)|$, and $L\\sup_{k\\in I}|p_j(k+1) - p_j(k)|$ are each bounded by $C\\,\\sigma(u,I)$, where $\\sigma(u,I) = \\bigl(L^{-1}\\sum_{k\\in I}|u(k)|^2\\bigr)^{1/2}$.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.lemma11_block_gram_bound",
+      "blind_theorem": "OptimalPolyApproxSupportLemmas.lemma11",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.SpecEquivSupport.lemma11_block_gram_bound_imp_lemma11",
+      "lean_statement_sha256": "8e414d26185642af29f2c802ab3e051fd547c5b7820c61dcf6a47725f192d821",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma11_block_gram_bound_nonvacuous",
+      "notes": "Exact match to Draft 3 Lemma 11 (lem:block) under the subsection standing assumptions: ∃ L0 ≥ 2, ∃ c > 0, ∃ C > 0, BlockGramBound f L0 c C, with u ∈ B represented by CircleFamily f pj (deg p_ζ < μ_ζ), β_{jh} via blockBeta, I = Finset.Ico a (a + L), σ(u, I) via blockRms, and finite suprema rendered pointwise over I. Because BlockGramBound does not depend on ω, blind lemma11 omits ω and SpecEquivSupport instantiates Spec lemma11 at the constant weight 1."
+    },
+    {
+      "claim_id": "C28",
+      "is_main": false,
+      "informal_statement": "Let $N \\ge L_0$. Starting from $M = N$, while $M \\ge 2L_0$ remove the block $[\\lfloor M/2\\rfloor + 1, M]$ and replace $M$ by $\\lfloor M/2\\rfloor$; keep the rest $[0, M]$ as a last block. Put $\\mu(I) = \\sum_{k\\in I} W_k$. Then for every $u \\in B$, \\[ S_N|u(0)|^2 \\le C\\nrm{u}_W^2,\\qquad \\sum_I \\mu(I)\\, H_j(I) \\le C S_N^{1/2}\\nrm{u}_W , \\] where $H_j(I)$ is $\\sup_I |p_j|$ or $L(I)\\sup_I|p_j(k+1)-p_j(k)|$, $L(I)$ is the length of $I$, and the sums run over the blocks.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.lemma12_dyadic_blocks",
+      "blind_theorem": "OptimalPolyApproxSupportLemmas.lemma12",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.SpecEquivSupport.lemma12_dyadic_blocks_imp_lemma12",
+      "lean_statement_sha256": "1b702fa222bdf60b39a23b1055d6f7cdae7d6cf66924723716789b2d2f406a73",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma12_dyadic_blocks_nonvacuous",
+      "notes": "Exact match to Draft 3 Lemma 12 (lem:dyadic) under the subsection standing assumptions plus any L0 ≥ 2 satisfying ∃ c C₁ > 0, BlockGramBound f L0 c C₁ (linking directly to Lemma 11). Fuel N in dyadicBlocks L0 N = dyadicBlocksAux L0 N N is provably sufficient for L0 ≥ 2 (M/2 ≤ M - 1 for M ≥ 2), producing nonempty blocks (lo ≤ hi) so blockLength never truncates and blockSupAbs/blockSupDiff equal exact finite maxima. Both inequalities and both H_j choices are stated."
+    },
+    {
+      "claim_id": "C29",
+      "is_main": false,
+      "informal_statement": "Let $e$ lie in the part of $E$ spanned by the zeros with $|\\lambda| > 1$, written as $e(N - t) = \\sum_{\\lambda,h} \\gamma_{\\lambda h} t^h \\cj{\\lambda}^{-t}$ (so $e = 0$ if $f$ has no zero outside $\\cD$), and when there are such zeros let $\\rho = \\max |\\lambda|^{-1} < 1$ and $H$ the largest multiplicity. For large $N$: \\begin{enumerate} \\item $c\\,W_N^{1/2}|\\gamma| \\le \\nrm{e}_W \\le C W_N^{1/2}|\\gamma|$ and $\\sum_k W_k|e(k)| \\le C W_N|\\gamma|$; \\item $|\\ip{u}{e}_W| \\le C N^{-1/2}\\nrm{u}_W\\nrm{e}_W$ for $u \\in B$; \\item $\\nrm{u}_W, \\nrm{e}_W \\le 2\\nrm{u + e}_W$, and the norm of evaluation at $0$ on $E$ is at most $C S_N^{-1/2}$. \\end{enumerate}",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.lemma13_exterior_zeros",
+      "blind_theorem": "OptimalPolyApproxSupportLemmas.lemma13",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.SpecEquivSupport.lemma13_exterior_zeros_imp_lemma13",
+      "lean_statement_sha256": "e7448d715a5e17d7b8743649984f33ff74a7c90d8613dd8cbef01c39364221ad",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma13_exterior_zeros_nonvacuous",
+      "notes": "Exact match to Draft 3 Lemma 13 (lem:exterior) under the subsection standing assumptions: asserts (exteriorZeros f).Nonempty → exteriorRho f < 1 (H = exteriorMaxMult enters no claim) and ∃ c > 0, ∃ C > 0, ∃ N₀, ∀ N ≥ N₀ all claims of (1), (2), and (3). exteriorPart f N γ parametrizes the entire exterior subspace of E (proved by binomial expansion in SpecEquivSupport.mem_exteriorSpace) and vanishes when exteriorZeros f = ∅; evaluation-at-0 norm on E is rendered as ∀ a ∈ gramSpace f N, ‖a 0‖ ≤ C S_N^(-1/2) ‖a‖_W."
+    },
+    {
+      "claim_id": "C30",
+      "is_main": false,
+      "informal_statement": "Under the standing assumptions of this subsection, $\\sup_K|r_n| \\to 0$ for every nonempty compact $K \\subseteq \\cD\\smallsetminus Z(f)$.",
+      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.lemma14_convergence_off_circle_zeros",
+      "blind_theorem": "OptimalPolyApproxSupportLemmas.lemma14",
+      "equiv_bridge": "OptimalApproximantsOq6MultipleZeros.SpecEquivSupport.lemma14_convergence_off_circle_zeros_imp_lemma14",
+      "lean_statement_sha256": "e0c4bbdafeeae57a50c2e2e938d5a6f97c060843d89df41b3e8f3f9e6f749b9b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma14_convergence_off_circle_zeros_nonvacuous",
+      "notes": "Exact match to Draft 3 Lemma 14 (lem:conv) under the subsection standing assumptions: ForOptimal ω f asserting TendstoUniformlyOn (residual f (q n)) to 0 on every nonempty compact K ⊆ {z : ‖z‖ ≤ 1 ∧ f(z) ≠ 0}, equivalent to sup_K |r_n| → 0 (bridged in SpecEquivSupport.lemma14_convergence_off_circle_zeros_imp_lemma14)."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.AdjacentRatio",
+      "justification": "Real division ω k / ω (k + 1) is only evaluated under NormalizedPositive ω (so ω (k + 1) > 0 everywhere); no division by zero occurs.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.BlockGramBound",
+      "justification": "Real division 1 / (L : ℝ) is only evaluated under L0 ≤ L with 2 ≤ L0 (in lemma11_block_gram_bound and lemma12_dyadic_blocks), so L ≥ 2 > 0; no division by zero occurs.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.BlockGramBound",
+      "justification": "Static regex false positive: subtraction (pj ζ).eval (k + 1) - (pj ζ).eval k is in ℂ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.CubicAsymptotic",
+      "justification": "Complex division by ((2/125) * (n + 3)^(1/5) : ℂ) and real constants 2/125, 1/5: denominators 125, 5, and (2/125)*(n+3)^(1/5) are strictly positive for all n : ℕ.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.IsOptimal",
+      "justification": "Polynomial.natDegree 0 = 0 ≤ n holds for every n : ℕ, matching the intended convention that the zero polynomial is admissible in every degree-at-most-n class (confirmed explicitly by C13 and Sanity.lean).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.ReciprocalDiverges",
+      "justification": "Real inversion (ω k)⁻¹ is only used under NormalizedPositive ω (ω k > 0 for all k), so every denominator is strictly positive.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.SqrtWindow",
+      "justification": "Real division ω n / ω (n - Nat.sqrt n) is only applied to cubicWeight (strictly positive everywhere) under NormalizedPositive.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.SqrtWindow",
+      "justification": "Nat.sqrt n = ⌊√n⌋ satisfies Nat.sqrt n ≤ n for all n : ℕ and matches the discrete square-root window index in the weight condition.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.SqrtWindow",
+      "justification": "Nat.sqrt n ≤ n holds for every n : ℕ, so n - Nat.sqrt n never truncates.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.alternating",
+      "justification": "Real divisions U/2, (2 + 37 l!)/(4 L), and U/3: constants 2, 4, 3 are nonzero and scaleL α N = N^(1-α)/α > 0 for α ∈ (0, 1) and N ≥ 20.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.alternating",
+      "justification": "Static regex false positive: all binary subtractions in alternating (scaleU α N / 2 - 1, topAlternating - ..., -x, -(scaleU α N / 3)) are in ℝ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.blockLength",
+      "justification": "HSub.hSub at Nat occurs in I.2 + 1 - I.1; every block I returned by dyadicBlocks L0 N (L0 ≥ 2, N ≥ L0) satisfies I.1 ≤ I.2, so I.1 ≤ I.2 + 1 and subtraction never truncates.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.blockRms",
+      "justification": "Real inversion (L : ℝ)⁻¹ is only invoked inside BlockGramBound under L0 ≤ L and 2 ≤ L0, so L ≥ 2 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.blockRms",
+      "justification": "Real.sqrt is applied to (L : ℝ)⁻¹ * ∑ k ∈ Finset.Ico a (a + L), ‖u k‖^2, which is always ≥ 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.blockSupAbs",
+      "justification": "Finset.sup in NNReal over Finset.Icc I.1 I.2: every block I produced by dyadicBlocks L0 N (L0 ≥ 2, N ≥ L0) satisfies I.1 ≤ I.2, so Finset.Icc I.1 I.2 is nonempty and Finset.sup is the exact maximum.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.blockSupDiff",
+      "justification": "Finset.sup in NNReal over Finset.Icc I.1 I.2: every block I produced by dyadicBlocks L0 N (L0 ≥ 2, N ≥ L0) is nonempty (I.1 ≤ I.2), so Finset.sup is the exact maximum.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.blockSupDiff",
+      "justification": "Static regex false positive: subtraction p.eval (k + 1) - p.eval k is in ℂ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.cubicWeight",
+      "justification": "Real constant division (2 / 5 : ℝ) has nonzero denominator 5.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.cubic_residual_consequences",
+      "justification": "Real.sqrt is applied to energy cubicWeight (...), which is a finite sum of nonnegative terms (cubicWeight k > 0 and ‖coeff‖^2 ≥ 0), so the argument is always ≥ 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.cubic_two_term",
+      "justification": "Real constant divisions 2/125, 1/5, 6/125, -(1/5), -(2/5) all have nonzero literal denominators 125 and 5.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.cubic_two_term",
+      "justification": "Static regex false positive: subtraction in cubic_two_term is in ℂ (difference of residual term and asymptotic) and unary negation in ℝ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.cubic_weight_fails_doubling",
+      "justification": "Real divisions cubicWeight j / cubicWeight (2 * j) and 2/5: cubicWeight k = exp(-k^(2/5)) > 0 for all k : ℕ and 5 ≠ 0.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.cubic_weight_fails_doubling",
+      "justification": "Static regex false positive: subtraction (2 : ℝ) ^ (2/5) - 1 is in ℝ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.dyadicBlocksAux",
+      "justification": "Static-only flag on M / 2 in ℕ (exact floor division ⌊M/2⌋ by nonzero constant 2; kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.endpointLead",
+      "justification": "Real division by 2 * ((m - 1).factorial : ℝ): factorial is always ≥ 1, so denominator ≥ 2 > 0 for all m : ℕ.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.endpointLead",
+      "justification": "HSub.hSub at Nat occurs in m - 1; every theorem invoking endpointLead (endpoint_two_term) requires hm : 1 ≤ m, so m - 1 never truncates.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.endpointSecond",
+      "justification": "Real division by literal constant 2 is nonzero.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.endpointSecond",
+      "justification": "Static regex false positive: all subtractions in endpointSecond (1 - α, 3 * (m : ℝ) - 1, (m : ℝ) - 1, and outer difference) are in ℝ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.endpoint_two_term",
+      "justification": "Real division/inversion by scaleU α (n + m) and scaleL α (n + m): under hm : 1 ≤ m, hα : 0 < α, hα' : α < 1, n + m ≥ 1 so scaleU > 0 and scaleL > 0 for all n : ℕ.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.endpoint_two_term",
+      "justification": "Static regex false positive: subtraction in endpoint_two_term is in ℂ (difference of residual term and two-term model), not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.expMoment",
+      "justification": "Real inversion (scaleL α N)⁻¹: expMoment is only asserted in theorems with 0 < α < 1 and 1 ≤ N, where scaleL α N = N^(1-α)/α > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.expMoment",
+      "justification": "tsum over j : ℕ of exp(-j/L) (j/L)^q is strictly summable for L = scaleL α N > 0 (0 < α < 1, N ≥ 1) since exponential decay dominates polynomial growth; never hits the 0 junk value.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.expTail",
+      "justification": "Real inversion (scaleL α N)⁻¹ and division scaleU α N / 2: 2 ≠ 0, and under 0 < α < 1, N ≥ 1 (or eventually atTop), scaleL α N > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.expTail",
+      "justification": "tsum in expTail is dominated termwise by the summable series in expMoment (for L > 0, i.e. 0 < α < 1 and N ≥ 1, hence eventually atTop), so it is strictly summable and never returns the 0 junk value.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.exteriorMaxMult",
+      "justification": "Finset.sup in ℕ (⊥ = 0) documents H and does not appear in any theorem statement; equals 0 when exteriorZeros f = ∅ and the exact maximum multiplicity when nonempty.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.exteriorPart",
+      "justification": "Complex inversion (starRingEnd ℂ z)⁻¹ ranges only over z ∈ exteriorZeros f, where 1 < ‖z‖ so starRingEnd ℂ z ≠ 0.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.exteriorPart",
+      "justification": "HSub.hSub at Nat occurs in N - k.val where k : Fin (N + 1) guarantees k.val ≤ N, so N - k.val never truncates.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.exteriorRho",
+      "justification": "NNReal inversion ‖z‖₊⁻¹ ranges only over z ∈ exteriorZeros f, where 1 < ‖z‖ so ‖z‖₊ > 1 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.exteriorRho",
+      "justification": "Finset.sup in NNReal is only asserted in lemma13_exterior_zeros under explicit guard (exteriorZeros f).Nonempty, where it equals the exact maximum max_{|λ|>1} |λ|⁻¹.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.gammaNorm",
+      "justification": "Real.sqrt is applied to a finite sum of squared norms ‖γ z h‖^2 ≥ 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.gramNorm",
+      "justification": "Real.sqrt is applied to ∑ k, recipWeight ω k.val * ‖a k‖^2 ≥ 0 under NormalizedPositive ω (recipWeight > 0).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.laguerre_entries",
+      "justification": "Real divisions by s.factorial and (s - 1).factorial have denominators ≥ 1 > 0; Matrix.inv is applied to factorialHankel s 0, which is a positive-definite Hankel moment matrix (invertible for every s : ℕ), so ⁻¹ is the true matrix inverse.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.laguerre_entries",
+      "justification": "Bochner integral ∫ x in Set.Ioi 0, x^(i+l+c) exp(-x) is strictly Lebesgue integrable (Gamma integral = (i+l+c)!), so MeasureTheory.integral never returns the 0 junk value.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.laguerre_entries",
+      "justification": "HSub.hSub at Nat occurs in s - 1 solely inside the binder ∀ i : Fin (s + 1), i.val + 1 = s → ..., which forces s ≥ 1, so s - 1 never truncates.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.laguerre_two",
+      "justification": "Real literal divisions 1/2 and 1/4 have nonzero denominators; factorialHankel 2 0 is invertible (det = 4 > 0), so Matrix.inv is the true inverse.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.lemma10_no_circle_zero",
+      "justification": "Polynomial.natDegree f is guarded by hf : f ≠ 0; for f ≠ 0, 0 < f.natDegree is literally equivalent to f being nonconstant.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.lemma12_dyadic_blocks",
+      "justification": "Real literal division (1 / 2 : ℝ) in exponent partialSum ω N ^ (1 / 2 : ℝ) has nonzero denominator 2.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.lemma13_exterior_zeros",
+      "justification": "Real literal divisions (1 / 2 : ℝ) and -(1 / 2 : ℝ) in exponents have nonzero denominator 2.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.lemma7_gram_representation",
+      "justification": "Polynomial.natDegree f is guarded by hf : f ≠ 0, so f.natDegree equals the true degree d = deg f.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.lemma8_necessity",
+      "justification": "Real division 1 / partialSum ω (n + f.natDegree) and real inversion (ω k)⁻¹: under NormalizedPositive ω, ω k > 0 for all k and partialSum ω N ≥ (ω 0)⁻¹ = 1 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.lemma8_necessity",
+      "justification": "Polynomial.natDegree f is guarded by hf : f ≠ 0, so f.natDegree equals the true degree d = deg f.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.lemma9_polynomial_growth",
+      "justification": "Natural floor divisions k / 2 and N / 2 have divisor 2 ≠ 0; real inversions C⁻¹ and (C^2)⁻¹ have C ≥ 1 (from DoublingConst ω C); real quotients of recipWeight have strictly positive denominators under NormalizedPositive ω.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.lemma9_polynomial_growth",
+      "justification": "Real.logb 2 C has base 2 > 1 and argument C ≥ 1 (from DoublingConst ω C), so Real.logb 2 C = Real.log C / Real.log 2 ≥ 0 with no junk-value branch reached.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.moments",
+      "justification": "Real divisions/inversions by scaleL α N, 2 * scaleU α N, 2, and scaleU α N ^ 2: under 0 < α < 1 and 1 ≤ N (or eventually atTop), both scaleL α N > 0 and scaleU α N > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.moments",
+      "justification": "Static regex false positive: all subtractions in moments are in ℝ (expMoment - q!, topMoment - ..., 1 - α), not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.onePow",
+      "justification": "Static regex false positive: 1 - X is subtraction in Polynomial ℂ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.recipWeight",
+      "justification": "Real inversion (ω k)⁻¹ is only invoked under NormalizedPositive ω (ω k > 0 for all k).",
+      "blocking": false
+    },
+    {
+      "kind": "shadows_library_name",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.residual",
+      "justification": "Defined inside namespace OptimalApproximantsOq6MultipleZeros as residual f q := 1 - q * f; never collides with Mathlib's unrelated name in unqualified use, and all references in Spec/Main/Sanity/SpecEquiv resolve cleanly to OptimalApproximantsOq6MultipleZeros.residual.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.scaleL",
+      "justification": "Real division (N : ℝ)^(1 - α) / α: every theorem invoking scaleL requires hα : 0 < α (and α < 1), so α ≠ 0.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.scaleL",
+      "justification": "Static regex false positive: 1 - α is subtraction in ℝ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.threshold",
+      "justification": "Real division α^m / (2 * ((m - 1).factorial : ℝ)): factorial is ≥ 1, so denominator ≥ 2 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.threshold",
+      "justification": "HSub.hSub at Nat occurs in m - 1 under explicit hypothesis hm : 1 ≤ m, so m - 1 never truncates.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.topExponent",
+      "justification": "Static regex false positive: both subtractions (N : ℝ)^α - ((N : ℝ) - (j : ℝ))^α are in ℝ, not ℕ (kernel details: []). For j ≤ N (the range used), (N : ℝ) - (j : ℝ) ≥ 0 so rpow is on a nonnegative base.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.topMoment",
+      "justification": "Real inversion (scaleL α N)⁻¹: topMoment is only used under 0 < α < 1 and N ≥ 1 (eventually atTop), where scaleL α N > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.topNode",
+      "justification": "Real division (j : ℝ) / scaleL α N: only used under 0 < α < 1 and N ≥ 1 (or eventually atTop), where scaleL α N > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.top_weight",
+      "justification": "Real divisions by stretchedWeight α (N - j) > 0, 2 * scaleU α N > 0, scaleU α N > 0, scaleU α N ^ 2 > 0, and literal 8/3: all denominators are strictly positive under 0 < α < 1 and 1 ≤ N.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.top_weight",
+      "justification": "HSub.hSub at Nat occurs in N - j strictly under explicit hypothesis j ≤ N, so N - j never truncates.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalApproximantsOq6MultipleZeros.zero_admissible_and_residual_converges_on_empty",
+      "justification": "Polynomial.natDegree 0 = 0 ≤ n is the intended mathematical statement of C13 ('The zero polynomial is admissible').",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApprox.HasAdjacentRatioLimitOne",
+      "justification": "Real division ω k / ω (k + 1) is only evaluated under OptimalPolyApprox.IsWeight ω (ω k > 0 for all k).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApprox.HasDoublingCondition",
+      "justification": "Real inversion inside doubling ratio ω j / ω (2 * j) is only evaluated under OptimalPolyApprox.IsWeight ω (strictly positive).",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApprox.IsCyclic",
+      "justification": "Static regex false positive: p - q * f is subtraction in Polynomial ℂ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "shadows_library_name",
+      "declaration": "OptimalPolyApprox.IsCyclic",
+      "justification": "Scoped inside blind namespace OptimalPolyApprox; does not collide with Mathlib's group-theoretic IsCyclic, and all SpecEquiv references are fully qualified.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApprox.IsOptimalApproximant",
+      "justification": "Static regex false positive: 1 - q * f and 1 - p * f are subtractions in Polynomial ℂ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApprox.ca01_equiv",
+      "justification": "Real division 1 / ω k is only used under IsWeight ω (ω k > 0 for all k).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApprox.ca01_fixed_weight",
+      "justification": "Real division 1 / ω k is only used under IsWeight ω (ω k > 0 for all k).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApprox.ca01_reverse_from_one_sub_X",
+      "justification": "Real division 1 / ω k is only used under IsWeight ω (ω k > 0 for all k).",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApprox.ca01_reverse_from_one_sub_X",
+      "justification": "Static regex false positive: 1 - Polynomial.X is subtraction in Polynomial ℂ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApprox.ca02Weight",
+      "justification": "Real constant division (2 : ℝ) / 5 has nonzero denominator 5.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApprox.ca02_limit",
+      "justification": "Complex division by ((n + 3 : ℕ) : ℝ) ^ ((1 : ℝ) / 5) and literal divisions 1/5, 2/125: all denominators are strictly positive for all n : ℕ.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApprox.ca02_ratio_eq",
+      "justification": "Real divisions ca02Weight j / ca02Weight (2 * j) and 2/5: ca02Weight > 0 everywhere and 5 ≠ 0.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApprox.ca02_ratio_eq",
+      "justification": "Static regex false positive: (2 : ℝ) ^ (2/5) - 1 is subtraction in ℝ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApprox.ca02_ratio_unbounded",
+      "justification": "Real division ca02Weight j / ca02Weight (2 * j) has strictly positive denominator ca02Weight (2 * j) > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApprox.optimalApprox",
+      "justification": "Classical.epsilon selects the unique minimizer whenever IsWeight ω and f ≠ 0 (existence and uniqueness proved by existsUnique_optimalApprox and SpecEquiv.exists_isOptimal/isOptimal_unique), so it never falls back to an arbitrary value in any theorem hypothesis range.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApprox.optimalResidual",
+      "justification": "Static regex false positive: 1 - optimalApprox ω f n * f is subtraction in Polynomial ℂ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApprox.supNormOn",
+      "justification": "sSup of ‖g.eval z‖ over compact K: for nonempty compact K the continuous image is bounded above and nonempty so sSup is the true maximum; for K = ∅, sSup ∅ = 0 matches vacuous uniform convergence (proved in SpecEquiv.residualUniformly_iff).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApprox.weightedNorm",
+      "justification": "Real.sqrt is applied to weightedNormSq ω g, which is always ≥ 0 under IsWeight ω (proved in SpecEquiv.weightedNormSq_nonneg).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxSupportLemmas.BMSWith",
+      "justification": "Real inversion C⁻¹ is guarded by explicit hypothesis 1 ≤ C.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxSupportLemmas.HasBlockBound",
+      "justification": "Real inversion (L : ℝ)⁻¹ is only used under L₀ ≤ L with 2 ≤ L₀ (in lemma11 and lemma12), so L ≥ 2 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxSupportLemmas.IsOptimalApprox",
+      "justification": "Static regex false positive: 1 - q * f and 1 - p * f are subtractions in ℂ[X], not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxSupportLemmas.RatioCondition",
+      "justification": "Real division ω k / ω (k + 1) is guarded by IsWeight ω (ω > 0 everywhere).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxSupportLemmas.blockPolyDiffSup",
+      "justification": "sSup over finite nonempty Finset ℕ (blockInterval a L with L ≥ 2 or dyadic block from dyadicBlocks L₀ N with L₀ ≥ 2, N ≥ L₀) equals the exact finite maximum.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxSupportLemmas.blockPolyDiffSup",
+      "justification": "Static regex false positive: q.eval (k + 1) - q.eval k is subtraction in ℂ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxSupportLemmas.blockPolySup",
+      "justification": "sSup over finite nonempty Finset ℕ (blockInterval a L or dyadic block) equals the exact finite maximum.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxSupportLemmas.blockSigma",
+      "justification": "Real inversion (blockLength I : ℝ)⁻¹ is applied only to blockInterval a L with L ≥ L₀ ≥ 2, so blockLength I = L ≥ 2 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxSupportLemmas.blockSigma",
+      "justification": "Real.sqrt is applied to (blockLength I : ℝ)⁻¹ * ∑ k ∈ I, ‖u k‖^2 ≥ 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxSupportLemmas.dyadicBlocksAux",
+      "justification": "Static-only flag on M / 2 in ℕ (exact floor division by nonzero constant 2; kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxSupportLemmas.exteriorCoordNorm",
+      "justification": "Real.sqrt is applied to a finite sum of squared norms ‖γ lam h‖^2 ≥ 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxSupportLemmas.exteriorMaxMult",
+      "justification": "Finset.sup in ℕ (⊥ = 0) is unused in Part 4 theorems; matches 0 when empty and exact max multiplicity when nonempty.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxSupportLemmas.exteriorRho",
+      "justification": "Real inversion ‖lam‖⁻¹ ranges only over lam ∈ exteriorZeros f, where 1 < ‖lam‖ > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxSupportLemmas.exteriorRho",
+      "justification": "sSup over finite image of exteriorZeros f is unused in Part 4 theorems and equals the exact maximum whenever exteriorZeros f is nonempty.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxSupportLemmas.exteriorVec",
+      "justification": "Complex inversion (starRingEnd ℂ lam)⁻¹ ranges only over lam ∈ exteriorZeros f, where 1 < ‖lam‖ so starRingEnd ℂ lam ≠ 0.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxSupportLemmas.exteriorVec",
+      "justification": "HSub.hSub at Nat occurs in N - k.val for k : Fin (N + 1) (k.val ≤ N), so N - k.val never truncates.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxSupportLemmas.invWeight",
+      "justification": "Real division 1 / ω k is only used under IsWeight ω (ω k > 0 for all k).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxSupportLemmas.kernelVec",
+      "justification": "Classical.choose selects the unique representer asserted by ∃! p', IsKernelVec ω f N p' in lemma7, so the else 0 branch is never taken.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxSupportLemmas.lemma12",
+      "justification": "Real.sqrt (weightSum ω N) acts on weightSum ω N ≥ 1 > 0 under IsWeight ω.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxSupportLemmas.lemma13",
+      "justification": "Real inversions (Real.sqrt (N : ℝ))⁻¹ (for N ≥ N₀; at N = 0 gives 0, which can only tighten the upper bound on ‖⟨u,e⟩‖) and (Real.sqrt (weightSum ω N))⁻¹ (weightSum ω N ≥ 1 > 0 under IsWeight ω).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxSupportLemmas.lemma13",
+      "justification": "Real.sqrt acts on invWeight ω N > 0, (N : ℝ) ≥ 0, and weightSum ω N ≥ 1 > 0 under IsWeight ω.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxSupportLemmas.lemma7",
+      "justification": "sSup of {x : ℝ | ∃ a ∈ kernelSpace f N, weightedVecNorm ω N a ≤ 1 ∧ x = ‖a 0‖^2} acts on a nonempty (0 ∈ set) bounded-above set (proved in SpecEquivSupport.lemma7_gram_representation_imp_lemma7 via IsLUB.csSup_eq), never hitting the junk 0 value.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxSupportLemmas.lemma8",
+      "justification": "Real division 1 / weightSum ω (totalDeg f n): under IsWeight ω, weightSum ω N ≥ (ω 0)⁻¹ = 1 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxSupportLemmas.lemma9",
+      "justification": "Natural floor divisions k / 2 and N / 2 have divisor 2; real inversions C⁻¹ and (C^2)⁻¹ have 1 ≤ C; real quotients of invWeight have strictly positive denominators under IsWeight ω.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxSupportLemmas.lemma9",
+      "justification": "Real.logb 2 C has base 2 > 1 and 1 ≤ C (from BMSWith ω C), so Real.logb 2 C ≥ 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxSupportLemmas.optimalApprox",
+      "justification": "Classical.choose selects the unique optimal approximant existing for all IsWeight ω and f ≠ 0 (HasNoDiskZeros f), so the else 0 branch is never taken in lemma7, lemma8, lemma10, or lemma14.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxSupportLemmas.polyDeg",
+      "justification": "Polynomial.natDegree f is always invoked under HasNoDiskZeros f (which includes f ≠ 0), so it equals the exact degree of f.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxSupportLemmas.polyDegLE",
+      "justification": "Polynomial.natDegree 0 = 0 ≤ n includes 0 in P_n for every n : ℕ, matching Draft 3's explicit '(with 0)' convention.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxSupportLemmas.residual",
+      "justification": "Static regex false positive: 1 - optimalApprox ω f n * f is subtraction in ℂ[X], not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "shadows_library_name",
+      "declaration": "OptimalPolyApproxSupportLemmas.residual",
+      "justification": "Scoped inside blind namespace OptimalPolyApproxSupportLemmas; never collides with Mathlib's residual or Spec.lean's residual, and all SpecEquivSupport references are qualified.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxSupportLemmas.supOn",
+      "justification": "sSup of continuous ‖g.eval z‖ over K is only invoked on nonempty compact sets ({0} in lemma8, closedUnitDisk in lemma10, and K with K.Nonempty and IsCompact K in CompactConvergence/lemma14), where it equals the exact maximum.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxSupportLemmas.weightedNorm",
+      "justification": "Real.sqrt is applied to weightedNormSq ω g ≥ 0 under IsWeight ω.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxSupportLemmas.weightedVecNorm",
+      "justification": "Real.sqrt is applied to weightedVecNormSq ω N a ≥ 0 under IsWeight ω.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxThmB.CompactConvergence",
+      "justification": "sSup over compact K of ‖(optimalRemainder ω f n).eval z‖: for nonempty compact K it is the true maximum, and for K = ∅ it is identically 0 → 0, matching TendstoUniformlyOn (proved in SpecEquivThmB.compactConvergence_iff).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxThmB.IsOptimalApproximant",
+      "justification": "Polynomial.natDegree 0 = 0 ≤ n makes 0 admissible for every degree bound n, matching Spec.lean's IsOptimal (proved in SpecEquivThmB.isOptimalApproximant_iff).",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxThmB.IsOptimalApproximant",
+      "justification": "Static regex false positive: 1 - q * f and 1 - p * f are subtractions in Polynomial ℂ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxThmB.corollaryD_tendsto_critical",
+      "justification": "Real division α^m / (2 * ((m - 1)! : ℝ)): denominator ≥ 2 > 0 for all m : ℕ.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxThmB.corollaryD_tendsto_critical",
+      "justification": "HSub.hSub at Nat occurs in m - 1 under explicit hypothesis hm : 1 ≤ m, so m - 1 never truncates.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxThmB.corollary_cubic",
+      "justification": "Real literal divisions 2/5, 2/125, 1/5, 6/125, -1/5, -2/5 all have nonzero literal denominators 5 and 125.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxThmB.corollary_cubic",
+      "justification": "Static regex false positive: subtraction in corollary_cubic is in ℂ and unary negation in ℝ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxThmB.oneSubXPow",
+      "justification": "Static regex false positive: 1 - Polynomial.X is subtraction in Polynomial ℂ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxThmB.optimalApproximant",
+      "justification": "Classical.choose selects the unique optimal approximant whenever IsWeight ω and f ≠ 0 (guaranteed for expWeight α and oneSubXPow m with m ≥ 1, α > 0 by SpecEquivThmB.isWeight_stretchedWeight and oneSubXPow_ne_zero), so the else 0 branch is never taken in any theorem.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxThmB.optimalRemainder",
+      "justification": "Static regex false positive: 1 - optimalApproximant ω f n * f is subtraction in Polynomial ℂ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxThmB.paramL",
+      "justification": "Real division ((n + m : ℕ) : ℝ)^(1 - α) / α: only used with 0 < α < 1, so α > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxThmB.paramL",
+      "justification": "Static regex false positive: 1 - α is subtraction in ℝ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxThmB.theoremB",
+      "justification": "Real division thmBC1 m α / paramU m α n: under 1 ≤ m and 0 < α < 1, n + m ≥ 1 so paramU > 0 for all n : ℕ.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxThmB.theoremB",
+      "justification": "Static regex false positive: subtraction in theoremB is in ℂ (difference of residual term and two-term asymptotic), not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxThmB.thmBC1",
+      "justification": "Real literal division by 2 is nonzero.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxThmB.thmBC1",
+      "justification": "Static regex false positive: all subtractions in thmBC1 (3*(m:ℝ) - 1, (m:ℝ) - 1, outer difference) are in ℝ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxThmB.thmBPrefactor",
+      "justification": "Real division by 2 * ((m - 1)! : ℝ): factorial ≥ 1 so denominator ≥ 2 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxThmB.thmBPrefactor",
+      "justification": "HSub.hSub at Nat occurs in m - 1; theoremB requires hm : 1 ≤ m, so m - 1 never truncates.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxThmB.weightedNorm",
+      "justification": "Real.sqrt is applied to weightedNormSq ω g, which is always ≥ 0 under IsWeight ω.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.L",
+      "justification": "Real division (N : ℝ)^(1 - α) / α: only used with 0 < α < 1, so α > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxTopLemmas.L",
+      "justification": "Static regex false positive: 1 - α is subtraction in ℝ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.M",
+      "justification": "Real inversion (L α N)⁻¹: only used under 0 < α < 1 and N ≥ 1 (eventually atTop), where L α N > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.R",
+      "justification": "Real inversion (L α N)⁻¹ and division (j : ℝ) / L α N: only used under 0 < α < 1 and 1 ≤ N, where L α N > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxTopLemmas.R",
+      "justification": "tsum of exp(-j/L) (j/L)^q over j : ℕ is strictly summable for L α N > 0 (0 < α < 1, N ≥ 1); never hits the 0 junk value.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma1_part1",
+      "justification": "Real division omega α N / omega α (N - j): omega α k = exp(-k^α) > 0 for all k : ℕ.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma1_part1",
+      "justification": "HSub.hSub at Nat occurs in N - j strictly under explicit hypothesis hj : j ≤ N, so N - j never truncates.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma1_part2",
+      "justification": "Real divisions by 2 * U α N, (U α N)^2, and literal 8/3: under 0 < α < 1 and 1 ≤ N, U α N > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma1_part2",
+      "justification": "Static regex false positive: subtractions psi - x - ... are in ℝ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma1_part3",
+      "justification": "Real divisions by U α N, 2 * U α N, (U α N)^2, and literal 8/3: under 0 < α < 1 and 1 ≤ N, U α N > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma1_part3",
+      "justification": "Static regex false positive: subtractions in lemma1_part3 are in ℝ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma2_part1",
+      "justification": "Real division 2 * q! / L α N: under 0 < α < 1 and 1 ≤ N, L α N > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma2_part1",
+      "justification": "Static regex false positive: R α N q - q! is subtraction in ℝ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma2_part2",
+      "justification": "Real literal division U α N / 2 has nonzero denominator 2.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma2_part3",
+      "justification": "Real divisions/inversions by 2 * U α N, (U α N)^2, and L α N: under 0 < α < 1, both U α N > 0 and L α N > 0 for all N ≥ 1 (eventually atTop).",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma2_part3",
+      "justification": "Static regex false positive: subtractions in lemma2_part3 are in ℝ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma3_part1",
+      "justification": "Real divisions by 2, 4 * L α N, and U α N / 2: under 0 < α < 1 and 20 ≤ N, L α N > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma3_part1",
+      "justification": "sSup of t^l e^(-t) on Set.Ici (U α N / 2 - 1): the image is nonempty and bounded above (proved in SpecEquivTop.le_sSup_image/sSup_image_le), so sSup equals the true maximum and never returns a junk value.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma3_part2",
+      "justification": "Real literal divisions U α N / 2 and U α N / 3 have nonzero denominators 2 and 3.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma3_part2",
+      "justification": "sSup of t^l e^(-t) on Set.Ici (U α N / 2 - 1) is taken over a nonempty, bounded-above image (proved in SpecEquivTop.le_sSup_image/sSup_image_le), matching the attained maximum.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma3_part2",
+      "justification": "Static regex false positive: U α N / 2 - 1 is subtraction in ℝ, not ℕ (kernel details: []).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma4_inv_GPlus_inv_zero_last",
+      "justification": "Real division by (s! : ℝ) ≥ 1 > 0; Matrix.inv is applied to invertible positive-definite Hankel matrix G s.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma4_inv_zero_last",
+      "justification": "Real division by (s! : ℝ) ≥ 1 > 0; Matrix.inv is applied to invertible positive-definite Hankel matrix G s.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma4_inv_zero_pred",
+      "justification": "Real division by ((s - 1)! : ℝ) ≥ 1 > 0; Matrix.inv is applied to invertible positive-definite Hankel matrix G s.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma4_inv_zero_pred",
+      "justification": "HSub.hSub at Nat occurs in s - 1 under explicit hypothesis hs : 1 ≤ s, so s - 1 never truncates.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma4_moment_integrals",
+      "justification": "Bochner integrals ∫ x in Set.Ioi 0, x^(i+l) e^(-x) and x^(i+l+2) e^(-x) are strictly Lebesgue integrable (Gamma integrals = (i+l)! and (i+l+2)!), never hitting the 0 junk value.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma4_s2_inv",
+      "justification": "Real literal divisions 1/2 and 1/4 are nonzero; G 2 is invertible (det = 4 > 0), so Matrix.inv is the true inverse.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.lemma4_s2_inv_GPlus_inv",
+      "justification": "Matrix.inv is applied to invertible matrix G 2 (det = 4 > 0), so ⁻¹ is the true matrix inverse.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OptimalPolyApproxTopLemmas.psi",
+      "justification": "HSub.hSub at Nat occurs in ((N - j : ℕ) : ℝ)^α; every theorem using psi (lemma1_part1/2/3, via M/T/b) restricts to j ≤ N, where ((N - j : ℕ) : ℝ) = (N : ℝ) - (j : ℝ) and no truncation occurs (proved in SpecEquivTop.psi_eq).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.tau",
+      "justification": "Real inversion (L α N)⁻¹ and divisions U α N / 2, (j : ℝ) / L α N: 2 ≠ 0 and L α N > 0 for 0 < α < 1 and N ≥ 1 (eventually atTop).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OptimalPolyApproxTopLemmas.tau",
+      "justification": "tsum in tau is dominated termwise by the summable series in R (for L α N > 0, i.e. 0 < α < 1 and N ≥ 1, eventually atTop), so it is strictly summable and never returns 0 by junk convention.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OptimalPolyApproxTopLemmas.x",
+      "justification": "Real division (j : ℝ) / L α N: only used under 0 < α < 1 and N ≥ 1 (eventually atTop), where L α N > 0.",
+      "blocking": false
+    }
+  ],
+  "backtranslation": {
+    "path": "OptimalApproximantsOq6MultipleZeros/backtranslation.json",
+    "sha256": "d069aa38405407652fe308a6fe385dfd900584f06ff6c55f58158d135efe3491",
+    "agreement": "Full agreement on all 62 packet definitions and all 24 Spec theorems (packet_sha256 243372b31924db009ceec94380692cc1a59790b0f457557e980145af76a22340 verified; back-translation v2 by separate locked Google session 66ef3488-d2fb-4069-893f-cae15d019aa6). Independently confirms all 29 exact claims (C1-C3, C5-C30) and the C4 divergence. Highlights only benign totality edge cases outside theorem hypothesis ranges (dyadicBlocks at L0 = 0 is excluded by 2 ≤ L0 in lemma12_dyadic_blocks; N = 0 in lemma13_exterior_zeros's N^(-1/2) would only tighten the bound; C is unconstrained positive in lemma10_no_circle_zero and strictly forced > 0 by nonconstancy; and the Turn 1 packet pretty-printing note on zero_admissible_and_residual_converges_on_empty is resolved in Spec.lean line 145)."
+  }
+}

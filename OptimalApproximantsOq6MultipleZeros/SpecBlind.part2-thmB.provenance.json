@@ -1,0 +1,65 @@
+{
+ "deliverable": "SpecBlindThmB.lean (seat file SpecBlind.lean, byte-identical)",
+ "status": "ACCEPTED (elaborated by the seat; statement fidelity judged in SpecEquivThmB.lean and the fidelity audit)",
+ "family": "google",
+ "model": "gemini-4-neon-xhigh",
+ "runner": "~/.claude/skills/cross-model-seats/scripts/run_seat.sh -f gemini -L -b brief.md -d SEAT -a ~/repos/ourotrix/.runs/mathlib-packages",
+ "locked": true,
+ "session": "45bbe67d-d89e-4718-b57a-812e7c1eb5df",
+ "started": "2026-12-01T01:12:06-0700",
+ "finished": "2026-12-01T01:30:20-0700",
+ "seat_exit": 0,
+ "wrapper_exit": 0,
+ "turns_to_seat": 1,
+ "follow_up_rounds": 0,
+ "input": "theorem.md: informal statements of the setting, Theorem B, Corollary D and the cubic second term, written from the paper; no Spec.lean, no Lean names, no proof files",
+ "sha256": {
+  "theorem.md": "4b01b28fbb6036a2164dd161d573f6832c958247ffd3ec5f3fca689448ced9cf",
+  "brief.md": "8a219dc0a741c7ea6e3afbdc7cdda760895019c1c313cf5e6e1cfa425c8d1a6e",
+  "SpecBlind.lean": "2f97105c05cc85f1f10b19e4117ae5c740c760aa1107e682d91f789859d73213",
+  "seat.log": "3d14572c370d02c00e6fc919f385dd3a358bb53d089c83cfaf0672561cc01aae",
+  "seat.json": "1185fbef418b0c5391d5613d305835fb18d114bfcb78ea87f2c6112fdd91a312",
+  "last-message.md": "cc4abc19e7a0e4ab404e388e47c50e109ccecd6f195d8aaa1213418429964d87",
+  "notes.md": "d25d9a9a52ec818875c81bec3216413d4564b31151aaafe6e9141079ba0ba481",
+  "seat-denied.jsonl": "98d65fd4172db46a5574670737a87388b9ccc499486c129104117c132fab3500",
+  "wrapper.log": "ef4e7b3f4766d3193479714754abcfe9adaf0fcf696970d4921716a0298d4d6c"
+ },
+ "committed_file_sha256": "2f97105c05cc85f1f10b19e4117ae5c740c760aa1107e682d91f789859d73213",
+ "names": {
+  "namespace": "OptimalPolyApproxThmB",
+  "theorems": [
+   "existsUnique_optimalApproximant",
+   "theoremB",
+   "corollaryD_compactConvergence_iff",
+   "corollaryD_tendsto_atTop",
+   "corollaryD_tendsto_critical",
+   "corollary_cubic"
+  ]
+ },
+ "log_audit": {
+  "tool_counts": {
+   "read_file": 52,
+   "run_command": 94,
+   "write_file": 4,
+   "edit_file": 4
+  },
+  "paths_touched": [
+   "/Users/tyler/labs/flagship-v2/.runs/lean-factory-apprentice-1/oq6/seats/specblind",
+   "/Users/tyler/labs/flagship-v2/.runs/lean-factory-apprentice-1/oq6/seats/specblind/SpecBlind.lean",
+   "/Users/tyler/labs/flagship-v2/.runs/lean-factory-apprentice-1/oq6/seats/specblind/brief.md",
+   "/Users/tyler/labs/flagship-v2/.runs/lean-factory-apprentice-1/oq6/seats/specblind/notes.md",
+   "/Users/tyler/labs/flagship-v2/.runs/lean-factory-apprentice-1/oq6/seats/specblind/theorem.md",
+   "/Users/tyler/repos/ourotrix/.runs/mathlib-packages"
+  ],
+  "web_tools_called": 0,
+  "note": "search_web, read_url_content and browser_* appear only in the offered-tools list of the init event; no call. The seat proxy refused 460 background requests to unlisted hosts (play.googleapis.com, aicode.googleapis.com, mcp.cloudflare.com, lh3.googleusercontent.com), all CLI telemetry or assets"
+ },
+ "cannot_show": [
+  "hidden reasoning tokens",
+  "CLI-injected context under ~/.gemini",
+  "prior exposure from model training"
+ ],
+ "landing": {
+  "coordinator_edit": "none; the seat wrote the copyright header with the owner name as instructed"
+ }
+}
