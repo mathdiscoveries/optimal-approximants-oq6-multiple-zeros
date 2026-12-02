@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Optimal polynomial approximants with repeated boundary zeros: a criterion under the doubling condition and a cubic counterexample"
+  description: "For a polynomial f zero-free in the open unit disk, let q_n be the optimal polynomial approximant of 1/f in the weighted Hardy space H^2_omega with omega_k / omega_{k+1} -> 1. For arbitrary zero multiplicities, we answer Bénéteau and Centner's Open Question 6 under the doubling condition (BMS (28)): uniform convergence of 1 - q_n f to 0 on compact subsets of the closed unit disk off Z(f) holds if and only if f has no zero on the unit circle or sum 1/omega_k = infinity. For f(z) = (1 - z)^3, omega_k = exp(-k^(2/5)), and N = n + 3, (-1)^N (1 - q_n f)(-1) = (2/125) N^(1/5) + (6/125) N^(-1/5) + O(N^(-2/5)) and Wiener norms diverge while ||1 - q_n f||_omega -> 0. We prove the general endpoint law for (1 - z)^m (m >= 1) and exp(-k^alpha) (0 < alpha < 1), with threshold m*alpha = 1. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/optimal-approximants-oq6-multiple-zeros"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CV", "math.FA"]
+  msc2020: ["30H10", "41A10", "47A16"]
+
+sources:
+  - title: "Optimal polynomial approximants with repeated boundary zeros: a criterion under the doubling condition and a cubic counterexample"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/optimal-approximants-oq6-multiple-zeros"
+    type: paper
+    location: "https://mathdiscoveries.org/results/optimal-approximants-oq6-multiple-zeros"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "29 of 30 claims exact in pure-kernel Lean 4 + Mathlib (24 of 24 compared Spec theorems; zero sorry, zero native_decide, standard axioms only): the doubling criterion for OQ6 with arbitrary zero multiplicities, the cubic counterexample f(z) = (1-z)^3 with omega_k = exp(-k^(2/5)), the general endpoint law and threshold for (1-z)^m and exp(-k^alpha) (0 < alpha < 1), and all supporting lemmas (Lemmas 7-14 plus top-weight, moment, alternating, and Laguerre lemmas). Non-main claim C4 (matching Acuaviva-Seco Definition 1.2 as a named external class) is recorded as different."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine and ephemeral cloud build"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "Non-main claim C4 (that omega_k = exp(-k^(2/5)) satisfies Acuaviva-Seco Definition 1.2 as a named class of the cited paper) is recorded as different because that external definition is not formalized in Mathlib; Lean verifies four explicit weight predicates (NormalizedPositive, Antitone, SqrtWindow, ReciprocalDiverges) plus 1-approximability Cyclic (which implies full polynomial density on cubicWeight). All 4 main claims and 25 of 26 supporting claims (29 of 30 total) are exact."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via OptimalApproximantsOq6MultipleZeros/Verify.lean (434 public declarations; zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "OptimalApproximantsOq6MultipleZeros"
+  theorems:
+    - name: "doubling_criterion"
+      informal: "Under (1) and BMS (28), compact convergence for f holds if and only if f has no zero on T or sum 1/omega_k = infinity (arbitrary multiplicities)."
+    - name: "cyclic_cubic_counterexample"
+      informal: "For f(z) = (1-z)^3, omega_k = exp(-k^(2/5)) and N = n+3, omega satisfies the four weight clauses (NormalizedPositive, Antitone, SqrtWindow, ReciprocalDiverges), f is cyclic, (-1)^N r_n(-1)/N^(1/5) -> 2/125, and the Wiener norms diverge."
+    - name: "optimal_existsUnique"
+      informal: "Multiplication by nonzero f is injective and every degree bound n has a unique optimal polynomial approximant q_n."
+    - name: "all_polynomials_criterion"
+      informal: "Under (1) and (28), compact convergence holds for all admissible polynomials if and only if sum 1/omega_k = infinity, tested by 1 - z."
+    - name: "power_weight_criterion"
+      informal: "For power weights (k+1)^a, compact convergence holds if and only if a <= 1 when f has a circle zero, and for all real a when f has no circle zero."
+    - name: "cubic_residual_consequences"
+      informal: "For f = (1-z)^3 and omega_k = exp(-k^(2/5)), r_n(-1) is real, |r_n(-1)| -> infinity, and ||r_n||_omega -> 0."
+    - name: "cubic_weight_fails_doubling"
+      informal: "The cubic weight satisfies omega_j / omega_{2j} = exp((2^(2/5)-1) j^(2/5)), unbounded above, and fails BMS (28)."
+    - name: "zero_admissible_and_residual_converges_on_empty"
+      informal: "The zero polynomial is admissible for every n and residuals converge uniformly to 0 on the empty set."
+    - name: "endpoint_two_term"
+      informal: "For f = (1-z)^m (m >= 1) and omega_k = exp(-k^alpha) (0 < alpha < 1), with c_1 = m[beta(3m-1)/2 - (m-1)], (-1)^N r_n(-1) = (-1)^(m-1) alpha^m N^(m alpha - 1)/(2 (m-1)!) (1 + c_1/U + O(U^-2 + L^-1))."
+    - name: "threshold"
+      informal: "For f = (1-z)^m and omega_k = exp(-k^alpha), compact convergence holds if and only if m alpha < 1; if m alpha > 1 then |r_n(-1)| -> infinity; if m alpha = 1 then |r_n(-1)| -> alpha^m/(2(m-1)!)."
+    - name: "cubic_two_term"
+      informal: "For f = (1-z)^3, omega_k = exp(-k^(2/5)), N = n+3: (-1)^N r_n(-1) = (2/125) N^(1/5) + (6/125) N^(-1/5) + O(N^(-2/5))."
+    - name: "top_weight"
+      informal: "Taylor bounds on psi(j) and b_j near the top index for stretched exponential weights."
+    - name: "moments"
+      informal: "Asymptotic expansion M_q = q! - beta (q+2)! / (2U) + O(U^(-2) + L^(-1)) for stretched exponential moments."
+    - name: "alternating"
+      informal: "Explicit bound on alternating sums T_l - delta_{l0}/2 via double summation by parts."
+    - name: "laguerre_entries"
+      informal: "Closed forms of (G^-1)_{0s}, (G^-1)_{0,s-1} (s >= 1) and (G^-1 G^+ G^-1)_{0s} for the factorial Hankel moment matrices of e^-x dx and x^2 e^-x dx."
+    - name: "laguerre_two"
+      informal: "For s = 2, the rows of G^-1 are (3, -3, 1/2), (-3, 5, -1) and (1/2, -1, 1/4), and (G^-1 G^+ G^-1)_{02} = 12."
+    - name: "lemma7_gram_representation"
+      informal: "Lemma 7 (Gram representation): [z^k] r_n = W_k p(k) for the W-inner-product representer p of evaluation at 0 on E, and ||r_n||_omega^2 = r_n(0) = p(0) = sup_{a in E, ||a||_W <= 1} |a(0)|^2."
+    - name: "lemma8_necessity"
+      informal: "Lemma 8 (Necessity at a circle zero): if f has a zero on T then r_n(0) >= 1/S_N for every n, and if sum 1/omega_k < infinity then compact convergence fails on {0}."
+    - name: "lemma9_polynomial_growth"
+      informal: "Lemma 9 (Polynomial growth under BMS (28)): adjacent half-index ratio bounds, global polynomial ratio bound C^2 (N+1)^(2 log_2 C), and terminal-block comparability C^(-2) <= W_k/W_N <= C^2."
+    - name: "lemma10_no_circle_zero"
+      informal: "Lemma 10 (No zero on the circle): under BMS (28), if f is nonconstant with no zero on T, then sup_{|z| <= 1} |r_n(z)| -> 0 exponentially fast."
+    - name: "lemma11_block_gram_bound"
+      informal: "Lemma 11 (Gram bound on a block): uniform lower bound on block L^2 averages of u in B in terms of rescaled polynomial coefficients, plus uniform bounds on |p_j(0)|, sup_I |p_j|, and L sup_I |p_j(k+1)-p_j(k)| when a <= 2L."
+    - name: "lemma12_dyadic_blocks"
+      informal: "Lemma 12 (Dyadic blocks): under the doubling hypotheses and Lemma 11, S_N |u(0)|^2 <= C ||u||_W^2 and sum_I mu(I) H_j(I) <= C S_N^(1/2) ||u||_W over the dyadic partition of [0, N]."
+    - name: "lemma13_exterior_zeros"
+      informal: "Lemma 13 (Exterior zeros): norm equivalence and l^1 bound for the exterior part e, near-orthogonality |<u, e>_W| <= C N^(-1/2) ||u||_W ||e||_W, direct-sum splitting ||u||_W, ||e||_W <= 2 ||u + e||_W, and evaluation bound C S_N^(-1/2) on E."
+    - name: "lemma14_convergence_off_circle_zeros"
+      informal: "Lemma 14 (Convergence away from the circle zeros): under (1), BMS (28), a circle zero, and S_N -> infinity, sup_K |r_n| -> 0 for every nonempty compact K in the closed unit disk off Z(f)."

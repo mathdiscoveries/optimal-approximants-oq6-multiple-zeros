@@ -1,0 +1,30 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Optimal polynomial approximants with repeated boundary zeros: a criterion under the doubling condition and a cubic counterexample",
+  "description": "Lean 4 + Mathlib formalization (optimal-approximants-oq6-multiple-zeros; zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/optimal-approximants-oq6-multiple-zeros",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "complex analysis",
+    "optimal polynomial approximants",
+    "weighted Hardy spaces"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/optimal-approximants-oq6-multiple-zeros",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}

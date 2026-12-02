@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OptimalApproximantsOq6MultipleZeros.doubling_criterion",
+    "OptimalApproximantsOq6MultipleZeros.cyclic_cubic_counterexample",
+    "OptimalApproximantsOq6MultipleZeros.optimal_existsUnique",
+    "OptimalApproximantsOq6MultipleZeros.all_polynomials_criterion",
+    "OptimalApproximantsOq6MultipleZeros.power_weight_criterion",
+    "OptimalApproximantsOq6MultipleZeros.cubic_residual_consequences",
+    "OptimalApproximantsOq6MultipleZeros.cubic_weight_fails_doubling",
+    "OptimalApproximantsOq6MultipleZeros.zero_admissible_and_residual_converges_on_empty",
+    "OptimalApproximantsOq6MultipleZeros.endpoint_two_term",
+    "OptimalApproximantsOq6MultipleZeros.threshold",
+    "OptimalApproximantsOq6MultipleZeros.cubic_two_term",
+    "OptimalApproximantsOq6MultipleZeros.top_weight",
+    "OptimalApproximantsOq6MultipleZeros.moments",
+    "OptimalApproximantsOq6MultipleZeros.alternating",
+    "OptimalApproximantsOq6MultipleZeros.laguerre_entries",
+    "OptimalApproximantsOq6MultipleZeros.laguerre_two",
+    "OptimalApproximantsOq6MultipleZeros.lemma7_gram_representation",
+    "OptimalApproximantsOq6MultipleZeros.lemma8_necessity",
+    "OptimalApproximantsOq6MultipleZeros.lemma9_polynomial_growth",
+    "OptimalApproximantsOq6MultipleZeros.lemma10_no_circle_zero",
+    "OptimalApproximantsOq6MultipleZeros.lemma11_block_gram_bound",
+    "OptimalApproximantsOq6MultipleZeros.lemma12_dyadic_blocks",
+    "OptimalApproximantsOq6MultipleZeros.lemma13_exterior_zeros",
+    "OptimalApproximantsOq6MultipleZeros.lemma14_convergence_off_circle_zeros"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
