@@ -19,7 +19,7 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
-/-! Proofs of the supporting Lemmas 7 to 14 of Draft 3, stated in `Spec.lean`. -/
+/-! Proofs of the supporting Lemmas 7 to 14, formalized in this module and its imported sub-modules. -/
 
 public section
 

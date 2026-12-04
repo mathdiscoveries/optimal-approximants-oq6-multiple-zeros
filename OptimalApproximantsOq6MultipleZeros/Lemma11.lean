@@ -19,7 +19,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FunProp
 
-/-! Proof of Lemma 11 (Gram bound on a block) of Draft 3, stated in `Spec.lean`. -/
+/-! Proof of Lemma 11 (Gram bound on a block), formalized by `lemma11_block_gram_bound`. -/
 
 public section
 

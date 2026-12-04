@@ -18,9 +18,9 @@ public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.LinearAlgebra.Span.Defs
 
-/-! Palomar challenge: the frozen statements of `OptimalApproximantsOq6MultipleZeros/Spec.lean`
-(all 24 theorems), with the Spec definitions inlined so the file imports Mathlib only.
-Documentation of every definition and theorem is in `Spec.lean`. -/
+/-! Standalone statement interface for all 24 proved theorems of
+`OptimalApproximantsOq6MultipleZeros`, with all required definitions inlined so the
+file imports Mathlib only. -/
 
 @[expose] public noncomputable section
 

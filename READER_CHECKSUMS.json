@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "OptimalApproximantsOq6MultipleZeros/fidelity-packet.json",
+      "source_sha256": "6ed34b078f6e23a01f8394d97b3c423de4c30e580e221269d1d2fb6b1c358159",
+      "source_lines": 1116,
+      "reader_sha256": "c2e10f78702933f51f4492913a0d56c1f067c2ac4825973457f5e7fb3f2a911e",
+      "reader_lines": 1115,
+      "summary": "2 internal workflow fields removed"
+    },
+    {
+      "path": "OptimalApproximantsOq6MultipleZeros/fidelity.json",
+      "source_sha256": "660a4cd69ea2ab00f54ca31b1844703097bf4298057cc854f5fa0248aac974a5",
+      "source_lines": 1515,
+      "reader_sha256": "aa2b84284e20bde20268e7dbbdfaeb0815cbbf5fee00b9f406afbbdf32a5ea96",
+      "reader_lines": 733,
+      "summary": "102 excluded-module rows removed; 17 internal workflow fields removed; 1 shipped source digest/count field recomputed; 3 text fields normalized"
+    },
+    {
+      "path": "OptimalApproximantsOq6MultipleZeros/receipt.json",
+      "source_sha256": "02f998d66bc81af03a32984db2c7a404b3406b71df1e6a3a38e476b3cf9aee51",
+      "source_lines": 13045,
+      "reader_sha256": "1afc391123a0608eb69dd5331026d975d6b389d336f5e87dd5a55cea90ead667",
+      "reader_lines": 6460,
+      "summary": "23 internal workflow fields removed; 2 shipped source digest/count fields recomputed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "7c7ef2ff9bc752c668bc0a682838e016e252b1a00d925b4038ee7cba47f84f62",
+      "source_lines": 18,
+      "reader_sha256": "09c1a7c0a3e6616b3fd9bde26fd504dd863d924d79e1086558f569cf4a52b3ed",
+      "reader_lines": 20,
+      "summary": "reader checksum note added"
+    }
+  ]
+}

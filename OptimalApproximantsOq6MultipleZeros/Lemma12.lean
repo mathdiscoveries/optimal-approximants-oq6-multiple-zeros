@@ -11,7 +11,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 
-/-! Proof of the supporting Lemma 12 (dyadic blocks) of Draft 3, stated in `Spec.lean`. As
+/-! Proof of the supporting Lemma 12 (dyadic blocks), formalized by `lemma12_dyadic_blocks`. As
 printed, Lemma 12 takes the conclusion of Lemma 11 (`BlockGramBound`) as its input. -/
 
 public section
