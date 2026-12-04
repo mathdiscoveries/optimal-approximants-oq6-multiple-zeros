@@ -22,9 +22,9 @@
       "path": "OptimalApproximantsOq6MultipleZeros/receipt.json",
       "source_sha256": "02f998d66bc81af03a32984db2c7a404b3406b71df1e6a3a38e476b3cf9aee51",
       "source_lines": 13045,
-      "reader_sha256": "1afc391123a0608eb69dd5331026d975d6b389d336f5e87dd5a55cea90ead667",
-      "reader_lines": 6460,
-      "summary": "23 internal workflow fields removed; 2 shipped source digest/count fields recomputed"
+      "reader_sha256": "e4191f98cfef9e2de46b5dca6caea96b62d65e49e8e7caa49dab8a4b6b40171f",
+      "reader_lines": 6458,
+      "summary": "25 internal workflow fields removed; 2 shipped source digest/count fields recomputed"
     },
     {
       "path": "README.md",
