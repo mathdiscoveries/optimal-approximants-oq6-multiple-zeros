@@ -24,6 +24,37 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/optimal-approximants-oq6-multiple-zeros."
+  - title: "Equidistribution of zeros of some polynomials related to cyclic functions"
+    authors:
+      - "A. Acuaviva"
+      - "D. Seco"
+    id: "https://arxiv.org/abs/2110.06788"
+    type: paper
+    location: "arXiv:2110.06788v1 (published in Anal. Math. Phys. 12 (2022), no. 2, Paper No. 53)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definition 1.2; Theorem 1.4 and Theorem 1.5 for simple zeros; stated expectation quoted verbatim; pointer to Felder and Le."
+  - title: "A survey of optimal polynomial approximants, applications to digital filter design, and related open problems"
+    authors:
+      - "C. Bénéteau"
+      - "R. Centner"
+    id: "https://arxiv.org/abs/2102.01725"
+    type: paper
+    location: "arXiv:2102.01725v1 (published in Complex Anal. Synerg. 7 (2021), no. 2, Paper No. 16)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Open Question 6 (p. 24), Theorem 5.5, and the remark after it."
+  - title: "Boundary behavior of optimal polynomial approximants"
+    authors:
+      - "C. Bénéteau"
+      - "M. Manolaki"
+      - "D. Seco"
+    id: "https://arxiv.org/abs/1901.00694"
+    type: paper
+    location: "arXiv:1901.00694v2 (published in Constr. Approx. 54 (2021), 157-183)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Conditions (27) and (28); Theorem 6.1; Theorem 7.1; several-zero outline in (G)."
 
 related_formalizations: []
 
