@@ -13,6 +13,8 @@ Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 lake build
 ```
 
+`Challenge.lean` holds the intentional Palomar Comparator `sorry` placeholders for the 24 compared theorem statements, while `Solution.lean` and the audited library (`OptimalApproximantsOq6MultipleZeros/`) contain zero `sorry`, zero `native_decide`, and standard axioms only (`propext`, `Quot.sound`, `Classical.choice`). Local axiom verification in `OptimalApproximantsOq6MultipleZeros/Verify.lean` checks 434 explicitly listed declarations. Palomar Comparator checks `Solution.lean` against `Challenge.lean` after submission.
+
 ## Prior Work and Antecedents
 
 - **A. Acuaviva and D. Seco**, *"Equidistribution of zeros of some polynomials related to cyclic functions"* (`https://arxiv.org/abs/2110.06788`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definition 1.2; Theorem 1.4 and Theorem 1.5 for simple zeros; stated expectation quoted verbatim; pointer...

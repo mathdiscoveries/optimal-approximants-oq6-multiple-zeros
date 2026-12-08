@@ -59,7 +59,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "29 of 30 claims exact in pure-kernel Lean 4 + Mathlib (24 of 24 compared Spec theorems; zero sorry, zero native_decide, standard axioms only): the doubling criterion for OQ6 with arbitrary zero multiplicities, the cubic counterexample f(z) = (1-z)^3 with omega_k = exp(-k^(2/5)), the general endpoint law and threshold for (1-z)^m and exp(-k^alpha) (0 < alpha < 1), and all supporting lemmas (Lemmas 7-14 plus top-weight, moment, alternating, and Laguerre lemmas). Non-main claim C4 (matching Acuaviva-Seco Definition 1.2 as a named external class) is recorded as different."
+  scope: "29 of 30 claims exact in pure-kernel Lean 4 + Mathlib (24 of 24 compared Spec theorems; Solution.lean and the audited OptimalApproximantsOq6MultipleZeros library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 24 intentional Palomar Comparator sorry placeholders): the doubling criterion for OQ6 with arbitrary zero multiplicities, the cubic counterexample f(z) = (1-z)^3 with omega_k = exp(-k^(2/5)), the general endpoint law and threshold for (1-z)^m and exp(-k^alpha) (0 < alpha < 1), and all supporting lemmas (Lemmas 7-14 plus top-weight, moment, alternating, and Laguerre lemmas). Non-main claim C4 (matching Acuaviva-Seco Definition 1.2 as a named external class) is recorded as different."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -69,14 +69,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, Verify.lean) and packaged for Palomar Comparator comparison; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine and ephemeral cloud build"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "Non-main claim C4 (that omega_k = exp(-k^(2/5)) satisfies Acuaviva-Seco Definition 1.2 as a named class of the cited paper) is recorded as different because that external definition is not formalized in Mathlib; Lean verifies four explicit weight predicates (NormalizedPositive, Antitone, SqrtWindow, ReciprocalDiverges) plus 1-approximability Cyclic (which implies full polynomial density on cubicWeight). All 4 main claims and 25 of 26 supporting claims (29 of 30 total) are exact."
@@ -85,7 +85,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked via OptimalApproximantsOq6MultipleZeros/Verify.lean (434 public declarations; zero sorry, zero native_decide, standard axioms only). An automated statement-fidelity assessment mapped the 30 formal Lean theorem statements against their informal mathematical statements; the pinned OptimalApproximantsOq6MultipleZeros/fidelity.json records the claim-mapping ledger, non-vacuity witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Checked locally via OptimalApproximantsOq6MultipleZeros/Verify.lean (434 explicitly listed declarations in Verify.lean; Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 24 intentional Palomar Comparator sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 30 formal Lean theorem statements against their informal mathematical statements; the pinned OptimalApproximantsOq6MultipleZeros/fidelity.json records the claim-mapping ledger, non-vacuity witness references, and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "OptimalApproximantsOq6MultipleZeros"

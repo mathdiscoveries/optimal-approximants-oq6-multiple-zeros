@@ -6,7 +6,7 @@
     }
   ],
   "title": "Optimal polynomial approximants with repeated boundary zeros: a criterion under the doubling condition and a cubic counterexample",
-  "description": "Lean 4 + Mathlib formalization (optimal-approximants-oq6-multiple-zeros; zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/optimal-approximants-oq6-multiple-zeros",
+  "description": "Lean 4 + Mathlib formalization (optimal-approximants-oq6-multiple-zeros): Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 24 intentional Palomar Comparator sorry placeholders. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/optimal-approximants-oq6-multiple-zeros",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
