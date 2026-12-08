@@ -8,23 +8,23 @@
       "source_lines": 1116,
       "reader_sha256": "c2e10f78702933f51f4492913a0d56c1f067c2ac4825973457f5e7fb3f2a911e",
       "reader_lines": 1115,
-      "summary": "2 internal workflow fields removed"
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "OptimalApproximantsOq6MultipleZeros/fidelity.json",
       "source_sha256": "660a4cd69ea2ab00f54ca31b1844703097bf4298057cc854f5fa0248aac974a5",
       "source_lines": 1515,
-      "reader_sha256": "aa2b84284e20bde20268e7dbbdfaeb0815cbbf5fee00b9f406afbbdf32a5ea96",
-      "reader_lines": 733,
-      "summary": "102 excluded-module rows removed; 17 internal workflow fields removed; 1 shipped source digest/count field recomputed; 3 text fields normalized"
+      "reader_sha256": "ecd322b90cb73a581928fd18b496e746261de348aa932f5e343e5cc0e1d926db",
+      "reader_lines": 727,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "OptimalApproximantsOq6MultipleZeros/receipt.json",
       "source_sha256": "02f998d66bc81af03a32984db2c7a404b3406b71df1e6a3a38e476b3cf9aee51",
       "source_lines": 13045,
-      "reader_sha256": "e4191f98cfef9e2de46b5dca6caea96b62d65e49e8e7caa49dab8a4b6b40171f",
-      "reader_lines": 6458,
-      "summary": "25 internal workflow fields removed; 2 shipped source digest/count fields recomputed"
+      "reader_sha256": "69be02a5d826cdae58c1439eb80c246d6a24883dc499025f36d0299a8e78e6b4",
+      "reader_lines": 6457,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
