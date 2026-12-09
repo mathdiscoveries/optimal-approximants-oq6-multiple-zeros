@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
       "path": "OptimalApproximantsOq6MultipleZeros/fidelity-packet.json",
@@ -30,7 +30,7 @@
       "path": "README.md",
       "source_sha256": "02039adc23747a1c93571707ded5d149d7dffd24462b9a5053e1b6ca999355f6",
       "source_lines": 26,
-      "reader_sha256": "9ddae71b8b4acbfbab8a7076297e52109d21e1368beef728910d0d6c34711dac",
+      "reader_sha256": "e5217b1d5b495598f3986d7569f290ebe97ba6319dc44a5adbab236e56d53504",
       "reader_lines": 28,
       "summary": "reader checksum note added"
     }
