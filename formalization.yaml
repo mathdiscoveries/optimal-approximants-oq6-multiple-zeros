@@ -138,3 +138,5 @@ alignment:
       informal: "Lemma 13 (Exterior zeros): norm equivalence and l^1 bound for the exterior part e, near-orthogonality |<u, e>_W| <= C N^(-1/2) ||u||_W ||e||_W, direct-sum splitting ||u||_W, ||e||_W <= 2 ||u + e||_W, and evaluation bound C S_N^(-1/2) on E."
     - name: "lemma14_convergence_off_circle_zeros"
       informal: "Lemma 14 (Convergence away from the circle zeros): under (1), BMS (28), a circle zero, and S_N -> infinity, sup_K |r_n| -> 0 for every nonempty compact K in the closed unit disk off Z(f)."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to A. Acuaviva, and C. Bénéteau and cited authors in sources."
