@@ -24,6 +24,26 @@
       "identifier": "https://mathdiscoveries.org/results/optimal-approximants-oq6-multiple-zeros",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s40315-014-0073-z",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s43037-020-00085-8",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1112/blms.12620",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.7936/7dx2-px16",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."

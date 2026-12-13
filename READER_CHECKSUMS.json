@@ -1,7 +1,15 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
   "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "5bdfcd0307fa9601ea8387021f7695f353feda8703b8d10b37a2365838ca60b3",
+      "source_lines": 30,
+      "reader_sha256": "6568f28764099253c594fbe4d48064fc1f3ffd77756d091b1f137e630619c137",
+      "reader_lines": 50,
+      "summary": "standalone reader metadata export"
+    },
     {
       "path": "OptimalApproximantsOq6MultipleZeros/fidelity-packet.json",
       "source_sha256": "6ed34b078f6e23a01f8394d97b3c423de4c30e580e221269d1d2fb6b1c358159",
@@ -28,11 +36,19 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "02039adc23747a1c93571707ded5d149d7dffd24462b9a5053e1b6ca999355f6",
-      "source_lines": 26,
-      "reader_sha256": "6382c61313f6e81ee0c8d3140be530551f4ffb3112b5387166ba78415739fc79",
-      "reader_lines": 28,
+      "source_sha256": "97f5c8782d9de002d4111a3d2757df229c157e6581be2b6b0ac6f54e229f1ed2",
+      "source_lines": 32,
+      "reader_sha256": "647af9eeae11eae65d14e16e000488d13b04b5e23fe3073c7a7c869d83d8a6c0",
+      "reader_lines": 34,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "43a59868c70abb4c0ad36ba306e0d52f56a9f23b226820375cc06bc5377707c8",
+      "source_lines": 201,
+      "reader_sha256": "cb3fcf7303e05dfaefd6eef0c08d25dbd9edf8f1cfb8ec2ad43ddae1933ae617",
+      "reader_lines": 199,
+      "summary": "standalone reader metadata export"
     }
   ]
 }
