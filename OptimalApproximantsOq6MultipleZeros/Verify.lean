@@ -37,10 +37,11 @@ public import OptimalApproximantsOq6MultipleZeros.ThmB.Scale
 public import OptimalApproximantsOq6MultipleZeros.ThmB.Threshold
 public import OptimalApproximantsOq6MultipleZeros.ThmB.Top
 
-/-! Axiom footprints of every public theorem in the import closure of the
-root module (the frozen specification's theorems among them); each must print
-only propext, Classical.choice and Quot.sound. The printed lines are kept in
-axioms.out. -/
+/-! Axiom footprints of the 434 explicitly listed public declarations in
+`OptimalApproximantsOq6MultipleZeros` (including the 24 compared specification
+theorems; compiler-generated auxiliary theorems such as `*.eq_1` are not
+separately queried); each must print only `propext`, `Classical.choice`, and
+`Quot.sound`. -/
 
 #print axioms OptimalApproximantsOq6MultipleZeros.CA01Proof.all_iff_diverges
 #print axioms OptimalApproximantsOq6MultipleZeros.CA01Proof.compactConvergence_of_diverges

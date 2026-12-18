@@ -3,7 +3,7 @@
   "target": "OptimalApproximantsOq6MultipleZeros",
   "pinned_commit": "6b4cb0c",
   "spec_commit": "d81ac7d",
-  "sources_sha256": "790fa64ee09cf22859a29de33dc133b0b3149de774ee2933265dcc898ecf29c0",
+  "sources_sha256": "3a1a0270a5e357c12e542282909302495ded975634d91f077d39f6e24016b171",
   "rebind_reason": "docstring-only the frozen specification (source-only) comment scrub at 6b4cb0c; zero executable Lean tokens changed",
   "scope": {
     "covered": "All 24 frozen Spec theorems and 64 definitions in the frozen specification (source-only) (30 claims C1-C30 covering the manuscript statements): (1) Theorem 1, Corollaries 3-4, Proposition 5, and Lemma 6 answer OQ6 under the doubling condition (BMS (28)), and not without it (doubling_criterion, optimal_existsUnique, all_polynomials_criterion, power_weight_criterion, zero_admissible_and_residual_converges_on_empty); (2) Theorem 2 and Corollaries 18-19 treat one cubic f(z) = (1 - z)^3 with one stretched exponential weight ω_k = exp(-k^(2/5)) (cyclic_cubic_counterexample, cubic_residual_consequences, cubic_weight_fails_doubling); (3) Theorem 15, Corollaries 16-17, and Lemmas 20-24 cover the family (1 - z)^m (m ≥ 1) with ω_k = exp(-k^α) (0 < α < 1) and its supporting lemmas (endpoint_two_term, threshold, cubic_two_term, top_weight, moments, alternating, laguerre_entries, laguerre_two); (4) Lemmas 7-14 cover the supporting-lemma chain for Theorem 1 (lemma7_gram_representation, lemma8_necessity, lemma9_polynomial_growth, lemma10_no_circle_zero, lemma11_block_gram_bound, lemma12_dyadic_blocks, lemma13_exterior_zeros, lemma14_convergence_off_circle_zeros).",
