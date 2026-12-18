@@ -13,7 +13,7 @@ Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 lake build
 ```
 
-`Challenge.lean` holds the intentional Palomar Comparator `sorry` placeholders for the 24 compared theorem statements, while `Solution.lean` and the audited library (`OptimalApproximantsOq6MultipleZeros/`) contain zero `sorry`, zero `native_decide`, and standard axioms only (`propext`, `Quot.sound`, `Classical.choice`). Local axiom verification in `OptimalApproximantsOq6MultipleZeros/Verify.lean` checks 434 explicitly listed declarations. Palomar Comparator checks `Solution.lean` against `Challenge.lean` after submission.
+`Challenge.lean` holds the intentional Palomar Comparator `sorry` placeholders for the 24 compared theorem statements, while `Solution.lean` and the audited library (`OptimalApproximantsOq6MultipleZeros/`) contain zero `sorry`, zero `native_decide`, and standard axioms only (`propext`, `Quot.sound`, `Classical.choice`). Local axiom verification in `OptimalApproximantsOq6MultipleZeros/Verify.lean` checks 434 explicitly listed public theorems (public definitions/abbreviations and compiler-generated auxiliaries are not separately queried). Palomar Comparator checks `Solution.lean` against `Challenge.lean` after submission.
 
 ## Prior Work and Antecedents
 

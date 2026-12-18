@@ -49,7 +49,7 @@ infinity. The weight satisfies the four explicit conditions normalized-positive
 (ω₀ = 1, ωₖ > 0), nonincreasing, ωₙ/ωₙ₋⌊√n⌋ → 1, and ∑ 1/ωₖ = ∞, and f is
 cyclic (1-approximable in H²_ω, implying full polynomial density on this weight),
 so ‖rₙ‖ω → 0. Matching these four conditions to Acuaviva–Seco Definition 1.2 as
-a named literature class is recorded outside Lean (claim C4 in `fidelity.json`).
+a named literature class is recorded outside Lean (claim C25 in `fidelity.json`).
 This tests the printed expectation on p. 23 that the simplicity assumption could
 be removed. The example fails BMS (28) since ωⱼ/ω₂ⱼ = exp((2^(2/5)−1)j^(2/5)) is
 unbounded.
