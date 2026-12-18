@@ -9,22 +9,28 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 30,
-    "exact_lean_claims": 29,
-    "lean_coverage_pct": 96.7,
+    "total_claims": 26,
+    "exact_lean_claims": 24,
+    "lean_coverage_pct": 92.3,
     "counts_by_fidelity": {
-      "exact": 29,
+      "exact": 24,
       "weaker": 0,
       "different": 1,
-      "unformalized": 0
+      "unformalized": 1
     },
     "errors": [],
     "unformalized_claims": [
       {
-        "claim_id": "C4",
+        "claim_id": "C25",
         "fidelity": "different",
         "outside_lean_class": "external_literature_not_in_mathlib",
-        "outside_lean_barrier": "The manuscript identifies the weight properties of Theorem 2 with Acuaviva-Seco (arXiv:2110.06788v1) Definition 1.2, which is not formalized in Mathlib; Lean verifies four explicit weight predicates (NormalizedPositive, Antitone, SqrtWindow with Nat.sqrt, ReciprocalDiverges) plus 1-approximability (Cyclic) rather than certifying equivalence with the external paper's Definition 1.2."
+        "outside_lean_barrier": "Part 1 cites Acuaviva-Seco Definition 1.2 (arXiv:2110.06788v1) by name without printing its clauses. While OptimalApproximantsOq6MultipleZeros.cyclic_cubic_counterexample proves NormalizedPositive, Antitone, SqrtWindow (with floor Nat.sqrt n only), ReciprocalDiverges, and Cyclic for cubicWeight and cubic (and cubic_residual_consequences proves ||r_n||_omega -> 0), identifying those clauses and any non-floor roundings of n - sqrt(n) with Definition 1.2 of Acuaviva-Seco is an external-literature identification outside Lean/Mathlib."
+      },
+      {
+        "claim_id": "C26",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_literature_not_in_mathlib",
+        "outside_lean_barrier": "This deduction applies Lemma 3 and block weight (2) from Sovik's external preprint (sovik2026) to derive subsequence unboundedness of |r_n| on T \\ {1} for (1 - z)^2; neither Sovik's weight (2) nor Lemma 3 is formalized in Mathlib or OptimalApproximantsOq6MultipleZeros.Spec."
       }
     ]
   },
