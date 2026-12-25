@@ -1,0 +1,341 @@
+{
+  "checks": [
+    {
+      "detail": "n=6",
+      "name": "kernel_hardy_double",
+      "ok": true
+    },
+    {
+      "detail": "n=7",
+      "name": "kernel_bergman_triple",
+      "ok": true
+    },
+    {
+      "detail": "n=6",
+      "name": "kernel_dirichlet_mixed",
+      "ok": true
+    },
+    {
+      "detail": "n=5",
+      "name": "kernel_square_summable",
+      "ok": true
+    },
+    {
+      "detail": "n=6",
+      "name": "kernel_wobble_exterior",
+      "ok": true
+    },
+    {
+      "detail": "n=6",
+      "name": "kernel_exterior_only",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "laguerre_all",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ginv_s2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sandwich_s2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "det_g_s2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "c1_matches_laguerre",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lead_2_125",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "c1_6_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "second_term",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "growth_exponent",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "error_exponent",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "c1_over_u",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lead_matches_laguerre",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "critical_m2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lemma41_remainder",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lemma41_t_bound",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lemma43_integral",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lemma43_window",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "window_exponent",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "doubling_gap_lower",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "power_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box_40",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box_decreasing",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ca02_fixture_sha",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ca02_positive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ca02_wiener_increasing",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ca02_above_lead",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "boxRminus10": {
+      "auxiliary": false,
+      "key": "boxRminus10",
+      "note": "r_n(-1), rounded down",
+      "ratio": null,
+      "raw": "63/143",
+      "tex": "0.440559",
+      "word": null
+    },
+    "boxRminus20": {
+      "auxiliary": false,
+      "key": "boxRminus20",
+      "note": "r_n(-1), rounded down",
+      "ratio": null,
+      "raw": "41/161",
+      "tex": "0.254658",
+      "word": null
+    },
+    "boxRminus40": {
+      "auxiliary": false,
+      "key": "boxRminus40",
+      "note": "r_n(-1), rounded down",
+      "ratio": null,
+      "raw": "243/1763",
+      "tex": "0.137833",
+      "word": null
+    },
+    "boxRzero10": {
+      "auxiliary": false,
+      "key": "boxRzero10",
+      "note": "r_n(0), rounded down",
+      "ratio": null,
+      "raw": "311/1001",
+      "tex": "0.310689",
+      "word": null
+    },
+    "boxRzero20": {
+      "auxiliary": false,
+      "key": "boxRzero20",
+      "note": "r_n(0), rounded down",
+      "ratio": null,
+      "raw": "37/322",
+      "tex": "0.114906",
+      "word": null
+    },
+    "boxRzero40": {
+      "auxiliary": false,
+      "key": "boxRzero40",
+      "note": "r_n(0), rounded down",
+      "ratio": null,
+      "raw": "4841/135751",
+      "tex": "0.035660",
+      "word": null
+    },
+    "cOne": {
+      "auxiliary": false,
+      "key": "cOne",
+      "note": "",
+      "ratio": null,
+      "raw": "6/5",
+      "tex": "\\tfrac{6}{5}",
+      "word": null
+    },
+    "caFirstN": {
+      "auxiliary": false,
+      "key": "caFirstN",
+      "note": "",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "caLastN": {
+      "auxiliary": false,
+      "key": "caLastN",
+      "note": "",
+      "ratio": null,
+      "raw": "1000",
+      "tex": "1000",
+      "word": "one thousand"
+    },
+    "caPoints": {
+      "auxiliary": false,
+      "key": "caPoints",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "caScaledLo": {
+      "auxiliary": false,
+      "key": "caScaledLo",
+      "note": "lower end of the certified interval, rounded down",
+      "ratio": null,
+      "raw": "22136758455927/1000000000000000",
+      "tex": "0.022136",
+      "word": null
+    },
+    "caWienerFirst": {
+      "auxiliary": false,
+      "key": "caWienerFirst",
+      "note": "",
+      "ratio": null,
+      "raw": "87194299386377/40000000000000",
+      "tex": "2.17",
+      "word": null
+    },
+    "caWienerLast": {
+      "auxiliary": false,
+      "key": "caWienerLast",
+      "note": "",
+      "ratio": null,
+      "raw": "8235263456138811/500000000000000",
+      "tex": "16.47",
+      "word": null
+    },
+    "checkCount": {
+      "auxiliary": false,
+      "key": "checkCount",
+      "note": "exact rational checks in compute.py",
+      "ratio": null,
+      "raw": "34",
+      "tex": "34",
+      "word": "thirty-four"
+    },
+    "kernelCases": {
+      "auxiliary": false,
+      "key": "kernelCases",
+      "note": "exact cases of the Gram lemma",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "laguerreMax": {
+      "auxiliary": false,
+      "key": "laguerreMax",
+      "note": "largest s checked in the Laguerre lemma",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "leadConst": {
+      "auxiliary": false,
+      "key": "leadConst",
+      "note": "",
+      "ratio": null,
+      "raw": "2/125",
+      "tex": "\\tfrac{2}{125}",
+      "word": null
+    },
+    "secondConst": {
+      "auxiliary": false,
+      "key": "secondConst",
+      "note": "",
+      "ratio": null,
+      "raw": "6/125",
+      "tex": "\\tfrac{6}{125}",
+      "word": null
+    }
+  }
+}

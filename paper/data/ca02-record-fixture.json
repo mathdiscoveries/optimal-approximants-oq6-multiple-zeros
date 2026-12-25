@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "slug": "optimal-approximants-oq6-multiple-zeros",
+  "description": "Clean exact rational, Q[i], and pure-stdlib directed-rounding interval certificate for CA01 and CA02.",
+  "track_a1_opa_cases": [
+    {
+      "label": "hardy_double_zero",
+      "roots": [{"zeta": "1", "mult": 2}],
+      "weight": "hardy",
+      "n": 6,
+      "expected_doubling_C": "1",
+      "expect_zero_derivatives": true,
+      "claim_norm_sq_equals_c0": true
+    },
+    {
+      "label": "dirichlet_cubic_zero",
+      "roots": [{"zeta": "1", "mult": 3}],
+      "weight": "dirichlet",
+      "n": 5,
+      "expected_doubling_C": "3",
+      "expect_zero_derivatives": true,
+      "claim_norm_sq_equals_c0": true
+    },
+    {
+      "label": "bergman_two_multiple_boundary_roots",
+      "roots": [{"zeta": "1", "mult": 2}, {"zeta": "-1", "mult": 2}],
+      "weight": "bergman",
+      "n": 5,
+      "expected_doubling_C": "3",
+      "expect_zero_derivatives": true,
+      "claim_norm_sq_equals_c0": true
+    },
+    {
+      "label": "nonmonotone_doubling_complex_roots",
+      "roots": [{"zeta": ["0", "1"], "mult": 2}, {"zeta": "-1", "mult": 1}],
+      "weight": "nonmonotone_doubling",
+      "n": 5,
+      "expected_doubling_C": "3/2",
+      "expect_zero_derivatives": true,
+      "claim_norm_sq_equals_c0": true
+    },
+    {
+      "label": "nonmonotone_doubling_mixed_boundary_and_exterior",
+      "roots": [{"zeta": "1", "mult": 2}, {"zeta": "2", "mult": 2}],
+      "weight": "nonmonotone_doubling",
+      "n": 5,
+      "expected_doubling_C": "3/2",
+      "expect_zero_derivatives": true,
+      "claim_norm_sq_equals_c0": true
+    },
+    {
+      "label": "summable_all_exterior_double_root",
+      "roots": [{"zeta": "2", "mult": 2}],
+      "weight": "summable_sq",
+      "n": 5,
+      "expected_doubling_C": "9",
+      "expect_zero_derivatives": true,
+      "claim_norm_sq_equals_c0": true
+    },
+    {
+      "label": "constant_polynomial_edge",
+      "roots": [],
+      "lead": "3",
+      "weight": "dirichlet",
+      "n": 3,
+      "expected_r0": "0",
+      "expected_rm1": "0"
+    },
+    {
+      "label": "dirichlet_simple_zero_exact_harmonic",
+      "roots": [{"zeta": "1", "mult": 1}],
+      "weight": "dirichlet",
+      "n": 3,
+      "expected_r0": "60/137"
+    }
+  ],
+  "track_a2_abel": {
+    "zeta": ["0", "1"],
+    "a_seq": ["1/2", "3/4", "1/3", "-1/6", "1/5"],
+    "expected_tv": "67/30",
+    "test_points": ["1", "-1", ["0", "-1"], ["3/5", "4/5"], ["1/2", "0"]]
+  },
+  "track_a3_sharpness": {
+    "period2_max_N": 16,
+    "period2_limit_at_minus1": "3/5",
+    "summable_max_n": 14,
+    "summable_r0_lower_bound": "1/2",
+    "exterior_summable_max_n": 10,
+    "exterior_summable_converges": true
+  },
+  "track_a4_ca02_algebra": {
+    "max_multiplicity": 6,
+    "hankel_determinants": {
+      "1": 1,
+      "2": 1,
+      "3": 4,
+      "4": 144,
+      "5": 82944,
+      "6": 1194393600
+    },
+    "ca02_p2_coeffs": ["1/2", "-1", "1/4"],
+    "asymptotic_rows": [
+      {
+        "m": 3,
+        "alpha": "2/5",
+        "signed_constant": "2/125",
+        "growth_exponent": "1/5",
+        "window_exponent": "-1/10"
+      },
+      {
+        "m": 2,
+        "alpha": "1/2",
+        "signed_constant": "-1/8",
+        "growth_exponent": "0",
+        "window_exponent": "0"
+      },
+      {
+        "m": 2,
+        "alpha": "2/5",
+        "signed_constant": "-2/25",
+        "growth_exponent": "-1/5",
+        "window_exponent": "-1/10"
+      },
+      {
+        "m": 1,
+        "alpha": "2/5",
+        "signed_constant": "1/5",
+        "growth_exponent": "-3/5",
+        "window_exponent": "-1/10"
+      },
+      {
+        "m": 4,
+        "alpha": "3/10",
+        "signed_constant": "-27/40000",
+        "growth_exponent": "1/5",
+        "window_exponent": "-1/5"
+      }
+    ],
+    "window_ineq_min_n": 2,
+    "window_ineq_max_n": 10000
+  },
+  "track_a5_hilbert": {
+    "max_dim": 6,
+    "determinants": {
+      "1": "1",
+      "2": "1/12",
+      "3": "1/2160",
+      "4": "1/6048000",
+      "5": "1/266716800000",
+      "6": "1/186313420339200000"
+    }
+  },
+  "track_a6_ca02_intervals": {
+    "checkpoints": [
+      {
+        "N": 4,
+        "crosscheck_direct_gram": true,
+        "signed_residual": {"lo": "0.654591386703419", "hi": "0.654591386703420"},
+        "scaled_by_N_1_5": {"lo": "0.496087504560693", "hi": "0.496087504560694"},
+        "wiener_norm": {"lo": "2.179857484659425", "hi": "2.179857484659426"},
+        "c0_norm_sq": {"lo": "0.705035628835143", "hi": "0.705035628835144"}
+      },
+      {
+        "N": 10,
+        "crosscheck_direct_gram": true,
+        "signed_residual": {"lo": "0.346210624439600", "hi": "0.346210624439601"},
+        "scaled_by_N_1_5": {"lo": "0.218444136227239", "hi": "0.218444136227240"},
+        "wiener_norm": {"lo": "2.872318239507427", "hi": "2.872318239507428"},
+        "c0_norm_sq": {"lo": "0.263568672357944", "hi": "0.263568672357945"}
+      },
+      {
+        "N": 50,
+        "crosscheck_direct_gram": false,
+        "signed_residual": {"lo": "0.149831022146189", "hi": "0.149831022146190"},
+        "scaled_by_N_1_5": {"lo": "0.068518483362887", "hi": "0.068518483362888"},
+        "wiener_norm": {"lo": "4.118359123843399", "hi": "4.118359123843400"},
+        "c0_norm_sq": {"lo": "0.018822653984294", "hi": "0.018822653984295"}
+      },
+      {
+        "N": 200,
+        "crosscheck_direct_gram": false,
+        "signed_residual": {"lo": "0.099071867769301", "hi": "0.099071867769302"},
+        "scaled_by_N_1_5": {"lo": "0.034335577123019", "hi": "0.034335577123020"},
+        "wiener_norm": {"lo": "6.784683724196581", "hi": "6.784683724196582"},
+        "c0_norm_sq": {"lo": "0.000618458757607", "hi": "0.000618458757608"}
+      },
+      {
+        "N": 1000,
+        "crosscheck_direct_gram": false,
+        "signed_residual": {"lo": "0.088128022741154", "hi": "0.088128022741155"},
+        "scaled_by_N_1_5": {"lo": "0.022136758455927", "hi": "0.022136758455928"},
+        "wiener_norm": {"lo": "16.470526912277622", "hi": "16.470526912277623"},
+        "c0_norm_sq": {"lo": "0.000000710852891", "hi": "0.000000710852892"}
+      }
+    ]
+  }
+}
