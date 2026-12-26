@@ -295,11 +295,29 @@
     "checkCount": {
       "auxiliary": false,
       "key": "checkCount",
-      "note": "exact rational checks in compute.py",
+      "note": "all checks in compute.py",
       "ratio": null,
       "raw": "34",
       "tex": "34",
       "word": "thirty-four"
+    },
+    "dataCheckCount": {
+      "auxiliary": false,
+      "key": "dataCheckCount",
+      "note": "checks of the data file: one hash, three comparisons",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "exactCheckCount": {
+      "auxiliary": false,
+      "key": "exactCheckCount",
+      "note": "checks of groups 1 to 4, exact rational arithmetic",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
     },
     "kernelCases": {
       "auxiliary": false,

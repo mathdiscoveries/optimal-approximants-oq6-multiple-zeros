@@ -1,6 +1,6 @@
 """Hermetic exact checks for the optimal-approximants manuscript.
 
-Every number printed in the manuscript comes from here. Groups:
+Every computed number printed in the manuscript comes from here. Groups:
 
 1. the Gram lemma (the kernel formula) on exact rational weights: the minimizer
    from the normal equations in q equals the kernel residual, f divides
@@ -11,10 +11,14 @@ Every number printed in the manuscript comes from here. Groups:
    and 19.
 4. The Section 1 Python box, run verbatim: the Gram system for (1 - z)^3
    and the weight 1/(k + 1) at N = 10, 20, 40.
-5. The Record fixture copied into data/ (sha256 checked) for Theorem 2.
+5. The data file in data/, certified intervals for Theorem 2 that were
+   computed elsewhere: its SHA-256 hash and three comparisons of its
+   interval ends.
 
-Only exact rational arithmetic decides a check. Decimal strings from the
-receipt are compared as exact rationals. Every recorded check tests a
+There are 34 checks. The 30 of groups 1 to 4 are decided in exact rational
+arithmetic. The four of group 5 test the data file: one compares its
+SHA-256 hash, and three compare decimal strings from it as exact rationals.
+They do not recompute the intervals. Every recorded check tests a
 statement that could fail; aggregates of other checks are not recorded.
 Run standalone with `python -I compute.py`; without `ouropen_emit` beside
 it, the fallback Emitter below writes the same numbers.json schema.
@@ -325,7 +329,7 @@ def main():
     e.check('det_g_s2', solve([[1, 1, 2], [1, 2, 6], [2, 6, 24]],
                               [1, 0, 0]) == [3, -3, Q(1, 2)])
 
-    # 3. Constants of Theorems 2 and 3.
+    # 3. Constants of Theorems 2 and 15.
     alphas = [Q(1, 5), Q(1, 3), Q(2, 5), Q(1, 2), Q(3, 5), Q(4, 5)]
     e.check('c1_matches_laguerre', all(
         c_one(m, a) == c_one_from_g(m, a, rows[m - 1][1], rows[m - 1][2])
@@ -347,7 +351,7 @@ def main():
         == (-1)**(mm - 1) * a**mm / (2 * factorial(mm - 1))
         for mm in range(1, 9) for a in alphas))
     e.check('critical_m2', Q(1, 2)**2 / 2 * (-1) == Q(-1, 8))
-    # Weight lemma (b): alpha(1-alpha)(2-alpha)/6 * 8 <= (8/3) alpha.
+    # Weight lemma (2): alpha(1-alpha)(2-alpha)/6 * 8 <= (8/3) alpha.
     e.check('lemma41_remainder', all(
         a * (1 - a) * (2 - a) * 8 / 6 <= Q(8, 3) * a for a in alphas))
     e.check('lemma41_t_bound', all((1 - a) / 2 + Q(4, 3) <= 2
@@ -398,6 +402,7 @@ def main():
             > box_vals[40][1] > 0)
 
     # 5. Record fixture for Theorem 2: certified intervals at N <= 1000.
+    exact = len(e.checks)  # groups 1 to 4: exact rational arithmetic only
     e.check('ca02_fixture_sha', sha256(CA02_FIXTURE) == CA02_FIXTURE_SHA)
     with open(CA02_FIXTURE) as fh:
         fix = json.load(fh)
@@ -433,7 +438,11 @@ def main():
     e.emit('caWienerLast', wien_lo[-1], tex=decimal(wien_lo[-1], 2))
     e.emit('caPoints', len(pts))
     e.emit('checkCount', len(e.checks),
-           note='exact rational checks in compute.py')
+           note='all checks in compute.py')
+    e.emit('exactCheckCount', exact,
+           note='checks of groups 1 to 4, exact rational arithmetic')
+    e.emit('dataCheckCount', len(e.checks) - exact,
+           note='checks of the data file: one hash, three comparisons')
     e.save()
 
 

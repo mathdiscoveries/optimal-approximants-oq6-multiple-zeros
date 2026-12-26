@@ -4,8 +4,8 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic exact checks for the optimal-approximants manuscript. | Sections 1, 5, 7 | 7 s |
-| `paper/figures/make_discovery_architecture.py` | Generate the discovery and proof architecture figure (300 DPI). | Section 1 | 182 s |
+| `paper/compute.py` | Hermetic exact checks for the optimal-approximants manuscript. | Sections 1, 5, 7 | 1 s |
+| `paper/figures/make_discovery_architecture.py` | Generate the discovery and proof architecture figure (300 DPI). | Section 1 | 2 s |
 | `paper/ouropen_emit.py` | Zero-dependency value emitter for hermetic `compute.py` scripts. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
@@ -19,12 +19,12 @@ They need Python 3 and matplotlib.
 
 A folder that the paper names is here inside `paper/`: `data/` is `paper/data/`.
 
-These files belong to the edition 2026-12-24-v8 of the paper.
+These files belong to the edition 2026-12-26-v9 of the paper.
 
 ## Checksums
 
 `SHA256SUMS` lists every file here; check with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
-- `compute.py`: the name of the file format it writes is `paper-numbers-v1`; nothing else differs. SHA-256 of the original: `000976a44cf6bcefa2fb32a7f531f9904b7f7f031d70127664d6205567d88419`; of this copy: `2dc0f3104a95e65086241315744778d475baef113bc0cea1a1864c2704f7df64`.
-- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `d950405e6d04a9d315b90e5b6499219b17789d67054e672ba4f738be204407dc`; of this copy: `90234aeaa6798b7e9748e93baaa98a49ec05359ca9bfad42b1252a0648410b41`.
+- `compute.py`: the name of the file format it writes is `paper-numbers-v1`; nothing else differs. SHA-256 of the original: `3e493446631acd4292e6da1b46601b17c0fea40cc5f14bb3691f2176fe515f09`; of this copy: `ba28ec110f4ae8b7f1aae53246d7ba5455ecf5b7083f5993e53f39a4e2cac765`.
+- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `e78dfa2351d672dde3235021f3f17a032d63c61ddcaf984ae0a087c5d5af034f`; of this copy: `bfecfa465d623f180dc16c2bae319d22bec48daa3125671651c636c190e5b5db`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `941c61859267edf4387ad4a1dba83687dce4241a965b7f071ce4a191ed51f254`.
