@@ -6,7 +6,6 @@ These are the programs of the paper, with the files they read and write. The Lea
 | --- | --- | --- | --- |
 | `paper/compute.py` | Hermetic exact checks for the optimal-approximants manuscript. | Sections 1, 5, 7 | 7 s |
 | `paper/figures/make_discovery_architecture.py` | Generate the discovery and proof architecture figure (300 DPI). | Section 1 | 182 s |
-| `paper/figures/make_hero.py` | Generate the page-1 hero: threshold, cubic growth, doubling decay. | not named in the text | 12 s |
 | `paper/ouropen_emit.py` | Zero-dependency value emitter for hermetic `compute.py` scripts. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
@@ -16,7 +15,7 @@ The paper's list of its claims ties no statement to a program.
 ## How to run
 
 Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
-They need Python 3 and matplotlib, numpy.
+They need Python 3 and matplotlib.
 
 A folder that the paper names is here inside `paper/`: `data/` is `paper/data/`.
 
