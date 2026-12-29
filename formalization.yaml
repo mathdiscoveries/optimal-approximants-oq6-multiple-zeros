@@ -26,18 +26,18 @@ sources:
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Equidistribution of zeros of some polynomials related to cyclic functions"
     authors:
-      - "A. Acuaviva"
-      - "D. Seco"
+      - "Antonio Acuaviva"
+      - "Daniel Seco"
     id: "https://arxiv.org/abs/2110.06788"
     type: paper
     location: "arXiv:2110.06788v1 (published in Anal. Math. Phys. 12 (2022), no. 2, Paper No. 53)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definition 1.2; Theorem 1.4 and Theorem 1.5 for simple zeros; stated expectation quoted verbatim; pointer to Felder and Le."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definition 1.2; Theorem 1.4 and Theorem 1.5 for simple zeros; stated expectation quoted verbatim; pointer to Felder and Le. The published version has DOI 10.1007/s13324-022-00655-z."
   - title: "A survey of optimal polynomial approximants, applications to digital filter design, and related open problems"
     authors:
-      - "C. Bénéteau"
-      - "R. Centner"
+      - "Catherine Bénéteau"
+      - "Raymond Centner"
     id: "https://arxiv.org/abs/2102.01725"
     type: paper
     location: "arXiv:2102.01725v1 (published in Complex Anal. Synerg. 7 (2021), no. 2, Paper No. 16)"
@@ -46,30 +46,30 @@ sources:
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Open Question 6 (p. 24), Theorem 5.5, and the remark after it."
   - title: "Boundary behavior of optimal polynomial approximants"
     authors:
-      - "C. Bénéteau"
-      - "M. Manolaki"
-      - "D. Seco"
+      - "Catherine Bénéteau"
+      - "Myrto Manolaki"
+      - "Daniel Seco"
     id: "https://arxiv.org/abs/1901.00694"
     type: paper
     location: "arXiv:1901.00694v2 (published in Constr. Approx. 54 (2021), 157-183)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Conditions (27) and (28); Theorem 6.1; Theorem 7.1; several-zero outline in (G)."
+    note: "For positive weights with ω₀ = 1, `lemma7_gram_representation` extends the residual coefficient formula of Theorem 7.1 from (z − 1)^d to every nonzero complex polynomial f with all zeros on or outside the unit circle, following the outline in §8(G). For these weights and polynomials, assume also that ωₖ/ωₖ₊₁ → 1 and doubling (28) holds. Then `doubling_criterion` extends the convergence conclusion of Theorem 6.1 without requiring monotone weights or simple zeros. The optimal residuals converge uniformly to zero on every compact subset of the closed unit disk avoiding the zeros of f exactly when f has no unit circle zero or ∑ 1/ωₖ diverges as in (27). In the divergent case, the Lean proof estimates the Wiener norm of the residual times the conjugate reverse of f."
   - title: "Cyclicity in reproducing kernel Hilbert spaces of analytic functions"
     authors:
-      - "E. Fricain"
-      - "J. Mashreghi"
-      - "D. Seco"
+      - "Emmanuel Fricain"
+      - "Javad Mashreghi"
+      - "Daniel Seco"
     id: "https://arxiv.org/abs/1312.7739"
     type: paper
     location: "arXiv:1312.7739v1 (published in Comput. Methods Funct. Theory 14 (2014), 665-680, doi:10.1007/s40315-014-0073-z)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Cited in the companion paper. Theorem 3.1: a polynomial with no zeros in the open unit disk and at least one zero on the unit circle is cyclic in the weighted spaces considered there exactly when sum 1/omega_k diverges. Background on cyclicity; the companion paper proves its necessity direction directly (its lemma on necessity at a circle zero, by evaluation at the zero and Cauchy-Schwarz)."
+    note: "Cited in the companion paper. Theorem 3.1: a polynomial with no zeros in the open unit disk and at least one zero on the unit circle is cyclic in the weighted spaces considered there exactly when sum 1/omega_k diverges. The compared theorem `lemma8_necessity` adapts the necessity direction of Theorem 3.1 to optimal residuals. For such a polynomial and any positive weight with ω₀ = 1, it proves directly that rₙ(0) is real and at least 1/(∑_{k=0}^{n+deg f} 1/ωₖ) for every n ≥ 0. If the reciprocal series converges, the residuals fail to converge uniformly to zero on {0}."
   - title: "Polynomial approach to cyclicity for weighted ell^p_A"
     authors:
-      - "D. Seco"
-      - "R. Téllez"
+      - "Daniel Seco"
+      - "Roberto Téllez"
     id: "https://arxiv.org/abs/2001.02130"
     type: paper
     location: "arXiv:2001.02130v2 (published 2021, doi:10.1007/s43037-020-00085-8)"
@@ -78,8 +78,8 @@ sources:
     note: "Cited in the companion paper. Definition 1.1 is the same doubling weight class (BMS (28)); Theorem 1.4 gives a boundary-zero residual representation in weighted ell^p_A."
   - title: "Analogues of finite Blaschke products as inner functions"
     authors:
-      - "C. Felder"
-      - "T. Le"
+      - "Christopher Felder"
+      - "Trieu Le"
     id: "https://arxiv.org/abs/2105.01766"
     type: paper
     location: "arXiv:2105.01766v2 (published in Bull. London Math. Soc. 54 (2022), no. 4, 1197-1219, doi:10.1112/blms.12620)"
@@ -88,9 +88,9 @@ sources:
     note: "Cited in the companion paper for Proposition 4.1, Theorem 4.3 and Theorem 4.5: the invariant subspace generated by a polynomial is described through reproducing kernels and their derivatives at its zeros, repeated zeros included."
   - title: "Optimal polynomial approximants and orthogonal polynomials on the unit circle. An electrostatic approach"
     authors:
-      - "Orive"
-      - "Sánchez-Lara"
-      - "Seco"
+      - "Ramón Orive"
+      - "Joaquín Sánchez-Lara"
+      - "Daniel Seco"
     id: "https://arxiv.org/abs/2507.15488"
     type: paper
     location: "arXiv:2507.15488"
@@ -99,7 +99,7 @@ sources:
     note: "Related work found in the prior-work search. It studies how the multiplicity of the zeros of f affects the zeros of its optimal approximants in the Hardy space H^2; it does not treat convergence of the residuals or a weight criterion."
   - title: "Some Problems in Reproducing Kernel Spaces"
     authors:
-      - "C. Felder"
+      - "Christopher Felder"
     id: "https://doi.org/10.7936/7dx2-px16"
     type: paper
     location: "PhD dissertation, Washington University in St. Louis, 2022, doi:10.7936/7dx2-px16"
@@ -108,7 +108,7 @@ sources:
     note: "Related work found in the prior-work search; it contains the Felder-Le chapter and mentions optimal polynomial approximants with zeros of any multiplicity. Its full text was not read; only search-engine snippets were."
   - title: "Remarks on the zeros of optimal polynomial approximants"
     authors:
-      - "Ø. Søvik"
+      - "Øistein Søvik"
     id: "https://github.com/Oisov/math-preprints"
     type: other
     location: "Preprint dated 13 October 2026, https://github.com/Oisov/math-preprints, file papers/opa-zeros-remarks.pdf"

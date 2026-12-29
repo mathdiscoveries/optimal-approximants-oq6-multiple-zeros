@@ -19,7 +19,8 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
-/-! Proofs of the supporting Lemmas 7 to 14, formalized in this module and its imported sub-modules. -/
+/-! This module proves Lemmas 7–10 and 14. The proofs of Lemmas 11–13 appear in
+`Lemma11.lean`, `Lemma12.lean` and `Lemma13.lean`, respectively. -/
 
 public section
 

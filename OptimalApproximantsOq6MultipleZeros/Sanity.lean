@@ -590,7 +590,7 @@ theorem expMoment_half_one_zero :
   rw [tsum_geometric_of_lt_one (Real.exp_pos _).le
     (Real.exp_lt_one_iff.mpr (by norm_num))]
 
-/-- `R_0` is not `0!` exactly at this small size. -/
+/-- `R_0` is nonzero at `α = 1/2`, `N = 1`. -/
 theorem expMoment_half_one_zero_ne : expMoment (1 / 2) 1 0 ≠ 0 := by
   rw [expMoment_half_one_zero]
   have : Real.exp (-(1 / 2)) < 1 := Real.exp_lt_one_iff.mpr (by norm_num)

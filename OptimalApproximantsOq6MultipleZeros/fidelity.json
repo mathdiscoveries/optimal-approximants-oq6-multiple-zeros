@@ -1,741 +1,663 @@
 {
   "schema_version": 2,
   "discipline": "pure-math",
-  "target": "OptimalApproximantsOq6MultipleZeros",
-  "sources_sha256": "3a1a0270a5e357c12e542282909302495ded975634d91f077d39f6e24016b171",
+  "sources_sha256": "2a2c5fda66fe83b50409683d5fa7f99463f3e690ed299d4796e5b3726f8b8ea7",
   "verdict": "PASS",
   "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 434,
+    "compared_theorems": 24,
+    "supporting": 410,
+    "note": "OptimalApproximantsOq6MultipleZeros/Verify.lean runs #print axioms on 434 declarations: the 24 library theorems that prove the statements compared in Challenge.lean and 410 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
   "claims": [
     {
-      "claim_id": "C1",
       "id": "C1",
-      "informal_statement": "Assume ωₖ/ωₖ₊₁ → 1 and there is a constant C ≥ 1 such that\nC⁻¹ωⱼ ≤ ωₖ ≤ Cωⱼ for all integers j ≥ 0 and j ≤ k ≤ 2j+1.\nLet f be any nonzero complex polynomial with no zero in the open unit\ndisk. Both boundary and exterior zeros may have arbitrary multiplicity.\nThen the following statements are equivalent.\n\n1. For every nonempty compact K ⊆ {z ∈ ℂ : |z| ≤ 1 and f(z) ≠ 0},\n   sup on K of |rₙ| tends to zero as n → ∞.\n2. Either f has no zero on the unit circle or ∑ₖ₌₀^∞ 1/ωₖ diverges.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "Assume ωₖ/ωₖ₊₁ → 1 and there is a constant C ≥ 1 such that\nC⁻¹ωⱼ ≤ ωₖ ≤ Cωⱼ for all integers j ≥ 0 and j ≤ k ≤ 2j+1.\nLet f be any nonzero complex polynomial with no zero in the open unit\ndisk. Both boundary and exterior zeros may have arbitrary multiplicity.\nThen the following statements are equivalent.\n\n1. For every nonempty compact K ⊆ {z ∈ ℂ : |z| ≤ 1 and f(z) ≠ 0},\n   sup on K of |rₙ| tends to zero as n → ∞.\n2. Either f has no zero on the unit circle or ∑ₖ₌₀^∞ 1/ωₖ diverges.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.doubling_criterion",
       "lean_statement_sha256": "b5da25f57b4a6f5b14acb97225f54432f69fb2ec7b3d53f3b343741d372b1837",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.doubling_criterion_nonvacuous"
     },
     {
-      "claim_id": "C2",
       "id": "C2",
-      "informal_statement": "Sub-claim C2: For f(z) = (1 - z)^3, omega_k = exp(-k^(2/5)), and N = n + 3: omega satisfies NormalizedPositive, Antitone, SqrtWindow, and ReciprocalDiverges, f is cyclic, (-1)^N r_n(-1)/((2/125) N^(1/5)) -> 1 (equivalently (-1)^N r_n(-1)/N^(1/5) -> 2/125), and the Wiener norms of r_n diverge.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": true,
+      "informal_statement": "For f(z) = (1 - z)^3, omega_k = exp(-k^(2/5)), and N = n + 3: omega satisfies NormalizedPositive, Antitone, SqrtWindow, and ReciprocalDiverges, f is cyclic, (-1)^N r_n(-1)/((2/125) N^(1/5)) -> 1 (equivalently (-1)^N r_n(-1)/N^(1/5) -> 2/125), and the Wiener norms of r_n diverge.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.cyclic_cubic_counterexample",
       "lean_statement_sha256": "8d807519db50e4bab430060a1c0e7c73f61566c8aa6e3fd8a566f507f12a6231",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "C3",
-      "id": "C3",
-      "informal_statement": "For every nonzero complex polynomial f (including polynomials with interior zeros), multiplication by f is injective, and for every normalized positive weight sequence omega (omega_0 = 1, omega_k > 0) and every degree bound n in N, there is a unique optimal polynomial approximant q_n.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Matches the informal claim ledger C2 (Theorem 2): for cubic = (1 - X)^3 and cubicWeight k = exp(-k^(2/5)), proves NormalizedPositive, Antitone, SqrtWindow (using the floor window n - Nat.sqrt n documented in the informal claim ledger), ReciprocalDiverges, Cyclic (bridged to full weighted coefficient-space density HardyCyclic in Sanity.cubic_cyclic_iff_hardyCyclic), and ForOptimal of CubicAsymptotic (complex limit 1 after dividing by (2/125) N^(1/5), controlling both real and imaginary parts) together with wienerNorm divergence on residual cubic (q n)."
+    },
+    {
+      "id": "C3",
       "is_main": false,
+      "informal_statement": "For every nonzero complex polynomial f (including polynomials with interior zeros), multiplication by f is injective, and for every normalized positive weight sequence omega (omega_0 = 1, omega_k > 0) and every degree bound n in N, there is a unique optimal polynomial approximant q_n.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.optimal_existsUnique",
       "lean_statement_sha256": "e4f83cb3189dac0bc0f61b789611c6dcf0b8dcbe4d5e8099d792a488b65da65a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.optimal_existsUnique_nonvacuous"
     },
     {
-      "claim_id": "C4",
       "id": "C4",
+      "is_main": false,
       "informal_statement": "For every normalized positive weight omega satisfying (1) and BMS (28), compact convergence holds for all nonzero complex polynomials f with no zero in the open unit disk D if and only if sum 1/omega_k = infinity, and testing f(z) = 1 - z already shows that compact convergence implies sum 1/omega_k = infinity.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "is_main": true,
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.all_polynomials_criterion",
       "lean_statement_sha256": "d8c287447e4ff6aec1bec60f18af1c0e0ab701243f503a9a08a44ad4e099abdc",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.all_polynomials_criterion_nonvacuous"
-    },
-    {
-      "claim_id": "C5",
-      "id": "C5",
-      "informal_statement": "For every real a, power weight omega_k = (k + 1)^a, and nonzero complex polynomial f with no zero in the open unit disk D (f != 0, NoInteriorZero f), compact convergence holds if and only if f has no zero on T or a <= 1.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.all_polynomials_criterion_nonvacuous",
+      "justification": "Matches the informal claim ledger C4 (Corollary 3): under NormalizedPositive, AdjacentRatio, and Doubling, proves compact convergence for every nonzero f with NoInteriorZero iff ReciprocalDiverges, plus the converse from the single test polynomial 1 - X."
+    },
+    {
+      "id": "C5",
+      "is_main": false,
+      "informal_statement": "For every real a, power weight omega_k = (k + 1)^a, and nonzero complex polynomial f with no zero in the open unit disk D (f != 0, NoInteriorZero f), compact convergence holds if and only if f has no zero on T or a <= 1.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.power_weight_criterion",
       "lean_statement_sha256": "6bd3d797adb7618dfbc0dfc5d467c0ce5ced9945b9daef3c7dd17a1c744d62a5",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.power_weight_criterion_nonvacuous"
-    },
-    {
-      "claim_id": "C6",
-      "id": "C6",
-      "informal_statement": "For f(z) = (1 - z)^3 and omega_k = exp(-k^(2/5)), r_n(-1) is real for every n, |r_n(-1)| -> infinity, and ||r_n||_omega -> 0.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.power_weight_criterion_nonvacuous",
+      "justification": "Matches the informal claim ledger C5 (Corollary 4): for omega_k = (k + 1)^a with a : Real and nonzero f with NoInteriorZero, proves ForOptimal of CompactConvergence iff NoBoundaryZero or a <= 1, logically equivalent to the two-case statement."
+    },
+    {
+      "id": "C6",
+      "is_main": false,
+      "informal_statement": "For f(z) = (1 - z)^3 and omega_k = exp(-k^(2/5)), r_n(-1) is real for every n, |r_n(-1)| -> infinity, and ||r_n||_omega -> 0.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.cubic_residual_consequences",
       "lean_statement_sha256": "82f8d96010c9c126504b5dd0e4b25c9d8ba7291834ae028a5264a79aa2c1ba3e",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "C7",
-      "id": "C7",
-      "informal_statement": "For omega_k = exp(-k^(2/5)), omega_j / omega_{2j} = exp((2^(2/5) - 1) j^(2/5)) for every j in N, which is unbounded above and fails BMS (28).",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Matches the informal claim ledger C6 (Corollary 18): for cubic and cubicWeight, proves ForOptimal of ((residual cubic (q n)).eval (-1)).im = 0 for all n, norm at -1 tending to +infinity, and Real.sqrt (energy ...) tending to 0."
+    },
+    {
+      "id": "C7",
+      "is_main": false,
+      "informal_statement": "For omega_k = exp(-k^(2/5)), omega_j / omega_{2j} = exp((2^(2/5) - 1) j^(2/5)) for every j in N, which is unbounded above and fails BMS (28).",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.cubic_weight_fails_doubling",
       "lean_statement_sha256": "e8769349f6995e6c0d0ab04a90b5b8bce6aa6e31af2f18b4fa90ac12e47db22f",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "C8",
-      "id": "C8",
-      "informal_statement": "For every n in N, the zero polynomial is admissible (deg 0 <= n), and for every complex polynomial f (including f = 0 and polynomials with interior zeros) and every polynomial sequence q, residuals 1 - q_n f converge uniformly to 0 on the empty set.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Matches the informal claim ledger C7 (Corollary 19): proves the exact ratio identity cubicWeight j / cubicWeight (2 * j) = exp((2^(2/5) - 1) j^(2/5)) for every j, unboundedness above over j : Nat, and not Doubling cubicWeight."
+    },
+    {
+      "id": "C8",
       "is_main": false,
+      "informal_statement": "For every n in N, the zero polynomial is admissible (deg 0 <= n), and for every complex polynomial f (including f = 0 and polynomials with interior zeros) and every polynomial sequence q, residuals 1 - q_n f converge uniformly to 0 on the empty set.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.zero_admissible_and_residual_converges_on_empty",
       "lean_statement_sha256": "15308a95c32449f32b4122fe28ef9ce61541f0f4243c57ff205d918e73fa4813",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "C9",
-      "id": "C9",
-      "informal_statement": "For every integer m >= 1 and real 0 < alpha < 1, with f(z) = (1 - z)^m, omega_k = exp(-k^alpha), N = n + m, beta = 1 - alpha, U = alpha N^alpha, L = N^(1 - alpha) / alpha, and c_1 = m[beta(3m - 1)/2 - (m - 1)], (-1)^N r_n(-1) = (-1)^(m - 1) alpha^m N^(m alpha - 1)/(2 (m - 1)!) (1 + c_1/U + O(U^(-2) + L^(-1))) as n -> infinity.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Matches the informal claim ledger C8 (Lemma 6): proves (0 : Poly).natDegree <= n for every n, and uniform convergence of residual f (q n) to 0 on the empty set for every polynomial f and sequence q."
+    },
+    {
+      "id": "C9",
       "is_main": true,
+      "informal_statement": "For every integer m >= 1 and real 0 < alpha < 1, with f(z) = (1 - z)^m, omega_k = exp(-k^alpha), N = n + m, beta = 1 - alpha, U = alpha N^alpha, L = N^(1 - alpha) / alpha, and c_1 = m[beta(3m - 1)/2 - (m - 1)], (-1)^N r_n(-1) = (-1)^(m - 1) alpha^m N^(m alpha - 1)/(2 (m - 1)!) (1 + c_1/U + O(U^(-2) + L^(-1))) as n -> infinity.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.endpoint_two_term",
       "lean_statement_sha256": "d8c742750aec724748d5b8c1268388614a09c13405aa3d5cfbd213cef84b1c97",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.endpoint_two_term_nonvacuous"
-    },
-    {
-      "claim_id": "C10",
-      "id": "C10",
-      "informal_statement": "For every integer m >= 1 and real 0 < alpha < 1, with f(z) = (1 - z)^m and omega_k = exp(-k^alpha), compact convergence holds if and only if m*alpha < 1; if m*alpha > 1 then |r_n(-1)| -> infinity; and if m*alpha = 1 then |r_n(-1)| -> alpha^m / (2 (m - 1)!).",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.endpoint_two_term_nonvacuous",
+      "justification": "Matches the informal claim ledger C9 (Theorem 15): for all m >= 1 and 0 < alpha < 1 with N = n + m, proves ForOptimal that (-1)^N r_n(-1) - endpointLead * (1 + endpointSecond / U) is O(endpointLead * (U^-2 + L^-1)). Because endpointLead is nonzero for m >= 1 and N >= 1, factoring endpointLead out is equivalent to the multiplicative O(U^-2 + L^-1) form."
+    },
+    {
+      "id": "C10",
       "is_main": true,
+      "informal_statement": "For every integer m >= 1 and real 0 < alpha < 1, with f(z) = (1 - z)^m and omega_k = exp(-k^alpha), compact convergence holds if and only if m*alpha < 1; if m*alpha > 1 then |r_n(-1)| -> infinity; and if m*alpha = 1 then |r_n(-1)| -> alpha^m / (2 (m - 1)!).",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.threshold",
       "lean_statement_sha256": "861f31b2503274a7d898657805ac87e8a8fd38dd024962de72fe828d7e657fdf",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.threshold_nonvacuous"
-    },
-    {
-      "claim_id": "C11",
-      "id": "C11",
-      "informal_statement": "For f(z) = (1 - z)^3, omega_k = exp(-k^(2/5)), and N = n + 3: (-1)^N r_n(-1) = (2/125) N^(1/5) + (6/125) N^(-1/5) + O(N^(-2/5)) as n -> infinity.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.threshold_nonvacuous",
+      "justification": "Matches the informal claim ledger C10 (Corollary 16): for m >= 1, 0 < alpha < 1, onePow m, and stretchedWeight alpha, proves ForOptimal of CompactConvergence iff m * alpha < 1, divergence of |r_n(-1)| to +infinity when m * alpha > 1, and convergence of |r_n(-1)| to alpha^m / (2 * (m - 1)!) when m * alpha = 1."
+    },
+    {
+      "id": "C11",
+      "is_main": false,
+      "informal_statement": "For f(z) = (1 - z)^3, omega_k = exp(-k^(2/5)), and N = n + 3: (-1)^N r_n(-1) = (2/125) N^(1/5) + (6/125) N^(-1/5) + O(N^(-2/5)) as n -> infinity.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.cubic_two_term",
       "lean_statement_sha256": "cd89d0ff33d2d11bed8e2be6218859d74db5c1d1a7e926dfe12ea7dfae784e09",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "C12",
-      "id": "C12",
-      "informal_statement": "For every real 0 < alpha < 1 and integer N >= 1, with omega_k = exp(-k^alpha), U = alpha N^alpha, L = N^(1 - alpha) / alpha, beta = 1 - alpha, x_j = j / L, psi(j) = N^alpha - (N - j)^alpha, and b_j = exp(-psi(j)): for all 0 <= j <= N, omega_N / omega_{N - j} = b_j, psi(j) >= x_j, and 0 < b_j <= e^(-x_j); and for all 0 <= 2j <= N, 0 <= psi(j) - x_j - beta x_j^2 / (2U) <= (8/3) x_j^3 / U^2, |b_j - e^(-x_j)| <= 2 e^(-x_j) x_j^2 / U, and |b_j - e^(-x_j)(1 - beta x_j^2 / (2U))| <= e^(-x_j)((8/3) x_j^3 + 2 x_j^4) / U^2.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Matches the informal claim ledger C11 (Corollary 17): for cubic and cubicWeight with N = n + 3, proves ForOptimal that (-1)^N r_n(-1) - ((2/125) N^(1/5) + (6/125) N^(-1/5)) is O(N^(-2/5))."
+    },
+    {
+      "id": "C12",
       "is_main": false,
+      "informal_statement": "For every real 0 < alpha < 1 and integer N >= 1, with omega_k = exp(-k^alpha), U = alpha N^alpha, L = N^(1 - alpha) / alpha, beta = 1 - alpha, x_j = j / L, psi(j) = N^alpha - (N - j)^alpha, and b_j = exp(-psi(j)): for all 0 <= j <= N, omega_N / omega_{N - j} = b_j, psi(j) >= x_j, and 0 < b_j <= e^(-x_j); and for all 0 <= 2j <= N, 0 <= psi(j) - x_j - beta x_j^2 / (2U) <= (8/3) x_j^3 / U^2, |b_j - e^(-x_j)| <= 2 e^(-x_j) x_j^2 / U, and |b_j - e^(-x_j)(1 - beta x_j^2 / (2U))| <= e^(-x_j)((8/3) x_j^3 + 2 x_j^4) / U^2.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.top_weight",
       "lean_statement_sha256": "f9a6af329ac4c45b3e2ad0f0d8772467bdfafc3ababc2ea24a3b0abe9d671986",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.top_weight_nonvacuous"
-    },
-    {
-      "claim_id": "C13",
-      "id": "C13",
-      "informal_statement": "For every real 0 < alpha < 1 and q in N, with U = alpha N^alpha, L = N^(1 - alpha) / alpha, beta = 1 - alpha, x_j = j / L, b_j = exp(-(N^alpha - (N - j)^alpha)), R_q = L^(-1) sum_{j >= 0} e^(-x_j) x_j^q, tau_q = L^(-1) sum_{x_j > U/2} e^(-x_j) x_j^q, and M_q = L^(-1) sum_{j=0}^N b_j x_j^q: |R_q - q!| <= 2 q!/L for all N >= 1, tau_q = O(U^q e^(-U/2)), and M_q - (q! - beta (q + 2)! / (2U)) = O(U^(-2) + L^(-1)) as N -> infinity.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.top_weight_nonvacuous",
+      "justification": "Matches the informal claim ledger C12 (Lemma 20): for 0 < alpha < 1 and N >= 1, proves the reversed weight-ratio identity stretchedWeight alpha N / stretchedWeight alpha (N - j) = topRatio alpha N j and topNode <= topExponent, 0 < topRatio <= exp(-topNode) for j <= N, together with the exact first- and second-order topExponent and topRatio error bounds for 2 * j <= N."
+    },
+    {
+      "id": "C13",
       "is_main": false,
+      "informal_statement": "For every real 0 < alpha < 1 and q in N, with U = alpha N^alpha, L = N^(1 - alpha) / alpha, beta = 1 - alpha, x_j = j / L, b_j = exp(-(N^alpha - (N - j)^alpha)), R_q = L^(-1) sum_{j >= 0} e^(-x_j) x_j^q, tau_q = L^(-1) sum_{x_j > U/2} e^(-x_j) x_j^q, and M_q = L^(-1) sum_{j=0}^N b_j x_j^q: |R_q - q!| <= 2 q!/L for all N >= 1, tau_q = O(U^q e^(-U/2)), and M_q - (q! - beta (q + 2)! / (2U)) = O(U^(-2) + L^(-1)) as N -> infinity.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.moments",
       "lean_statement_sha256": "65ea66eb9cc13c99085ad3fd5834eb92e4dffaf0b51e05e2b6184333b404c931",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.moments_nonvacuous"
-    },
-    {
-      "claim_id": "C14",
-      "id": "C14",
-      "informal_statement": "For every real 0 < alpha < 1 and l in N, with U = alpha N^alpha, L = N^(1 - alpha) / alpha, x_j = j / L, b_j = exp(-(N^alpha - (N - j)^alpha)), and T_l = sum_{j=0}^N (-1)^j b_j x_j^l: for all N >= 20 with U >= 1 and any upper bound B on x^l e^(-x) for x >= U/2 - 1, |T_l - delta_{l0}/2| <= (2 + 37 l!)/(4L) + (N + 2) B (where delta_{l0} = 1 if l = 0 and 0 otherwise), and there exists C in R such that (N + 2) x^l e^(-x) <= C e^(-U/3) uniformly for x >= U/2 - 1 and large N.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.moments_nonvacuous",
+      "justification": "Matches the informal claim ledger C13 (Lemma 21): for 0 < alpha < 1 and q : Nat, proves |expMoment - q!| <= 2 q! / L for all N >= 1, expTail = O(U^q exp(-U/2)), and topMoment - (q! - (1 - alpha)(q + 2)! / (2 U)) = O(U^-2 + L^-1). Summability of the infinite sums is certified by ThmBProof.summable_expMoment and ThmBProof.summable_expTail."
+    },
+    {
+      "id": "C14",
       "is_main": false,
+      "informal_statement": "For every real 0 < alpha < 1 and l in N, with U = alpha N^alpha, L = N^(1 - alpha) / alpha, x_j = j / L, b_j = exp(-(N^alpha - (N - j)^alpha)), and T_l = sum_{j=0}^N (-1)^j b_j x_j^l: for all N >= 20 with U >= 1 and any upper bound B on x^l e^(-x) for x >= U/2 - 1, |T_l - delta_{l0}/2| <= (2 + 37 l!)/(4L) + (N + 2) B (where delta_{l0} = 1 if l = 0 and 0 otherwise), and there exists C in R such that (N + 2) x^l e^(-x) <= C e^(-U/3) uniformly for x >= U/2 - 1 and large N.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.alternating",
       "lean_statement_sha256": "7e690f296024b66cf87da23af00dca7562296b13ccd6ee85d6d69e0e49ba4783",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.alternating_nonvacuous"
     },
     {
-      "claim_id": "C15",
       "id": "C15",
-      "informal_statement": "For every s in N, with factorial Hankel matrices G_c = ((i + l + c)!)_{i,l=0}^s, G = G_0, and G^+ = G_2: for every shift c in N and 0 <= i, l <= s, (G_c)_{i,l} = integral_0^infty x^(i + l + c) e^(-x) dx; (G^-1)_{0,s} = (-1)^s / s!; for s >= 1 (i + 1 = s), (G^-1)_{0,s-1} = (-1)^(s - 1) (s + 1) / (s - 1)!; and (G^-1 G^+ G^-1)_{0,s} = (-1)^s (s + 1)(3s + 2) / s!.",
-      "fidelity": "exact",
-      "counts_as_lean": true,
       "is_main": false,
+      "informal_statement": "For every s in N, with factorial Hankel matrices G_c = ((i + l + c)!)_{i,l=0}^s, G = G_0, and G^+ = G_2: for every shift c in N and 0 <= i, l <= s, (G_c)_{i,l} = integral_0^infty x^(i + l + c) e^(-x) dx; (G^-1)_{0,s} = (-1)^s / s!; for s >= 1 (i + 1 = s), (G^-1)_{0,s-1} = (-1)^(s - 1) (s + 1) / (s - 1)!; and (G^-1 G^+ G^-1)_{0,s} = (-1)^s (s + 1)(3s + 2) / s!.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.laguerre_entries",
       "lean_statement_sha256": "4f91343b0d86178ae32afcc549dc7f0687f7bee84cf3df3991661552465dcffa",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.laguerre_entries_nonvacuous"
-    },
-    {
-      "claim_id": "C16",
-      "id": "C16",
-      "informal_statement": "For s = 2, with G = ((i + l)!)_{i,l=0}^2 and G^+ = ((i + l + 2)!)_{i,l=0}^2, the rows of G^-1 are (3, -3, 1/2), (-3, 5, -1), and (1/2, -1, 1/4), and (G^-1 G^+ G^-1)_{0,2} = 12.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.laguerre_entries_nonvacuous",
+      "justification": "Matches the informal claim ledger C15 (Lemma 23): for every s : Nat, proves the Lebesgue integral representation of factorialHankel s c on (0, infinity) (equal to [0, infinity)) for every c : Nat (including c = 0 and c = 2), plus exact closed forms for (G^-1)_{0,s}, (G^-1)_{0,s-1} when i + 1 = s (requiring s >= 1), and (G^-1 G^+ G^-1)_{0,s}. Nonsingularity of G is certified in ThmBProof.factorialHankel_isUnit_det and implied by the nonzero (0, s) entry."
+    },
+    {
+      "id": "C16",
       "is_main": false,
+      "informal_statement": "For s = 2, with G = ((i + l)!)_{i,l=0}^2 and G^+ = ((i + l + 2)!)_{i,l=0}^2, the rows of G^-1 are (3, -3, 1/2), (-3, 5, -1), and (1/2, -1, 1/4), and (G^-1 G^+ G^-1)_{0,2} = 12.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.laguerre_two",
       "lean_statement_sha256": "8ce6d432ead2938389fa190eb8ecd629875112d6dcfc5de47c6132ec25207601",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null
-    },
-    {
-      "claim_id": "C17",
-      "id": "C17",
-      "informal_statement": "Lemma 7 (Gram representation): for every normalized positive weight omega, nonzero complex polynomial f with no zero in the open unit disk D (f != 0, NoInteriorZero f), and n in N (N = n + deg f, W_k = 1/omega_k), let E on {0, ..., N} be the C-linear span of the modes k -> conj(lambda)^k k^h over distinct zeros lambda of f and 0 <= h < m_lambda (root multiplicity of lambda), equipped with weighted inner product <a, b>_W = sum_{k=0}^N W_k a(k) conj(b(k)) and norm ||a||_W = sqrt(sum_{k=0}^N W_k |a(k)|^2). Then there exists a representer p in E of evaluation at 0 (<p, a>_W = conj(a(0)) for all a in E), and for every such p: [z^k] r_n = W_k p(k) for every 0 <= k <= N, ||r_n||_omega^2 = r_n(0) = p(0), and ||r_n||_omega^2 = sup { |a(0)|^2 : a in E, ||a||_W <= 1 }.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Matches the informal claim ledger C16 (Lemma 24): proves the exact 3x3 inverse of factorialHankel 2 0 and ((factorialHankel 2 0)^-1 * factorialHankel 2 2 * (factorialHankel 2 0)^-1) 0 2 = 12."
+    },
+    {
+      "id": "C17",
       "is_main": false,
+      "informal_statement": "Lemma 7 (Gram representation): for every normalized positive weight omega, nonzero complex polynomial f with no zero in the open unit disk D (f != 0, NoInteriorZero f), and n in N (N = n + deg f, W_k = 1/omega_k), let E on {0, ..., N} be the C-linear span of the modes k -> conj(lambda)^k k^h over distinct zeros lambda of f and 0 <= h < m_lambda (root multiplicity of lambda), equipped with weighted inner product <a, b>_W = sum_{k=0}^N W_k a(k) conj(b(k)) and norm ||a||_W = sqrt(sum_{k=0}^N W_k |a(k)|^2). Then there exists a representer p in E of evaluation at 0 (<p, a>_W = conj(a(0)) for all a in E), and for every such p: [z^k] r_n = W_k p(k) for every 0 <= k <= N, ||r_n||_omega^2 = r_n(0) = p(0), and ||r_n||_omega^2 = sup { |a(0)|^2 : a in E, ||a||_W <= 1 }.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.lemma7_gram_representation",
       "lean_statement_sha256": "7917b172ce9370143fcc07395edc79d3a1c4a99f8ad4a36d7319290e7210c3c9",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma7_gram_representation_nonvacuous"
-    },
-    {
-      "claim_id": "C18",
-      "id": "C18",
-      "informal_statement": "Lemma 8 (Necessity at a circle zero): for every normalized positive weight omega and nonzero complex polynomial f with no zero in the open unit disk D (f != 0, NoInteriorZero f) that has a zero on T, with N = n + deg f and S_N = sum_{k=0}^N 1/omega_k: r_n(0) is real with r_n(0) >= 1/S_N for every n in N, and if sum 1/omega_k < infinity then uniform convergence of r_n to 0 fails on {0}.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma7_gram_representation_nonvacuous",
+      "justification": "Matches the informal claim ledger C17 (Lemma 7): under NormalizedPositive, f != 0, and NoInteriorZero, proves ForOptimal that for every n with N = n + natDegree f there exists a representer p in gramSpace f N satisfying gramInner omega N p a = conj(a 0) on gramSpace f N, and for every such p: coeff k of r_n equals W_k p(k) for k <= N, energy omega r_n = r_n(0) = p(0), and IsLUB (evalSqSet omega f N) (energy omega r_n)."
+    },
+    {
+      "id": "C18",
       "is_main": false,
+      "informal_statement": "Lemma 8 (Necessity at a circle zero): for every normalized positive weight omega and nonzero complex polynomial f with no zero in the open unit disk D (f != 0, NoInteriorZero f) that has a zero on T, with N = n + deg f and S_N = sum_{k=0}^N 1/omega_k: r_n(0) is real with r_n(0) >= 1/S_N for every n in N, and if sum 1/omega_k < infinity then uniform convergence of r_n to 0 fails on {0}.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.lemma8_necessity",
       "lean_statement_sha256": "7ba83522a3a98c01c5a35374fa0483b2f39bf5bf245291c75539390d94deb53b",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma8_necessity_nonvacuous"
-    },
-    {
-      "claim_id": "C19",
-      "id": "C19",
-      "informal_statement": "Lemma 9 (Polynomial growth under BMS (28)): for every normalized positive weight omega satisfying BMS (28) with constant C >= 1 (C^-1 omega_k <= omega_j <= C omega_k for j <= k <= 2j + 1) and W_k = 1/omega_k: adjacent half-index ratios satisfy C^-1 omega_{floor(k/2)} <= omega_k <= C omega_{floor(k/2)} for all k in N, global ratios W_k/W_N and W_N/W_k are at most C^2 (N + 1)^(2 log_2 C) for all 0 <= k <= N, and on floor(N/2) < k <= N, C^(-2) <= W_k/W_N <= C^2.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma8_necessity_nonvacuous",
+      "justification": "Matches the informal claim ledger C18 (Lemma 8): under NormalizedPositive, f != 0, NoInteriorZero, and a unit-circle zero of f, proves ForOptimal that r_n(0) has imaginary part 0 and real part >= 1 / S_N for every n, and that Summable (fun k => (omega k)^-1) prevents uniform convergence of r_n to 0 on {0}."
+    },
+    {
+      "id": "C19",
       "is_main": false,
+      "informal_statement": "Lemma 9 (Polynomial growth under BMS (28)): for every normalized positive weight omega satisfying BMS (28) with constant C >= 1 (C^-1 omega_k <= omega_j <= C omega_k for j <= k <= 2j + 1) and W_k = 1/omega_k: adjacent half-index ratios satisfy C^-1 omega_{floor(k/2)} <= omega_k <= C omega_{floor(k/2)} for all k in N, global ratios W_k/W_N and W_N/W_k are at most C^2 (N + 1)^(2 log_2 C) for all 0 <= k <= N, and on floor(N/2) < k <= N, C^(-2) <= W_k/W_N <= C^2.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.lemma9_polynomial_growth",
       "lean_statement_sha256": "eef18158bbe1e7faf7dec810e6a4c4137d954e84c48d684cadb1115e5f3b5bb3",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma9_polynomial_growth_nonvacuous"
-    },
-    {
-      "claim_id": "C20",
-      "id": "C20",
-      "informal_statement": "Lemma 10 (No zero on the circle): for every normalized positive weight omega satisfying BMS (28) and every nonconstant nonzero complex polynomial f with no zero in the open unit disk D and no zero on T (f != 0, NoInteriorZero f, deg f > 0, NoBoundaryZero f), there exist C in R and 0 < rho < 1 such that |r_n(z)| <= C rho^n for all n in N and |z| <= 1.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma9_polynomial_growth_nonvacuous",
+      "justification": "Matches the informal claim ledger C19 (Lemma 9): under NormalizedPositive and DoublingConst omega C, proves C^-1 omega(k/2) <= omega(k) <= C omega(k/2) for every k, W_k/W_N and W_N/W_k <= C^2 (N + 1)^(2 log_2 C) for k <= N, and C^-2 <= W_k/W_N <= C^2 for N/2 < k <= N."
+    },
+    {
+      "id": "C20",
       "is_main": false,
+      "informal_statement": "Lemma 10 (No zero on the circle): for every normalized positive weight omega satisfying BMS (28) and every nonconstant nonzero complex polynomial f with no zero in the open unit disk D and no zero on T (f != 0, NoInteriorZero f, deg f > 0, NoBoundaryZero f), there exist C in R and 0 < rho < 1 such that |r_n(z)| <= C rho^n for all n in N and |z| <= 1.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.lemma10_no_circle_zero",
       "lean_statement_sha256": "ef8d37f4ff7b95d0b968f29e74006d8ea329c26bbffe3318423df058c525131b",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma10_no_circle_zero_nonvacuous"
-    },
-    {
-      "claim_id": "C21",
-      "id": "C21",
-      "informal_statement": "Lemma 11 (Gram bound on a block): under a normalized positive weight omega satisfying (1), BMS (28), and sum 1/omega_k = infinity and a nonzero complex polynomial f with no zero in the open unit disk D and a zero on T (f != 0, NoInteriorZero f), there exist L_0 >= 2 and c, C > 0 such that for all L >= L_0, a >= 0, and every circle-zero family u(k) = sum_{zeta in Z(f) cap T} conj(zeta)^k p_zeta(k) (deg p_zeta < m_zeta) in B, on the block I = [a, a + L - 1] with rescaled coefficients p_zeta(a + L x) = sum_{h=0}^{m_zeta - 1} beta_{zeta, h} x^h and mean-square average A = L^(-1) sum_{k in I} |u(k)|^2: A >= c sum_{zeta, h} |beta_{zeta, h}|^2, and when a <= 2L one has |p_zeta(0)| <= C sqrt(A), |p_zeta(k)| <= C sqrt(A), and L |p_zeta(k + 1) - p_zeta(k)| <= C sqrt(A) for all zeta in Z(f) cap T and k in I.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma10_no_circle_zero_nonvacuous",
+      "justification": "Matches the informal claim ledger C20 (Lemma 10): under NormalizedPositive, Doubling, f != 0, NoInteriorZero, 0 < natDegree f, and NoBoundaryZero, proves ForOptimal that there exist C and rho in (0, 1) with |r_n(z)| <= C rho^n for all n and all |z| <= 1."
+    },
+    {
+      "id": "C21",
       "is_main": false,
+      "informal_statement": "Lemma 11 (Gram bound on a block): under a normalized positive weight omega satisfying (1), BMS (28), and sum 1/omega_k = infinity and a nonzero complex polynomial f with no zero in the open unit disk D and a zero on T (f != 0, NoInteriorZero f), there exist L_0 >= 2 and c, C > 0 such that for all L >= L_0, a >= 0, and every circle-zero family u(k) = sum_{zeta in Z(f) cap T} conj(zeta)^k p_zeta(k) (deg p_zeta < m_zeta) in B, on the block I = [a, a + L - 1] with rescaled coefficients p_zeta(a + L x) = sum_{h=0}^{m_zeta - 1} beta_{zeta, h} x^h and mean-square average A = L^(-1) sum_{k in I} |u(k)|^2: A >= c sum_{zeta, h} |beta_{zeta, h}|^2, and when a <= 2L one has |p_zeta(0)| <= C sqrt(A), |p_zeta(k)| <= C sqrt(A), and L |p_zeta(k + 1) - p_zeta(k)| <= C sqrt(A) for all zeta in Z(f) cap T and k in I.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.lemma11_block_gram_bound",
       "lean_statement_sha256": "8e414d26185642af29f2c802ab3e051fd547c5b7820c61dcf6a47725f192d821",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma11_block_gram_bound_nonvacuous"
-    },
-    {
-      "claim_id": "C22",
-      "id": "C22",
-      "informal_statement": "Lemma 12 (Dyadic blocks): for every normalized positive weight omega satisfying (1), BMS (28), and sum 1/omega_k = infinity, every nonzero complex polynomial f with no zero in the open unit disk D and a zero on T (f != 0, NoInteriorZero f), and any L_0 >= 2 admitting a BlockGramBound with constants c, C_1 > 0, there exists C > 0 such that for all N >= L_0 and every circle-zero family u(k) = sum_{zeta in Z(f) cap T} conj(zeta)^k p_zeta(k) (deg p_zeta < m_zeta) restricted to {0, ..., N}, with W_k = 1/omega_k, S_N = sum_{k=0}^N W_k, dyadic partition of [0, N] into blocks I = [a_I, b_I] of length L(I) = b_I + 1 - a_I and weight mass mu(I) = sum_{k in I} W_k: S_N |u(0)|^2 <= C ||u||_W^2, and for every zeta in Z(f) cap T both sum_I mu(I) (sup_{k in I} |p_zeta(k)|) <= C S_N^(1/2) ||u||_W and sum_I mu(I) (L(I) sup_{k in I} |p_zeta(k + 1) - p_zeta(k)|) <= C S_N^(1/2) ||u||_W.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma11_block_gram_bound_nonvacuous",
+      "justification": "Matches the informal claim ledger C21 (Lemma 11): under the subsection's standing hypotheses (NormalizedPositive, AdjacentRatio, Doubling, f != 0, NoInteriorZero, a unit-circle zero, ReciprocalDiverges), proves existence of L0 >= 2, c > 0, and C > 0 satisfying BlockGramBound f L0 c C (both the block quadratic lower bound and the three bounds under a <= 2 L)."
+    },
+    {
+      "id": "C22",
       "is_main": false,
+      "informal_statement": "Lemma 12 (Dyadic blocks): for every normalized positive weight omega satisfying (1), BMS (28), and sum 1/omega_k = infinity, every nonzero complex polynomial f with no zero in the open unit disk D and a zero on T (f != 0, NoInteriorZero f), and any L_0 >= 2 admitting a BlockGramBound with constants c, C_1 > 0, there exists C > 0 such that for all N >= L_0 and every circle-zero family u(k) = sum_{zeta in Z(f) cap T} conj(zeta)^k p_zeta(k) (deg p_zeta < m_zeta) restricted to {0, ..., N}, with W_k = 1/omega_k, S_N = sum_{k=0}^N W_k, dyadic partition of [0, N] into blocks I = [a_I, b_I] of length L(I) = b_I + 1 - a_I and weight mass mu(I) = sum_{k in I} W_k: S_N |u(0)|^2 <= C ||u||_W^2, and for every zeta in Z(f) cap T both sum_I mu(I) (sup_{k in I} |p_zeta(k)|) <= C S_N^(1/2) ||u||_W and sum_I mu(I) (L(I) sup_{k in I} |p_zeta(k + 1) - p_zeta(k)|) <= C S_N^(1/2) ||u||_W.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.lemma12_dyadic_blocks",
       "lean_statement_sha256": "1b702fa222bdf60b39a23b1055d6f7cdae7d6cf66924723716789b2d2f406a73",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma12_dyadic_blocks_nonvacuous"
-    },
-    {
-      "claim_id": "C23",
-      "id": "C23",
-      "informal_statement": "Lemma 13 (Exterior zeros): for every normalized positive weight omega satisfying (1), BMS (28), and sum 1/omega_k = infinity and every nonzero complex polynomial f with no zero in the open unit disk D and a zero on T (f != 0, NoInteriorZero f), with W_k = 1/omega_k, S_N = sum_{k=0}^N W_k, and exteriorRho = sup_{|lambda| > 1, f(lambda) = 0} |lambda|^(-1): exteriorRho < 1 whenever f has an exterior zero, and there exist c, C > 0 and N_0 in N such that for all N >= N_0, every coefficient family gamma = (gamma_{lambda, h})_{|lambda| > 1, 0 <= h < m_lambda} with ||gamma|| = (sum_{lambda, h} |gamma_{lambda, h}|^2)^(1/2) and exterior part e(k) = sum_{|lambda| > 1} sum_{h=0}^{m_lambda - 1} gamma_{lambda, h} (N - k)^h conj(lambda)^(-(N - k)) on 0 <= k <= N (equivalently e(N - t) = sum_{lambda, h} gamma_{lambda, h} t^h conj(lambda)^(-t)), and every circle-zero family u on {0, ..., N}: c W_N^(1/2) ||gamma|| <= ||e||_W <= C W_N^(1/2) ||gamma||, sum_{k=0}^N W_k |e(k)| <= C W_N ||gamma||, |<u, e>_W| <= C N^(-1/2) ||u||_W ||e||_W, ||u||_W <= 2 ||u + e||_W, ||e||_W <= 2 ||u + e||_W, and |a(0)| <= C S_N^(-1/2) ||a||_W for all a in E.",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma12_dyadic_blocks_nonvacuous",
+      "justification": "Matches the informal claim ledger C22 (Lemma 12): under the subsection's standing hypotheses and any L0 >= 2 admitting BlockGramBound f L0 c C1 with c, C1 > 0, proves existence of C > 0 independent of N >= L0 and pj such that S_N |u(0)|^2 <= C ||u||_W^2 and the dyadic-block sums over dyadicBlocks L0 N for both blockSupAbs and blockLength * blockSupDiff are at most C S_N^(1/2) ||u||_W."
+    },
+    {
+      "id": "C23",
       "is_main": false,
+      "informal_statement": "Lemma 13 (Exterior zeros): for every normalized positive weight omega satisfying (1), BMS (28), and sum 1/omega_k = infinity and every nonzero complex polynomial f with no zero in the open unit disk D and a zero on T (f != 0, NoInteriorZero f), with W_k = 1/omega_k, S_N = sum_{k=0}^N W_k, and exteriorRho = sup_{|lambda| > 1, f(lambda) = 0} |lambda|^(-1): exteriorRho < 1 whenever f has an exterior zero, and there exist c, C > 0 and N_0 in N such that for all N >= N_0, every coefficient family gamma = (gamma_{lambda, h})_{|lambda| > 1, 0 <= h < m_lambda} with ||gamma|| = (sum_{lambda, h} |gamma_{lambda, h}|^2)^(1/2) and exterior part e(k) = sum_{|lambda| > 1} sum_{h=0}^{m_lambda - 1} gamma_{lambda, h} (N - k)^h conj(lambda)^(-(N - k)) on 0 <= k <= N (equivalently e(N - t) = sum_{lambda, h} gamma_{lambda, h} t^h conj(lambda)^(-t)), and every circle-zero family u on {0, ..., N}: c W_N^(1/2) ||gamma|| <= ||e||_W <= C W_N^(1/2) ||gamma||, sum_{k=0}^N W_k |e(k)| <= C W_N ||gamma||, |<u, e>_W| <= C N^(-1/2) ||u||_W ||e||_W, ||u||_W <= 2 ||u + e||_W, ||e||_W <= 2 ||u + e||_W, and |a(0)| <= C S_N^(-1/2) ||a||_W for all a in E.",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.lemma13_exterior_zeros",
       "lean_statement_sha256": "e7448d715a5e17d7b8743649984f33ff74a7c90d8613dd8cbef01c39364221ad",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma13_exterior_zeros_nonvacuous"
-    },
-    {
-      "claim_id": "C24",
-      "id": "C24",
-      "informal_statement": "Lemma 14 (Convergence away from the circle zeros): for every normalized positive weight omega satisfying (1), BMS (28), and sum 1/omega_k = infinity and every nonzero complex polynomial f with no zero in the open unit disk D and a zero on T (f != 0, NoInteriorZero f), sup_K |r_n| -> 0 for every nonempty compact K in the closed unit disk off Z(f).",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma13_exterior_zeros_nonvacuous",
+      "justification": "Matches the informal claim ledger C23 (Lemma 13): under the subsection's standing hypotheses, proves exteriorRho f < 1 when exteriorZeros f is nonempty, and existence of c > 0, C > 0, and N0 such that for all N >= N0, exterior coordinates gamma, circle families pj, and a in gramSpace f N, all three numbered bounds hold."
+    },
+    {
+      "id": "C24",
       "is_main": false,
+      "informal_statement": "Lemma 14 (Convergence away from the circle zeros): for every normalized positive weight omega satisfying (1), BMS (28), and sum 1/omega_k = infinity and every nonzero complex polynomial f with no zero in the open unit disk D and a zero on T (f != 0, NoInteriorZero f), sup_K |r_n| -> 0 for every nonempty compact K in the closed unit disk off Z(f).",
       "lean_theorem": "OptimalApproximantsOq6MultipleZeros.lemma14_convergence_off_circle_zeros",
       "lean_statement_sha256": "e0c4bbdafeeae57a50c2e2e938d5a6f97c060843d89df41b3e8f3f9e6f749b9b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
       "witness_coverage": "required",
-      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma14_convergence_off_circle_zeros_nonvacuous"
+      "nonvacuous_witness": "OptimalApproximantsOq6MultipleZeros.lemma14_convergence_off_circle_zeros_nonvacuous",
+      "justification": "Matches the informal claim ledger C24 (Lemma 14): under the subsection's standing hypotheses, proves ForOptimal of uniform convergence of r_n to 0 on every nonempty compact subset K of the closed unit disk avoiding the zeros of f."
     },
     {
-      "claim_id": "C25",
       "id": "C25",
-      "informal_statement": "The weight satisfies Definition 1.2 and f is cyclic, so\n‖rₙ‖ω → 0. [Theorem context: For f(z) = (1 - z)^3, omega_k = exp(-k^(2/5)), and N = n + 3: omega satisfies NormalizedPositive, Antitone, SqrtWindow, and ReciprocalDiverges, f is cyclic, (-1)^N r_n(-1)/((2/125) N^(1/5)) -> 1 (equivalently (-1)^N r_n(-1)/N^(1/5) -> 2/125), and the Wiener norms of r_n diverge.]",
-      "fidelity": "different",
-      "counts_as_lean": false,
       "is_main": false,
-      "lean_theorem": "OptimalApproximantsOq6MultipleZeros.cyclic_cubic_counterexample",
-      "lean_statement_sha256": "8d807519db50e4bab430060a1c0e7c73f61566c8aa6e3fd8a566f507f12a6231",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null,
-      "outside_lean_class": "external_literature_not_in_mathlib",
-      "outside_lean_barrier": "Part 1 cites Acuaviva-Seco Definition 1.2 (arXiv:2110.06788v1) by name without printing its clauses. While OptimalApproximantsOq6MultipleZeros.cyclic_cubic_counterexample proves NormalizedPositive, Antitone, SqrtWindow (with floor Nat.sqrt n only), ReciprocalDiverges, and Cyclic for cubicWeight and cubic (and cubic_residual_consequences proves ||r_n||_omega -> 0), identifying those clauses and any non-floor roundings of n - sqrt(n) with Definition 1.2 of Acuaviva-Seco is an external-literature identification outside Lean/Mathlib."
-    },
-    {
-      "claim_id": "C26",
-      "id": "C26",
-      "informal_statement": "By our computation, Søvik's lemma implies unbounded $1-q_nf$ on $\\mathbb{T}$ for $(1-z)^2$ and his block weight, along a subsequence.",
+      "informal_statement": "The weight satisfies Definition 1.2 and f is cyclic, so\n‖rₙ‖ω → 0.",
+      "lean_theorem": null,
       "fidelity": "unformalized",
       "counts_as_lean": false,
-      "is_main": false,
-      "lean_theorem": null,
-      "lean_statement_sha256": null,
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null,
       "outside_lean_class": "external_literature_not_in_mathlib",
-      "outside_lean_barrier": "This deduction applies Lemma 3 and block weight (2) from Sovik's external preprint (sovik2026) to derive subsequence unboundedness of |r_n| on T \\ {1} for (1 - z)^2; neither Sovik's weight (2) nor Lemma 3 is formalized in Mathlib or OptimalApproximantsOq6MultipleZeros.Spec."
+      "outside_lean_barrier": "Identifying the four explicit weight properties of cubicWeight (proved with the floor window n - Nat.sqrt n in cyclic_cubic_counterexample) with Definition 1.2 of Acuaviva and Seco (arXiv:2110.06788v1) and interpreting Wiener-norm divergence and non-convergence at -1 as refuting their p. 23 expectation is an external-literature identification not formalized in Mathlib; arbitrary roundings of n - sqrt(n) beyond Nat.sqrt are likewise treated in the written text only.",
+      "justification": "The underlying mathematical properties for cubicWeight and cubic (NormalizedPositive, Antitone, SqrtWindow with Nat.sqrt, ReciprocalDiverges, Cyclic, HardyCyclic equivalence, Wiener-norm divergence, and weighted-norm convergence to 0) are proved in Lean by C2, C6, and Sanity.cubic_cyclic_iff_hardyCyclic, while the named identification with Acuaviva-Seco Definition 1.2 and their p. 23 expectation remains outside Lean."
+    },
+    {
+      "id": "C26",
+      "is_main": false,
+      "informal_statement": "By our computation, Søvik's lemma implies unbounded $1-q_nf$ on $\\mathbb{T}$ for $(1-z)^2$ and his block weight, along a subsequence.",
+      "lean_theorem": null,
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "This claim specializes Lemma 3 of Sovik's preprint (not formalized in Mathlib) to s = 0 for (1 - z)^2 and his separate block weight (2); it is an external-literature comparison independent of C1-C24 and supplies no hypothesis to any Lean proof.",
+      "justification": "Explicitly outside the Lean formalization in the informal claim ledger; records an independent consequence of Sovik's Lemma 3 for a different weight class and is not used by any theorem in C1-C24."
     }
   ],
-  "external_hypotheses": [],
-  "open_problems": [],
   "footgun_signoffs": [
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.AdjacentRatio",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real division omega k / omega (k + 1) is guarded in every theorem invoking AdjacentRatio by NormalizedPositive omega, which guarantees omega (k + 1) > 0 for every k : Nat; moreover, convergence of the quotient to 1 along Filter.atTop independently forces omega (k + 1) != 0 eventually, so the x / 0 = 0 branch never affects the limit."
+      "justification": "Real division/reciprocal in OptimalApproximantsOq6MultipleZeros.AdjacentRatio divides only by strictly positive weight values omega k > 0 or positive partial sums S_N > 0 under NormalizedPositive / IsWeight."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.BlockGramBound",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real division 1 / (L : Real) occurs under L0 <= L; every theorem invoking BlockGramBound (lemma11_block_gram_bound, lemma12_dyadic_blocks) explicitly enforces 2 <= L0, so (L : Real) >= 2 > 0 and division by zero never occurs."
+      "justification": "Real division/reciprocal by block length L in OptimalApproximantsOq6MultipleZeros.BlockGramBound is used with L >= L0 >= 2 > 0, so the denominator is strictly positive."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.BlockGramBound",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "No natural-number subtraction occurs in BlockGramBound: the subtraction (pj zeta).eval ((k + 1 : Nat) : Complex) - (pj zeta).eval (k : Complex) is ring subtraction in Complex after casting k + 1 and k to Complex."
+      "justification": "Static-scanner match on subtraction in Real, Complex, or Polynomial Complex (not Nat) in OptimalApproximantsOq6MultipleZeros.BlockGramBound; no natural-number truncation occurs."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.CubicAsymptotic",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "The real divisions 2 / 125 and 1 / 5 have nonzero constant denominators 125 and 5; the outer complex division divides by the real cast of (2 / 125) * (n + 3)^(1/5), where n + 3 >= 3 > 0 for every n : Nat, so the denominator is strictly positive and nonzero in Complex for all n."
+      "justification": "Real exponents 2/5, 1/5 and complex division by N^(1/5) (or (2/125) N^(1/5)) in OptimalApproximantsOq6MultipleZeros.CubicAsymptotic have N = n + 3 >= 3 > 0, so every denominator is strictly positive."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.IsOptimal",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "Polynomial.natDegree satisfies (0 : Poly).natDegree = 0 <= n for all n : Nat, and coincides with the mathematical degree for every nonzero polynomial. Hence p.natDegree <= n characterizes the exact subspace P_n of polynomials of degree at most n including 0, matching the mathematical definition of optimality."
+      "justification": "Polynomial.natDegree 0 = 0 <= n matches the admissibility of the zero polynomial at every degree bound n >= 0 in OptimalApproximantsOq6MultipleZeros.IsOptimal."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.ReciprocalDiverges",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real inversion (omega k)^(-1) is evaluated only under NormalizedPositive omega (either assumed as a hypothesis or proved for cubicWeight), which guarantees omega k > 0 for all k : Nat, so 0^(-1) = 0 is never triggered."
+      "justification": "Real division/reciprocal in OptimalApproximantsOq6MultipleZeros.ReciprocalDiverges divides only by strictly positive weight values omega k > 0 or positive partial sums S_N > 0 under NormalizedPositive / IsWeight."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.SqrtWindow",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real division omega n / omega (n - Nat.sqrt n) is invoked only in cyclic_cubic_counterexample on cubicWeight, where cubicWeight k = exp(-k^(2/5)) > 0 for all k : Nat, so the denominator is strictly positive for every n."
+      "justification": "Real division/reciprocal in OptimalApproximantsOq6MultipleZeros.SqrtWindow divides only by strictly positive weight values omega k > 0 or positive partial sums S_N > 0 under NormalizedPositive / IsWeight."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.SqrtWindow",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "Nat.sqrt n returns the exact integer floor sqrt(n) on Nat (unique s with s^2 <= n < (s + 1)^2), matching the integer-index ratio omega_n / omega_(n - floor(sqrt(n))) -> 1; no non-standard junk value exists on Nat."
+      "justification": "Nat.sqrt n implements the floor rounding floor(sqrt(n)) explicitly documented in the informal claim ledger for C2."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.SqrtWindow",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "For every n : Nat, Nat.sqrt n <= n holds identically (0 <= 0 for n = 0, and (Nat.sqrt n)^2 <= n implies Nat.sqrt n <= n for n >= 1), so n - Nat.sqrt n in Nat never underflows."
+      "justification": "Natural subtraction n - Nat.sqrt n is exact for every n : Nat because Nat.sqrt n <= n."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.alternating",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "The divisions by constants 2, 3, and 4 are nonzero; the division by 4 * scaleL alpha N occurs under hypotheses 0 < alpha < 1 and 20 <= N, where scaleL alpha N = N^(1 - alpha) / alpha > 0, so no division by zero occurs."
+      "justification": "Real divisions and reciprocals in OptimalApproximantsOq6MultipleZeros.alternating use nonzero literal constants, strictly positive alpha in (0, 1), positive factorials 2*(m-1)!, strictly positive stretchedWeight values, or scales L, U > 0 under N >= 1 (or eventually as N -> infinity)."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.alternating",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "No natural-number subtraction occurs in alternating: both scaleU alpha N / 2 - 1 and topAlternating alpha N l - (if l = 0 then 1 / 2 else 0) are field subtractions in Real."
+      "justification": "Static-scanner match on subtraction in Real, Complex, or Polynomial Complex (not Nat) in OptimalApproximantsOq6MultipleZeros.alternating; no natural-number truncation occurs."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.blockLength",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "Natural subtraction I.2 + 1 - I.1 is invoked only in lemma12_dyadic_blocks on pairs I produced by dyadicBlocks L0 N with 2 <= L0 <= N. By induction on dyadicBlocksAux, every emitted block (lo, hi) satisfies lo <= hi (either (M / 2 + 1, M) with M >= 4 or (0, M)), so I.1 <= I.2 + 1 always holds, subtraction never underflows, and I.2 + 1 - I.1 equals the exact cardinality of Finset.Icc I.1 I.2."
+      "justification": "Natural subtraction I.2 + 1 - I.1 is evaluated on blocks of dyadicBlocks L0 N where I.1 <= I.2 (Lemma12Proof.good_blocks), so no underflow occurs."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.blockRms",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real inversion (L : Real)^(-1) is invoked only through BlockGramBound under 2 <= L0 <= L, where (L : Real) >= 2 > 0, so 0^(-1) = 0 is never reached."
+      "justification": "Real division/reciprocal by block length L in OptimalApproximantsOq6MultipleZeros.blockRms is used with L >= L0 >= 2 > 0, so the denominator is strictly positive."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.blockRms",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "The radicand of Real.sqrt in blockRms is (L : Real)^(-1) * sum_{k in Ico a (a + L)} ||u k||^2, which is a product of nonnegative reals (L : Real)^(-1) >= 0 and a sum of squares >= 0; thus Real.sqrt never receives a negative input."
+      "justification": "Real.sqrt in OptimalApproximantsOq6MultipleZeros.blockRms is applied only to sums of nonnegative squares weighted by positive weights or reciprocals (or nonnegative energy), so the argument is always nonnegative."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.blockSupAbs",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "Finset.sup over Finset.Icc I.1 I.2 in NNReal is invoked only in lemma12_dyadic_blocks on blocks I from dyadicBlocks L0 N with 2 <= L0 <= N. Every such block satisfies I.1 <= I.2, so Finset.Icc I.1 I.2 is nonempty and Finset.sup returns the exact maximum rather than the empty-set bottom 0."
+      "justification": "Finset.sup on NNReal in OptimalApproximantsOq6MultipleZeros.blockSupAbs is evaluated over nonempty finite blocks Finset.Icc I.1 I.2 (I.1 <= I.2), where it equals the exact finite maximum."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.blockSupDiff",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "Finset.sup over Finset.Icc I.1 I.2 in NNReal is invoked only in lemma12_dyadic_blocks on blocks I from dyadicBlocks L0 N with 2 <= L0 <= N. Every such block satisfies I.1 <= I.2, so Finset.Icc I.1 I.2 is nonempty and Finset.sup returns the exact maximum difference rather than the empty-set bottom 0."
+      "justification": "Finset.sup on NNReal in OptimalApproximantsOq6MultipleZeros.blockSupDiff is evaluated over nonempty finite blocks Finset.Icc I.1 I.2 (I.1 <= I.2), where it equals the exact finite maximum."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.blockSupDiff",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "No natural-number subtraction occurs in blockSupDiff: the subtraction p.eval ((k + 1 : Nat) : Complex) - p.eval (k : Complex) is complex subtraction in Complex."
+      "justification": "Static-scanner match on subtraction in Real, Complex, or Polynomial Complex (not Nat) in OptimalApproximantsOq6MultipleZeros.blockSupDiff; no natural-number truncation occurs."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.cubicWeight",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real division 2 / 5 has nonzero constant denominator 5."
+      "justification": "Real divisions in OptimalApproximantsOq6MultipleZeros.cubicWeight are literal nonzero rational constants (2/5, 1/5, 2/125, 6/125) or ratios of strictly positive exponentials cubicWeight k > 0."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.cubic_residual_consequences",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "The argument of Real.sqrt is energy cubicWeight (residual cubic (q n)), a finite sum of terms cubicWeight k * ||coeff||^2; since cubicWeight k = exp(-k^(2/5)) > 0 for all k : Nat, the radicand is always nonnegative and Real.sqrt never enters its negative-input branch."
+      "justification": "Real.sqrt in OptimalApproximantsOq6MultipleZeros.cubic_residual_consequences is applied only to sums of nonnegative squares weighted by positive weights or reciprocals (or nonnegative energy), so the argument is always nonnegative."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.cubic_two_term",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "All divisions (2 / 125, 1 / 5, 6 / 125, 2 / 5) are real divisions by positive constants 125 and 5."
+      "justification": "Real divisions in OptimalApproximantsOq6MultipleZeros.cubic_two_term are literal nonzero rational constants (2/5, 1/5, 2/125, 6/125) or ratios of strictly positive exponentials cubicWeight k > 0."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.cubic_two_term",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "No natural-number subtraction occurs in cubic_two_term: the binary subtraction is in Complex and the exponents -(1 / 5) and -(2 / 5) are unary negations in Real."
+      "justification": "Static-scanner match on subtraction in Real, Complex, or Polynomial Complex (not Nat) in OptimalApproximantsOq6MultipleZeros.cubic_two_term; no natural-number truncation occurs."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.cubic_weight_fails_doubling",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real division 2 / 5 has nonzero constant denominator 5, and cubicWeight j / cubicWeight (2 * j) divides by cubicWeight (2 * j) = exp(-(2 * j)^(2/5)) > 0, which is strictly positive for all j : Nat."
+      "justification": "Real divisions in OptimalApproximantsOq6MultipleZeros.cubic_weight_fails_doubling are literal nonzero rational constants (2/5, 1/5, 2/125, 6/125) or ratios of strictly positive exponentials cubicWeight k > 0."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.cubic_weight_fails_doubling",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "No natural-number subtraction occurs in cubic_weight_fails_doubling: (2 : Real)^(2/5) - 1 is real subtraction in Real."
+      "justification": "Static-scanner match on subtraction in Real, Complex, or Polynomial Complex (not Nat) in OptimalApproximantsOq6MultipleZeros.cubic_weight_fails_doubling; no natural-number truncation occurs."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.dyadicBlocksAux",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Natural-number division M / 2 has nonzero divisor 2 and yields exact Euclidean floor division floor(M / 2), matching the dyadic block construction [floor(M / 2) + 1, M] and M <- floor(M / 2)."
+      "justification": "Natural division M / 2 in OptimalApproximantsOq6MultipleZeros.dyadicBlocksAux is exact floor division floor(M / 2), matching the paper's dyadic-block algorithm."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.endpointLead",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real division by 2 * ((m - 1).factorial : Real) always has denominator at least 2 > 0 because k! >= 1 for every k : Nat."
+      "justification": "Real divisions and reciprocals in OptimalApproximantsOq6MultipleZeros.endpointLead use nonzero literal constants, strictly positive alpha in (0, 1), positive factorials 2*(m-1)!, strictly positive stretchedWeight values, or scales L, U > 0 under N >= 1 (or eventually as N -> infinity)."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.endpointLead",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "Natural subtraction m - 1 in (-1)^(m - 1) and (m - 1).factorial is guarded by hm : 1 <= m in endpoint_two_term, the sole theorem invoking endpointLead, so m - 1 never underflows. The exponent (m : Real) * alpha - 1 subtracts in Real."
+      "justification": "Natural subtraction m - 1 in OptimalApproximantsOq6MultipleZeros.endpointLead is guarded by hypothesis 1 <= m in every theorem that invokes it, so no underflow occurs."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.endpointSecond",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real division by constant 2 != 0 cannot divide by zero."
+      "justification": "Real divisions and reciprocals in OptimalApproximantsOq6MultipleZeros.endpointSecond use nonzero literal constants, strictly positive alpha in (0, 1), positive factorials 2*(m-1)!, strictly positive stretchedWeight values, or scales L, U > 0 under N >= 1 (or eventually as N -> infinity)."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.endpointSecond",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "No natural-number subtraction occurs in endpointSecond: m is cast to Real before every subtraction, so 1 - alpha, 3 * (m : Real) - 1, (m : Real) - 1, and the outer difference are all exact subtractions in Real."
+      "justification": "Static-scanner match on subtraction in Real, Complex, or Polynomial Complex (not Nat) in OptimalApproximantsOq6MultipleZeros.endpointSecond; no natural-number truncation occurs."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.endpoint_two_term",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Under hypotheses hm : 1 <= m, halpha : 0 < alpha, and halpha' : alpha < 1, every n : Nat gives N = n + m >= 1, so scaleU alpha N = alpha * N^alpha > 0 and scaleL alpha N = N^(1 - alpha) / alpha > 0. Thus division by scaleU alpha N and inversions of scaleU alpha N ^ 2 and scaleL alpha N never divide by zero."
+      "justification": "Real divisions and reciprocals in OptimalApproximantsOq6MultipleZeros.endpoint_two_term use nonzero literal constants, strictly positive alpha in (0, 1), positive factorials 2*(m-1)!, strictly positive stretchedWeight values, or scales L, U > 0 under N >= 1 (or eventually as N -> infinity)."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.endpoint_two_term",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "No natural-number subtraction occurs in endpoint_two_term: the top-level difference is subtraction in Complex."
+      "justification": "Static-scanner match on subtraction in Real, Complex, or Polynomial Complex (not Nat) in OptimalApproximantsOq6MultipleZeros.endpoint_two_term; no natural-number truncation occurs."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.expMoment",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real inversion (scaleL alpha N)^(-1) is invoked in moments under 0 < alpha < 1 and 1 <= N, where scaleL alpha N = N^(1 - alpha) / alpha > 0, so 0^(-1) = 0 is never reached."
+      "justification": "Real divisions and reciprocals in OptimalApproximantsOq6MultipleZeros.expMoment use nonzero literal constants, strictly positive alpha in (0, 1), positive factorials 2*(m-1)!, strictly positive stretchedWeight values, or scales L, U > 0 under N >= 1 (or eventually as N -> infinity)."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.expMoment",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "In moments, expMoment alpha N q is evaluated under 0 < alpha < 1 and 1 <= N, where scaleL alpha N > 0. Consequently topNode alpha N j = j / L grows linearly with positive slope 1 / L, so the positive summand exp(-j / L) * (j / L)^q decays exponentially in j and is strictly summable; tsum therefore returns the exact infinite sum rather than the non-summable junk value 0."
+      "justification": "Infinite sum tsum in OptimalApproximantsOq6MultipleZeros.expMoment is certified summable for all 0 < alpha < 1, N >= 1, and q : Nat by ThmBProof.summable_expMoment / summable_expTail, so the non-summable default 0 never triggers."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.expTail",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Division by constant 2 != 0 is exact, and (scaleL alpha N)^(-1) is invoked in moments along Filter.atTop under 0 < alpha < 1, where scaleL alpha N > 0 for all N >= 1 (hence eventually), preventing 0^(-1) = 0."
+      "justification": "Real divisions and reciprocals in OptimalApproximantsOq6MultipleZeros.expTail use nonzero literal constants, strictly positive alpha in (0, 1), positive factorials 2*(m-1)!, strictly positive stretchedWeight values, or scales L, U > 0 under N >= 1 (or eventually as N -> infinity)."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.expTail",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "In moments, expTail alpha N q is evaluated along Filter.atTop under 0 < alpha < 1. For every N >= 1 (hence eventually), scaleL alpha N > 0 and the nonnegative tail summands are dominated termwise by the summable series exp(-j / L) * (j / L)^q, so the tail series is summable and tsum returns its exact value rather than the non-summable fallback 0."
+      "justification": "Infinite sum tsum in OptimalApproximantsOq6MultipleZeros.expTail is certified summable for all 0 < alpha < 1, N >= 1, and q : Nat by ThmBProof.summable_expMoment / summable_expTail, so the non-summable default 0 never triggers."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.exteriorMaxMult",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "exteriorMaxMult is not referenced by any of the 24 compared theorem statements in the frozen specification (source-only), Challenge.lean, or comparator.json; analytically, Finset.sup returns the maximum multiplicity over exteriorZeros f when nonempty and 0 when empty, with zero impact on any compared theorem."
+      "justification": "Finset.sup on Nat in OptimalApproximantsOq6MultipleZeros.exteriorMaxMult is an auxiliary definition not referenced in any of the 24 theorem statements; on nonempty exteriorZeros it equals the maximum multiplicity."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.exteriorPart",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Complex inversion (starRingEnd Complex z)^(-1) is summed strictly over z in exteriorZeros f, every member of which satisfies 1 < ||z||, so ||conj z|| = ||z|| > 1 > 0 and 0^(-1) = 0 in Complex is never reached."
+      "justification": "Complex reciprocal (starRingEnd Complex z)^-1 in OptimalApproximantsOq6MultipleZeros.exteriorPart is summed only over z in exteriorZeros f where 1 < ||z||, so z != 0."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.exteriorPart",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "Natural subtraction N - k.val is guarded by the Fin (N + 1) type invariant k.val < N + 1 (i.e., k.val <= N), so N - k.val is exact and never underflows."
+      "justification": "Natural subtraction N - k.val in OptimalApproximantsOq6MultipleZeros.exteriorPart has k : Fin (N + 1), guaranteeing k.val <= N with no underflow."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.exteriorRho",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "NNReal inversion ||z||_+^(-1) is evaluated strictly over z in exteriorZeros f, where 1 < ||z|| implies ||z||_+ > 1 > 0, so 0^(-1) = 0 is never reached."
+      "justification": "Reciprocal ||z||^-1 in OptimalApproximantsOq6MultipleZeros.exteriorRho is taken over z in exteriorZeros f where 1 < ||z||, so ||z|| != 0."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.exteriorRho",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "Finset.sup in NNReal returns bottom 0 on an empty finset, but in lemma13_exterior_zeros (the sole theorem invoking exteriorRho) the claim is explicitly guarded by (exteriorZeros f).Nonempty -> exteriorRho f < 1, so exteriorRho f is asserted only when exteriorZeros f is nonempty and Finset.sup equals the true maximum max_{|z|>1} |z|^(-1)."
+      "justification": "Finset.sup on NNReal in OptimalApproximantsOq6MultipleZeros.exteriorRho is guarded by (exteriorZeros f).Nonempty -> exteriorRho f < 1 in lemma13_exterior_zeros, avoiding the empty-set default 0."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.gammaNorm",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "The radicand of Real.sqrt in gammaNorm is a finite sum of squared complex moduli ||gamma z h||^2 >= 0, so it is unconditionally nonnegative and Real.sqrt never triggers its negative-input fallback."
+      "justification": "Real.sqrt in OptimalApproximantsOq6MultipleZeros.gammaNorm is applied only to sums of nonnegative squares weighted by positive weights or reciprocals (or nonnegative energy), so the argument is always nonnegative."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.gramNorm",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "Every theorem invoking gramNorm (lemma7_gram_representation via evalSqSet, lemma12_dyadic_blocks, lemma13_exterior_zeros) assumes NormalizedPositive omega, ensuring recipWeight omega k.val = (omega k.val)^(-1) > 0 for every k. Thus the weighted sum of squared moduli is always nonnegative and Real.sqrt never sees a negative argument."
+      "justification": "Real.sqrt in OptimalApproximantsOq6MultipleZeros.gramNorm is applied only to sums of nonnegative squares weighted by positive weights or reciprocals (or nonnegative energy), so the argument is always nonnegative."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.laguerre_entries",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real divisions by (s.factorial : Real) and ((s - 1).factorial : Real) have denominators >= 1 > 0. Matrix inversion (factorialHankel s 0)^(-1) acts on the (s + 1) x (s + 1) Hankel moment matrix G_{il} = (i + l)! = int_0^infty x^(i + l) exp(-x) dx, which is strictly positive definite (Gram matrix of linearly independent monomials 1, x, ..., x^s in L^2((0, infty), e^(-x) dx), with determinant prod_{k=0}^s (k!)^2 > 0); hence det G is a unit in Real and Matrix.inv is the genuine matrix inverse rather than the singular 0 fallback."
+      "justification": "Matrix inverse of factorialHankel s 0 (and literal rational fractions) in OptimalApproximantsOq6MultipleZeros.laguerre_entries: nonsingularity is proved by ThmBProof.factorialHankel_isUnit_det and confirmed by the nonzero entry (-1)^s / s!, excluding the singular fallback 0."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.laguerre_entries",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "For every natural exponent k = i.val + l.val + c, the continuous nonnegative function x |-> x^k * exp(-x) is Lebesgue integrable on Set.Ioi (0 : Real) with exact Gamma integral k!, so MeasureTheory.integral never returns the non-integrable junk value 0."
+      "justification": "Bochner integral in OptimalApproximantsOq6MultipleZeros.laguerre_entries is over x^(i + l + c) * exp(-x) on (0, infinity), which is proved integrable (CA02Proof.integrableOn_exp_mul_pow) and equals (i + l + c)! >= 1 > 0."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.laguerre_entries",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "Natural subtraction s - 1 in clause 3 is guarded by the explicit hypothesis i.val + 1 = s for i : Fin (s + 1), which forces 1 <= s; thus s - 1 never underflows when clause 3 applies (and at s = 0 the hypothesis is vacuously false, matching s >= 1)."
+      "justification": "Natural subtraction s - 1 is guarded by the quantifier hypothesis i.val + 1 = s, which forces 1 <= s and makes s - 1 exact."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.laguerre_two",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real divisions 1 / 2 and 1 / 4 have positive constant denominators 2 and 4; matrix inversion (factorialHankel 2 0)^(-1) acts on the positive-definite 3 x 3 Hankel matrix [[1, 1, 2], [1, 2, 6], [2, 6, 24]] of determinant 4 != 0, so Matrix.inv is the genuine inverse."
+      "justification": "Matrix inverse of factorialHankel s 0 (and literal rational fractions) in OptimalApproximantsOq6MultipleZeros.laguerre_two: nonsingularity is proved by ThmBProof.factorialHankel_isUnit_det and confirmed by the nonzero entry (-1)^s / s!, excluding the singular fallback 0."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.lemma10_no_circle_zero",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "Polynomial.natDegree appears in hnc : 0 < f.natDegree alongside hf : f != 0. Since natDegree 0 = 0 and natDegree (C c) = 0, the condition 0 < f.natDegree holds if and only if f is a nonconstant polynomial, matching the mathematical hypothesis without junk-value ambiguity."
+      "justification": "Polynomial.natDegree in OptimalApproximantsOq6MultipleZeros.lemma10_no_circle_zero is applied to a polynomial f explicitly assumed nonzero (f != 0, or 0 < f.natDegree), where natDegree agrees with mathematical degree."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.lemma12_dyadic_blocks",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real division 1 / 2 has nonzero constant denominator 2 (and the base partialSum omega N >= (omega 0)^(-1) = 1 > 0 under NormalizedPositive omega)."
+      "justification": "Real division/reciprocal in OptimalApproximantsOq6MultipleZeros.lemma12_dyadic_blocks is either the literal exponent 1/2 (or -1/2) or 1 / sqrt(N) / 1 / sqrt(S_N) under N >= N0 and positive partial sums S_N > 0."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.lemma13_exterior_zeros",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real divisions 1 / 2 and -(1 / 2) have nonzero constant denominator 2. Under NormalizedPositive omega, recipWeight omega N > 0 and partialSum omega N >= 1 > 0 for all N; in (N : Real)^(-(1/2)), any existential witness N_0 yields the bound for all N >= max N_0 1 (and if N_0 = 0, (0 : Real)^(-(1/2)) = 0 only strengthens the N = 0 inequality rather than weakening it)."
+      "justification": "Real division/reciprocal in OptimalApproximantsOq6MultipleZeros.lemma13_exterior_zeros is either the literal exponent 1/2 (or -1/2) or 1 / sqrt(N) / 1 / sqrt(S_N) under N >= N0 and positive partial sums S_N > 0."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.lemma7_gram_representation",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "Polynomial.natDegree f is guarded by hf : f != 0, so f.natDegree equals the exact degree deg f of f rather than the zero-polynomial convention natDegree 0 = 0."
+      "justification": "Polynomial.natDegree in OptimalApproximantsOq6MultipleZeros.lemma7_gram_representation is applied to a polynomial f explicitly assumed nonzero (f != 0, or 0 < f.natDegree), where natDegree agrees with mathematical degree."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.lemma8_necessity",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Under homega : NormalizedPositive omega, omega k > 0 for all k : Nat and partialSum omega (n + f.natDegree) >= (omega 0)^(-1) = 1 > 0 for all n : Nat; therefore neither 1 / partialSum omega (n + f.natDegree) nor (omega k)^(-1) ever divides or inverts zero."
+      "justification": "Real division/reciprocal in OptimalApproximantsOq6MultipleZeros.lemma8_necessity divides only by strictly positive weight values omega k > 0 or positive partial sums S_N > 0 under NormalizedPositive / IsWeight."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.lemma8_necessity",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "Polynomial.natDegree f is guarded by hf : f != 0, so f.natDegree equals the exact mathematical degree deg f."
+      "justification": "Polynomial.natDegree in OptimalApproximantsOq6MultipleZeros.lemma8_necessity is applied to a polynomial f explicitly assumed nonzero (f != 0, or 0 < f.natDegree), where natDegree agrees with mathematical degree."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.lemma9_polynomial_growth",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Natural divisions k / 2 and N / 2 have nonzero divisor 2 and yield exact floor division floor(k / 2) and floor(N / 2). Under DoublingConst omega C, 1 <= C implies C > 0 and C^2 > 0, guarding C^(-1) and (C^2)^(-1). Under NormalizedPositive omega, recipWeight omega k > 0 and recipWeight omega N > 0, guarding both real quotients recipWeight omega k / recipWeight omega N and recipWeight omega N / recipWeight omega k."
+      "justification": "Natural division k / 2 and N / 2 in OptimalApproximantsOq6MultipleZeros.lemma9_polynomial_growth is exact floor division; real divisions and reciprocals use C >= 1 and strictly positive weights omega k > 0."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.lemma9_polynomial_growth",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "Real.logb 2 C has base 2 > 1 and argument C >= 1 > 0 (from DoublingConst omega C), so Real.logb 2 C = Real.log C / Real.log 2 >= 0 is exact and never hits the nonpositive-argument junk branch."
+      "justification": "Real.logb 2 C in OptimalApproximantsOq6MultipleZeros.lemma9_polynomial_growth is guarded by DoublingConst / BMSWith ensuring C >= 1 and base 2 > 1, so logb is exact and nonnegative."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.moments",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Under 0 < alpha < 1, for every N >= 1 (explicit in clause 1 and eventually along Filter.atTop in clauses 2 and 3), scaleL alpha N = N^(1 - alpha) / alpha > 0 and scaleU alpha N = alpha * N^alpha > 0, so every real division and inversion has a strictly positive denominator on the theorem domain."
+      "justification": "Real divisions and reciprocals in OptimalApproximantsOq6MultipleZeros.moments use nonzero literal constants, strictly positive alpha in (0, 1), positive factorials 2*(m-1)!, strictly positive stretchedWeight values, or scales L, U > 0 under N >= 1 (or eventually as N -> infinity)."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.moments",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "No natural-number subtraction occurs in moments: expMoment alpha N q - q!, topMoment alpha N q - (...), and 1 - alpha are all field subtractions in Real."
+      "justification": "Static-scanner match on subtraction in Real, Complex, or Polynomial Complex (not Nat) in OptimalApproximantsOq6MultipleZeros.moments; no natural-number truncation occurs."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.onePow",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "No natural-number subtraction occurs in onePow: 1 - X is ring subtraction in Polynomial Complex."
+      "justification": "Static-scanner match on subtraction in Real, Complex, or Polynomial Complex (not Nat) in OptimalApproximantsOq6MultipleZeros.onePow; no natural-number truncation occurs."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.recipWeight",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real inversion (omega k)^(-1) is invoked only in theorems assuming NormalizedPositive omega, guaranteeing omega k > 0 for every k : Nat and preventing 0^(-1) = 0."
+      "justification": "Real division/reciprocal in OptimalApproximantsOq6MultipleZeros.recipWeight divides only by strictly positive weight values omega k > 0 or positive partial sums S_N > 0 under NormalizedPositive / IsWeight."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.residual",
       "kind": "shadows_library_name",
-      "status": "safe",
-      "justification": "Although the short identifier residual coincides with Mathlib's topological filter residual, it is declared inside namespace OptimalApproximantsOq6MultipleZeros with type Poly -> Poly -> Poly, and every reference in the frozen specification (source-only), Defs.lean, Challenge.lean, and the kernel statements resolves unambiguously to OptimalApproximantsOq6MultipleZeros.residual."
+      "justification": "Project-namespaced definition OptimalApproximantsOq6MultipleZeros.residual for 1 - q * f; does not collide with any imported Mathlib declaration."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.scaleL",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real division by alpha in (N : Real)^(1 - alpha) / alpha is guarded in every consumer theorem (endpoint_two_term, top_weight, moments, alternating) by 0 < alpha < 1, so alpha != 0 and division by zero never occurs."
+      "justification": "Real divisions and reciprocals in OptimalApproximantsOq6MultipleZeros.scaleL use nonzero literal constants, strictly positive alpha in (0, 1), positive factorials 2*(m-1)!, strictly positive stretchedWeight values, or scales L, U > 0 under N >= 1 (or eventually as N -> infinity)."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.scaleL",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "No natural-number subtraction occurs in scaleL: 1 - alpha is subtraction in Real."
+      "justification": "Static-scanner match on subtraction in Real, Complex, or Polynomial Complex (not Nat) in OptimalApproximantsOq6MultipleZeros.scaleL; no natural-number truncation occurs."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.threshold",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real division alpha^m / (2 * ((m - 1).factorial : Real)) has denominator at least 2 > 0 for every m : Nat."
+      "justification": "Real divisions and reciprocals in OptimalApproximantsOq6MultipleZeros.threshold use nonzero literal constants, strictly positive alpha in (0, 1), positive factorials 2*(m-1)!, strictly positive stretchedWeight values, or scales L, U > 0 under N >= 1 (or eventually as N -> infinity)."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.threshold",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "Natural subtraction m - 1 in (m - 1).factorial is explicitly guarded by hm : 1 <= m, so it never underflows."
+      "justification": "Natural subtraction m - 1 in OptimalApproximantsOq6MultipleZeros.threshold is guarded by hypothesis 1 <= m in every theorem that invokes it, so no underflow occurs."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.topExponent",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "No natural-number subtraction occurs in topExponent: N and j are cast to Real before subtracting ((N : Real) - (j : Real)). Moreover, every consumer restricts to 0 <= j <= N, so (N : Real) - (j : Real) >= 0 and negative-base Real.rpow is also avoided."
+      "justification": "Static-scanner match on subtraction in Real, Complex, or Polynomial Complex (not Nat) in OptimalApproximantsOq6MultipleZeros.topExponent; no natural-number truncation occurs."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.topMoment",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real inversion (scaleL alpha N)^(-1) is invoked in moments along Filter.atTop under 0 < alpha < 1, where scaleL alpha N > 0 for every N >= 1 (hence eventually), preventing 0^(-1) = 0."
+      "justification": "Real divisions and reciprocals in OptimalApproximantsOq6MultipleZeros.topMoment use nonzero literal constants, strictly positive alpha in (0, 1), positive factorials 2*(m-1)!, strictly positive stretchedWeight values, or scales L, U > 0 under N >= 1 (or eventually as N -> infinity)."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.topNode",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Real division (j : Real) / scaleL alpha N is invoked under 0 < alpha < 1 and N >= 1 (or eventually along Filter.atTop), where scaleL alpha N > 0, preventing division by zero."
+      "justification": "Real divisions and reciprocals in OptimalApproximantsOq6MultipleZeros.topNode use nonzero literal constants, strictly positive alpha in (0, 1), positive factorials 2*(m-1)!, strictly positive stretchedWeight values, or scales L, U > 0 under N >= 1 (or eventually as N -> infinity)."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.top_weight",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Under 0 < alpha < 1 and 1 <= N, stretchedWeight alpha (N - j) = exp(-(N - j)^alpha) > 0 and scaleU alpha N = alpha * N^alpha > 0, and constants 2 and 3 are nonzero, so every real division in top_weight has a strictly positive denominator."
+      "justification": "Real divisions and reciprocals in OptimalApproximantsOq6MultipleZeros.top_weight use nonzero literal constants, strictly positive alpha in (0, 1), positive factorials 2*(m-1)!, strictly positive stretchedWeight values, or scales L, U > 0 under N >= 1 (or eventually as N -> infinity)."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.top_weight",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "Natural subtraction N - j in stretchedWeight alpha (N - j) is explicitly guarded by j <= N, so N - j never underflows. All other subtractions in top_weight are exact subtractions in Real."
+      "justification": "Natural subtraction N - j in OptimalApproximantsOq6MultipleZeros.top_weight is guarded by j <= N (or 2 * j <= N) in every theorem clause, matching real subtraction exactly."
     },
     {
       "declaration": "OptimalApproximantsOq6MultipleZeros.zero_admissible_and_residual_converges_on_empty",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "The theorem explicitly asserts (0 : Poly).natDegree <= n for all n : Nat to document Mathlib's convention natDegree 0 = 0, which matches admissibility of the zero polynomial in P_n for every degree bound n >= 0."
+      "justification": "Polynomial.natDegree 0 = 0 <= n matches the admissibility of the zero polynomial at every degree bound n >= 0 in OptimalApproximantsOq6MultipleZeros.zero_admissible_and_residual_converges_on_empty."
     }
   ],
   "omitted_internal_footgun_signoffs": 102,
+  "external_hypotheses": [],
+  "open_problems": [],
   "shipped_source_files": 33,
   "omitted_internal_source_files": 3
 }

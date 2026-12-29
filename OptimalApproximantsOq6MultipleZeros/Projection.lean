@@ -13,10 +13,10 @@ import Mathlib.RingTheory.Polynomial.Basic
 /-!
 # Existence, uniqueness and normal equations for optimal approximants
 
-For a positive weight, the optimal approximant of degree at most `n` is the
-orthogonal projection of the constant one onto `{u f : deg u ≤ n}` in a finite
-dimensional inner product space. It exists, it is unique when `f` is not zero,
-and its residual is orthogonal to every multiple `u f` with `deg u ≤ n`.
+For a positive weight, an optimal approximant `q` of degree at most `n` exists
+and is unique when `f ≠ 0`. In the weighted inner product, the product `q * f`
+is the orthogonal projection of `1` onto `{u * f : deg u ≤ n}`. The residual
+`1 - q * f` is orthogonal to this subspace.
 -/
 
 public section

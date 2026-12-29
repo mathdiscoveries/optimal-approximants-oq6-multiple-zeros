@@ -37,11 +37,12 @@ public import OptimalApproximantsOq6MultipleZeros.ThmB.Scale
 public import OptimalApproximantsOq6MultipleZeros.ThmB.Threshold
 public import OptimalApproximantsOq6MultipleZeros.ThmB.Top
 
-/-! Axiom footprints of the 434 explicitly listed public declarations in
-`OptimalApproximantsOq6MultipleZeros` (including the 24 compared specification
-theorems; compiler-generated auxiliary theorems such as `*.eq_1` are not
-separately queried); each must print only `propext`, `Classical.choice`, and
-`Quot.sound`. -/
+/-! Axiom footprints for each declaration explicitly listed below.
+The 434 public theorems in this list include the 24 compared specification
+theorems of `OptimalApproximantsOq6MultipleZeros`. Public definitions and
+abbreviations, as well as compiler-generated auxiliary theorems such as
+`*.eq_1`, are not separately queried. Each query must print only axioms
+from `propext`, `Classical.choice`, and `Quot.sound`. -/
 
 #print axioms OptimalApproximantsOq6MultipleZeros.CA01Proof.all_iff_diverges
 #print axioms OptimalApproximantsOq6MultipleZeros.CA01Proof.compactConvergence_of_diverges

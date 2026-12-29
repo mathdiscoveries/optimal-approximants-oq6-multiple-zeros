@@ -68,7 +68,7 @@ theorem gramInv_mul_gram [CharZero K] : (gramInv : Matrix (Fin 3) (Fin 3) K) * g
   fin_cases i <;> fin_cases l <;>
     simp [gramInv, Matrix.mul_apply, Fin.sum_univ_three] <;> norm_num
 
-/-- Lemma 6(c), first half: the exact inverse of the limiting Gram matrix. -/
+/-- The first identity in Lemma 24 gives the inverse of the limiting Gram matrix for `s = 2`. -/
 theorem gram_inv [CharZero K] : (gram : Matrix (Fin 3) (Fin 3) K)⁻¹ = gramInv :=
   inv_eq_right_inv gram_mul_gramInv
 
@@ -78,7 +78,7 @@ theorem gramInv_col_two :
       (gramInv : Matrix (Fin 3) (Fin 3) K) 2 2 = 1 / 4 := by
   simp [gramInv]
 
-/-- Lemma 6(c), second half: `(G⁻¹ G⁺ G⁻¹)₀₂ = 12`. -/
+/-- The second identity in Lemma 24 uses the explicit inverse `gramInv` for `s = 2`. -/
 theorem gramInv_gramShift_gramInv_zero_two [CharZero K] :
     (gramInv * gramShift * gramInv : Matrix (Fin 3) (Fin 3) K) 0 2 = 12 := by
   rw [gramShift_eq]
