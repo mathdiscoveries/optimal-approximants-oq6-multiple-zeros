@@ -44,6 +44,11 @@
       "identifier": "https://doi.org/10.7936/7dx2-px16",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s13324-022-00655-z",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."

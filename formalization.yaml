@@ -30,7 +30,7 @@ sources:
       - "Daniel Seco"
     id: "https://arxiv.org/abs/2110.06788"
     type: paper
-    location: "arXiv:2110.06788v1 (published in Anal. Math. Phys. 12 (2022), no. 2, Paper No. 53)"
+    location: "arXiv:2110.06788v1 (published in Anal. Math. Phys. 12 (2022), no. 2, Paper No. 53, doi:10.1007/s13324-022-00655-z)"
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definition 1.2; Theorem 1.4 and Theorem 1.5 for simple zeros; stated expectation quoted verbatim; pointer to Felder and Le. The published version has DOI 10.1007/s13324-022-00655-z."

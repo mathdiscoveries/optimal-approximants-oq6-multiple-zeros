@@ -3,6 +3,14 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "6568f28764099253c594fbe4d48064fc1f3ffd77756d091b1f137e630619c137",
+      "source_lines": 50,
+      "reader_sha256": "1d1fa07de1ab399800edce9693667dda226c43bbf7563eb174a78ac79f3e2376",
+      "reader_lines": 55,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "OptimalApproximantsOq6MultipleZeros/CA02/Gram.lean",
       "source_sha256": "a7d9af26cf59f3228dc4c9245dcc828af90b763964c3ed9e1999af17cb8f8330",
       "source_lines": 94,
@@ -695,9 +703,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "ff8584c69be8605cfea54c4be0ba731558d0fe41ed9dbf079340f755e916bd76",
+      "source_sha256": "5d4b9a3a183b14228f64fccfe70bc0f7b92ec40b956f2ec8762fc188cab60b84",
       "source_lines": 201,
-      "reader_sha256": "f1e2129c9b4674fe101164d83c7be4d1434dff5bd0caa5e482d272c1870360ba",
+      "reader_sha256": "f093fdc0a4876958d6d96c61f0cfdb142ef5e6bd3fb3e344af1aa3024bf3fb77",
       "reader_lines": 199,
       "summary": "standalone reader metadata export"
     }
