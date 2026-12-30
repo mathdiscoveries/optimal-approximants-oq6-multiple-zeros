@@ -13,7 +13,7 @@
    "place": "Theorem 3.1",
    "opened": "https://arxiv.org/abs/1312.7739v1",
    "edition": "arXiv v1, pp. 6-7, proof on p. 12",
-   "words": "Theorem 3.1. The following are equivalent: (a) Every function f ∈ H is cyclic in H. (b) There exists f ∈ H such that f is cyclic in H and, moreover, f(e^{iθ}) = 0 at some point e^{iθ} ∈ T. (c) ∑_{k=0}^∞ 1/w_k = ∞."
+   "words": "Theorem 3.1. The following are equivalent: (a) Every function f ∈ ℌ is cyclic in ℋ. (b) There exists f ∈ ℌ such that f is cyclic in ℋ and, moreover, f(e^{iθ}) = 0 at some point e^{iθ} ∈ T. (c) ∑_{k=0}^∞ 1/w_k = ∞."
   }
  ]
 }
