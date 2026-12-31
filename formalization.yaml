@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Optimal polynomial approximants with repeated boundary zeros: a criterion under the doubling condition and a cubic counterexample"
+  name: "Bénéteau–Centner Open Question 6 for multiple zeros"
   description: "For a polynomial f zero-free in the open unit disk, let q_n be the optimal polynomial approximant of 1/f in the weighted Hardy space H^2_omega with omega_k > 0, omega_0 = 1 and omega_k / omega_{k+1} -> 1. For arbitrary zero multiplicities, we answer Bénéteau and Centner's Open Question 6 under the doubling condition (BMS (28)): uniform convergence of 1 - q_n f to 0 on compact subsets of the closed unit disk off Z(f) holds if and only if f has no zero on the unit circle or sum 1/omega_k = infinity. For f(z) = (1 - z)^3, omega_k = exp(-k^(2/5)), and N = n + 3, (-1)^N (1 - q_n f)(-1) = (2/125) N^(1/5) + (6/125) N^(-1/5) + O(N^(-2/5)) and Wiener norms diverge while ||1 - q_n f||_omega -> 0. We prove the general endpoint law for (1 - z)^m (m >= 1) and exp(-k^alpha) (0 < alpha < 1), with threshold m*alpha = 1. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/optimal-approximants-oq6-multiple-zeros"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["30H10", "41A10", "47A16"]
 
 sources:
-  - title: "Optimal polynomial approximants with repeated boundary zeros: a criterion under the doubling condition and a cubic counterexample"
+  - title: "Bénéteau–Centner Open Question 6 for multiple zeros"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/optimal-approximants-oq6-multiple-zeros"

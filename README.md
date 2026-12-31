@@ -1,4 +1,4 @@
-# Optimal polynomial approximants with repeated boundary zeros: a criterion under the doubling condition and a cubic counterexample
+# Bénéteau–Centner Open Question 6 for multiple zeros
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 
