@@ -8,18 +8,18 @@ These are the programs of the paper, with the files they read and write. The Lea
 | `paper/figures/make_discovery_architecture.py` | Generate the discovery and proof architecture figure (300 DPI). | Section 1 | 2 s |
 | `paper/ouropen_emit.py` | Record computed values for the paper. | not named in the text | used by `compute.py` |
 
-## What rests on a program
-
-The paper's list of its claims ties no statement to a program.
-
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
+Start Python programs with `python3` from the directory containing the program.
+The timed programs ran in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
+The timed runs used Python 3.11.2.
 The Python import scan found matplotlib.
 
 A folder that the paper names is here inside `paper/`: `data/` is `paper/data/`.
 
-These files belong to the edition 2026-12-26-v9 of the paper.
+These files belong to the edition 2026-12-31-v8 of the paper.
+<!-- One edition, two numbers: readers count the editions that were published, the folder below is numbered by draft. -->
+<!-- edition folder 2026-12-31-v10 -->
 
 ## Checksums
 
